@@ -1,5 +1,5 @@
 navbar:
-  blog_title: 个人博客
+  blog_title: wsdjxhw
   menu:
     - { key: home, link: /, icon: 'iconfont icon-home-fill' }
     - key: posts

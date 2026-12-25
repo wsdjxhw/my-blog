@@ -3,6 +3,44 @@
   --card-radius: 12px;
 }
 
+#navbar .navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+}
+
+#navbar .navbar-brand strong {
+  --brand-scale: 1.06;
+  --brand-angle: -4deg;
+  --brand-lift: -1px;
+  display: block;
+  width: 142px;
+  height: 43px;
+  background: url('../images/brand-wsdjxhw.svg') center / contain no-repeat;
+  font-size: 0;
+  transform-origin: center;
+  transition: transform 160ms ease-out;
+}
+
+@media (hover: hover) {
+  #navbar .navbar-brand:hover strong {
+    transform: translateY(var(--brand-lift)) rotate(var(--brand-angle)) scale(var(--brand-scale));
+  }
+}
+
+#navbar .navbar-brand:focus-visible strong {
+  transform: translateY(var(--brand-lift)) rotate(var(--brand-angle)) scale(var(--brand-scale));
+}
+
+@media (forced-colors: active) {
+  #navbar .navbar-brand strong {
+    width: auto;
+    height: auto;
+    background: none;
+    font-size: 1.25rem;
+  }
+}
+
 .index-card {
   border-radius: var(--card-radius);
 }
@@ -253,5 +291,12 @@ body:has(main #board) > footer {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+
+  #navbar .navbar-brand strong {
+    --brand-scale: 1.035;
+    --brand-angle: -2deg;
+    --brand-lift: 0px;
+    transition-duration: 140ms !important;
   }
 }

@@ -8,6 +8,8 @@
 - 游戏目录即使没有素材，也会显示筛选入口。空目录用 `.gitkeep` 保留。
 - 游戏按钮的悬停图标放在 `source/media/games/游戏名/` 下。用 `icon.svg`、`icon.webp` 或 `icon.png`，每个游戏只放一个。建议用透明背景。图标保留 `data-no-lazyload`，避免 Fluid 把它换成加载占位图。
 - 自定义样式放在 `source/css/custom.css`。
+- 导航字标使用 `source/images/brand-wsdjxhw.svg`。名称在 `_config.fluid.yml` 的 `navbar.blog_title` 中设置。更换字标时同步修改自定义样式中的图片地址。
+- 字标悬停会放大和倾斜。系统开启减少动态效果时，字标仍有较小幅度的过渡。
 - Fluid 内容区铺满展示图下方。正文仍使用主题的阅读宽度。相关样式在 `source/css/custom.css` 的内容区规则中。
 - 文章放在 `source/_posts/`。
 - 首次运行 `./tools/setup.ps1`。缺少 Node.js 或 npm 时，脚本会安装便携版到 `.tools/node`。
