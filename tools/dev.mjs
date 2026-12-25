@@ -45,10 +45,16 @@ async function restartServer() {
   }
 }
 
-const configWatcher = watch(root, (event, filename) => {
-  if (!filename || !['_config.yml', '_config.fluid.yml'].includes(filename.toString())) return;
+function scheduleRestart() {
   clearTimeout(timer);
   timer = setTimeout(restartServer, 300);
+}
+
+const configWatcher = watch(root, (event, filename) => {
+  if (filename && ['_config.yml', '_config.fluid.yml'].includes(filename.toString())) scheduleRestart();
+});
+const scriptWatcher = watch(join(root, 'scripts'), (event, filename) => {
+  if (filename?.toString().endsWith('.js')) scheduleRestart();
 });
 
 function stop() {
@@ -56,6 +62,7 @@ function stop() {
   stopping = true;
   clearTimeout(timer);
   configWatcher.close();
+  scriptWatcher.close();
   if (child) child.kill();
 }
 

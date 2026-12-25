@@ -28,17 +28,32 @@
 
 输出目录为 `public/`。将目录内的文件上传到静态托管平台即可。上线前修改 `_config.yml` 中的 `url`。如果部署在子目录，还需设置 `root`。
 
-## 游戏视频
+## 游戏影集
 
-将视频放到 `source/videos/`，封面放到 `source/images/`。在 `source/_data/game-videos.yml` 中填写条目。例如
+在 `source/media/games/` 下按游戏名称建文件夹。将图片和视频分别放入 `images/` 和 `videos/`。例如
 
-```yaml
-- title: 游戏片段
-  video: /videos/clip.mp4
-  cover: /images/cover.jpg
+```text
+source/media/games/艾尔登法环/
+  images/湖区.png
+  videos/城堡.mp4
+  covers/城堡.jpg
+  thumbs/湖区.png
 ```
 
-也可以用 `url` 代替 `video`，链接到视频播放页。`cover` 可省略。没有条目时保留 YAML 的空列表 `[]`。
+图片支持 JPG、PNG、WebP、GIF 和 AVIF。视频支持 MP4 和 WebM。`covers/` 用于视频封面，文件名需与视频同名，扩展名可以不同。`thumbs/` 用于图片缩略图，文件名需与原图完全一致。封面和缩略图均可省略。
+
+页面会自动扫描文件。默认使用文件名作为标题。可在 `source/_data/game-gallery.yml` 中添加标题和文案。例如
+
+```yaml
+艾尔登法环/images/湖区.png:
+  title: 湖区远景
+  description: 傍晚经过湖区时的截图。
+艾尔登法环/videos/城堡.mp4:
+  title: 城堡探索
+  description: 从城门走到庭院。
+```
+
+没有文案时可省略条目。没有条目时保留 `{}`。修改渲染脚本后需要重启预览。部署时需上传构建出的 `public/` 内容。媒体文件也会包含在其中，请留意托管空间和流量额度。
 
 ## 项目路径
 

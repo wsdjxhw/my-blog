@@ -1,0 +1,73 @@
+'use strict';
+
+const fs = require('node:fs');
+const path = require('node:path');
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[char]);
+}
+
+function directories(directory) {
+  if (!fs.existsSync(directory)) return [];
+  return fs.readdirSync(directory, { withFileTypes: true })
+    .filter(entry => entry.isDirectory() && !entry.name.startsWith('.'))
+    .map(entry => entry.name).sort((a, b) => a.localeCompare(b, 'zh-CN', { numeric: true }));
+}
+
+function files(directory, extensions) {
+  if (!fs.existsSync(directory)) return [];
+  return fs.readdirSync(directory, { withFileTypes: true })
+    .filter(entry => entry.isFile() && !entry.name.startsWith('.') && extensions.includes(path.extname(entry.name).toLowerCase()))
+    .map(entry => entry.name).sort((a, b) => a.localeCompare(b, 'zh-CN', { numeric: true }));
+}
+
+function assetUrl(...parts) {
+  const root = hexo.config.root.replace(/\/$/, '');
+  return `${root}/media/games/${parts.map(encodeURIComponent).join('/')}`;
+}
+
+function renderGallery() {
+  const base = path.join(hexo.source_dir, 'media', 'games');
+  const metadata = hexo.locals.get('data')?.['game-gallery'] || {};
+  const cards = [];
+  const games = [];
+  const imageTypes = ['.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif'];
+  for (const game of directories(base)) {
+    const folder = path.join(base, game);
+    const thumbs = files(path.join(folder, 'thumbs'), imageTypes);
+    const covers = files(path.join(folder, 'covers'), imageTypes);
+    games.push(game);
+    for (const kind of ['images', 'videos']) {
+      const extensions = kind === 'images' ? imageTypes : ['.mp4', '.webm'];
+      for (const file of files(path.join(folder, kind), extensions)) {
+        const key = `${game}/${kind}/${file}`;
+        const info = metadata[key] || {};
+        const stem = path.parse(file).name;
+        const title = escapeHtml(info.title || stem);
+        const description = info.description ? `<p>${escapeHtml(info.description)}</p>` : '';
+        const src = escapeHtml(assetUrl(game, kind, file));
+        let media;
+        if (kind === 'images') {
+          const thumb = thumbs.includes(file) ? assetUrl(game, 'thumbs', file) : assetUrl(game, kind, file);
+          media = `<button type="button" class="gallery-image" data-expand aria-label="查看图片 ${title}"><img src="${escapeHtml(thumb)}" data-original="${src}" alt="${title}" loading="lazy"></button>`;
+        } else {
+          const cover = covers.find(name => path.parse(name).name === stem);
+          const poster = cover ? ` poster="${escapeHtml(assetUrl(game, 'covers', cover))}"` : '';
+          media = `<video controls preload="none" playsinline src="${src}"${poster}></video><button type="button" class="gallery-expand" data-expand aria-label="放大播放 ${title}">⛶</button>`;
+        }
+        cards.push(`<article class="gallery-card" data-game="${escapeHtml(game)}" data-kind="${kind}"><div class="gallery-media">${media}</div><div class="gallery-caption"><h2>${title}</h2>${description}<span>${escapeHtml(game)}</span></div></article>`);
+      }
+    }
+  }
+  if (!games.length) return '<p>暂无游戏图片或视频。</p>';
+  const filters = games.map(game => `<button type="button" data-filter="${escapeHtml(game)}" aria-pressed="false">${escapeHtml(game)}</button>`).join('');
+  const script = `${hexo.config.root.replace(/\/$/, '')}/js/game-gallery.js`;
+  return `<div class="game-gallery"><div class="gallery-filters" aria-label="按游戏筛选"><button type="button" data-filter="" aria-pressed="true">全部</button>${filters}</div><div class="gallery-grid">${cards.join('')}</div><p class="gallery-empty"${cards.length ? ' hidden' : ''}>暂无游戏图片或视频。</p><dialog class="gallery-dialog" aria-label="放大查看"><button type="button" class="gallery-close" aria-label="关闭">×</button><div class="gallery-view"></div><div class="gallery-controls"><button type="button" data-step="-1">上一张</button><button type="button" data-step="1">下一张</button></div></dialog></div><script defer src="${escapeHtml(script)}"></script>`;
+}
+
+hexo.extend.filter.register('template_locals', locals => {
+  if (locals.page?.game_gallery) locals.page.content = renderGallery();
+  return locals;
+});
