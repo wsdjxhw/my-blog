@@ -70,11 +70,15 @@ function renderGallery() {
     const folder = path.join(base, game);
     const thumbs = files(path.join(folder, 'thumbs'), imageTypes);
     const covers = files(path.join(folder, 'covers'), imageTypes);
-    const icon = files(folder, ['.svg', '.webp', '.png']).find(file => path.parse(file).name === 'icon');
-    games.push({ game, icon });
+    const artwork = files(folder, [...imageTypes, '.svg']);
+    const icon = artwork.find(file => path.parse(file).name === 'icon');
+    const banner = artwork.find(file => path.parse(file).name === 'banner');
+    const images = files(path.join(folder, 'images'), imageTypes);
+    const background = banner ? assetUrl(game, banner) : images[0] && assetUrl(game, 'images', images[0]);
+    games.push({ game, icon, background });
     for (const kind of ['images', 'videos']) {
-      const extensions = kind === 'images' ? imageTypes : ['.mp4', '.webm', '.bilibili'];
-      for (const file of files(path.join(folder, kind), extensions)) {
+      const items = kind === 'images' ? images : files(path.join(folder, kind), ['.mp4', '.webm', '.bilibili']);
+      for (const file of items) {
         const key = `${game}/${kind}/${file}`;
         const info = metadata[key] || {};
         const stem = path.parse(file).name;
@@ -111,11 +115,12 @@ function renderGallery() {
     }
   }
   if (!games.length) return '<p>暂无游戏图片或视频。</p>';
-  const filters = games.map(({ game, icon }) => {
+  const filters = games.map(({ game, icon, background }) => {
     const decoration = icon
       ? `<span class="gallery-filter-icon"><img src="${escapeHtml(assetUrl(game, icon))}" data-no-lazyload alt=""></span>`
       : '';
-    return `<button type="button" data-filter="${escapeHtml(game)}" aria-pressed="false">${decoration}${escapeHtml(game)}</button>`;
+    const bannerAttr = background ? ` data-banner="${escapeHtml(background)}"` : '';
+    return `<button type="button" data-filter="${escapeHtml(game)}"${bannerAttr} aria-pressed="false">${decoration}${escapeHtml(game)}</button>`;
   }).join('');
   const script = `${hexo.config.root.replace(/\/$/, '')}/js/game-gallery.js`;
   return `<div class="game-gallery"><div class="gallery-filters" aria-label="按游戏筛选"><button type="button" data-filter="" aria-pressed="true">全部</button>${filters}</div><div class="gallery-grid">${cards.join('')}</div><p class="gallery-empty"${cards.length ? ' hidden' : ''}>暂无游戏图片或视频。</p><dialog class="gallery-dialog" aria-label="放大查看"><button type="button" class="gallery-close" aria-label="关闭">×</button><div class="gallery-view"></div><div class="gallery-controls"><button type="button" data-step="-1">上一张</button><button type="button" data-step="1">下一张</button></div></dialog></div><script defer src="${escapeHtml(script)}"></script>`;

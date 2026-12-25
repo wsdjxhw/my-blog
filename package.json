@@ -12,6 +12,7 @@
     "dev": "node tools/dev.mjs",
     "build": "hexo generate",
     "check": "hexo generate --force && node tools/verify.mjs",
+    "check:preview": "node tools/check-preview.mjs",
     "version": "hexo version"
   },
   "dependencies": {

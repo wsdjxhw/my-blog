@@ -1,0 +1,28 @@
+- name: Lucide
+  category: 图标库
+  tone: violet
+  mark: L
+  tags: [图标, SVG, 界面]
+  description: 开源线性图标库，适合网页和应用界面。
+  url: https://github.com/lucide-icons/lucide
+- name: Element Plus
+  category: UI 组件
+  tone: teal
+  mark: E
+  tags: [Vue 3, 组件库]
+  description: 基于 Vue 3 的桌面端 UI 组件库。
+  url: https://github.com/element-plus/element-plus
+- name: shadcn/ui
+  category: UI 组件
+  tone: rose
+  mark: S
+  tags: [React, 组件库]
+  description: 可复制到项目中使用和定制的 React UI 组件集合。
+  url: https://github.com/shadcn-ui/ui
+- name: ECharts
+  category: 数据可视化
+  tone: blue
+  mark: E
+  tags: [图表, JavaScript]
+  description: 用于展示交互式图表和数据可视化的 JavaScript 库。
+  url: https://github.com/apache/echarts

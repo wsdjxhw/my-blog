@@ -5,8 +5,43 @@
   const dialog = gallery.querySelector('.gallery-dialog');
   const view = dialog.querySelector('.gallery-view');
   const controls = dialog.querySelector('.gallery-controls');
+  const banner = document.querySelector('#banner');
+  let activeBanner;
+  let pendingBanner;
   let activeCard;
   let modalVideo;
+
+  async function switchBanner(src) {
+    if (!banner) return;
+    const image = src ? new Image() : null;
+    pendingBanner = image;
+    if (image) {
+      image.className = 'gallery-banner';
+      image.alt = '';
+      image.src = src;
+      try {
+        await image.decode();
+      } catch {
+        if (pendingBanner === image) switchBanner();
+        return;
+      }
+      // 连续切换时，只显示最后一次选中的游戏。
+      if (pendingBanner !== image) return;
+      if (activeBanner) activeBanner.after(image);
+      else banner.prepend(image);
+    }
+
+    const previous = activeBanner;
+    activeBanner = image;
+    const layer = image || previous;
+    if (layer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const fade = image
+        ? layer.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250, easing: 'ease-out' })
+        : layer.animate([{ opacity: getComputedStyle(layer).opacity }, { opacity: 0 }], { duration: 200, easing: 'ease-in' });
+      await fade.finished;
+    }
+    previous?.remove();
+  }
 
   function showImage(card) {
     activeCard = card;
@@ -67,7 +102,9 @@
   gallery.addEventListener('click', event => {
     const filter = event.target.closest('[data-filter]');
     if (filter) {
+      if (filter.getAttribute('aria-pressed') === 'true') return;
       const game = filter.dataset.filter;
+      switchBanner(filter.dataset.banner);
       gallery.querySelectorAll('[data-filter]').forEach(button => button.setAttribute('aria-pressed', String(button === filter)));
       cards.forEach(card => {
         card.hidden = !!game && card.dataset.game !== game;

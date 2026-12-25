@@ -10,7 +10,9 @@ test('游戏影集混合显示图片、本地视频和 B 站视频', () => {
   const base = path.join('fixture', 'media', 'games');
   const game = path.join(base, '游戏');
   const dirs = new Map([
-    [base, [['游戏', true]]],
+    [base, [['游戏', true], ['自定义', true]]],
+    [path.join(base, '自定义'), [['banner.webp', false]]],
+    [path.join(base, '自定义', 'images'), [['图片.jpg', false]]],
     [game, []],
     [path.join(game, 'images'), [['截图.png', false]]],
     [path.join(game, 'videos'), [['本地.mp4', false], ['远程.bilibili', false], ['错误.bilibili', false]]],
@@ -44,6 +46,9 @@ test('游戏影集混合显示图片、本地视频和 B 站视频', () => {
   });
   const locals = render({ page: { game_gallery: true } });
   const html = locals.page.content;
+  const decoded = decodeURIComponent(html);
+  assert.ok(decoded.includes('data-banner="/media/games/游戏/images/截图.png"'));
+  assert.ok(decoded.includes('data-banner="/media/games/自定义/banner.webp"'));
   assert.match(html, /data-kind="images"/);
   assert.match(html, /<video controls preload="none"/);
   assert.match(html, /data-bvid="BV1B7411m7LV" data-page="2"/);

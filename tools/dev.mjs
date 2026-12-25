@@ -9,6 +9,7 @@ let child;
 let timer;
 let restarting = false;
 let stopping = false;
+let restartRequested = false;
 
 function startServer() {
   const server = spawn(process.execPath, [hexo, 'server', ...process.argv.slice(2)], {
@@ -28,7 +29,11 @@ function startServer() {
 }
 
 async function restartServer() {
-  if (stopping || restarting) return;
+  if (stopping) return;
+  if (restarting) {
+    restartRequested = true;
+    return;
+  }
   restarting = true;
   console.log('配置已变化，正在重启预览。');
   try {
@@ -42,6 +47,10 @@ async function restartServer() {
     if (!stopping) startServer();
   } finally {
     restarting = false;
+    if (restartRequested && !stopping) {
+      restartRequested = false;
+      scheduleRestart();
+    }
   }
 }
 
@@ -56,6 +65,10 @@ const configWatcher = watch(root, (event, filename) => {
 const scriptWatcher = watch(join(root, 'scripts'), (event, filename) => {
   if (filename?.toString().endsWith('.js')) scheduleRestart();
 });
+// 同时监听页面、资源和数据。Hexo 的静态资源路由需要重建才能发现新增文件。
+const sourceWatcher = watch(join(root, 'source'), { recursive: true }, (event, filename) => {
+  if (filename && !filename.toString().split(/[\\/]/).some(part => part.startsWith('.'))) scheduleRestart();
+});
 
 function stop() {
   if (stopping) return;
@@ -63,6 +76,7 @@ function stop() {
   clearTimeout(timer);
   configWatcher.close();
   scriptWatcher.close();
+  sourceWatcher.close();
   if (child) child.kill();
 }
 
