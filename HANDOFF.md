@@ -1,0 +1,24 @@
+# 博客项目
+
+- 使用 Hexo 和 Fluid 生成静态博客。
+- 主题配置放在 `_config.fluid.yml`。
+- 自定义样式放在 `source/css/custom.css`。
+- 文章放在 `source/_posts/`。
+- 首次运行 `./tools/setup.ps1`。缺少 Node.js 或 npm 时，脚本会安装便携版到 `.tools/node`。
+- 使用 `./tools/blog.ps1 dev` 预览。使用 `./tools/blog.ps1 build` 生成 `public/`。
+- 使用 `npm run check` 构建并检查静态输出。Hexo 会加载 `scripts/` 内的文件，因此辅助脚本放在 `tools/`。
+- Fluid 默认使用外部 CDN。上线前检查目标网络的资源访问情况。
+- 上线前将 `_config.yml` 中的 `url` 改为正式域名。
+
+- 关于页放在 source/about/index.md。使用 layout: about。启用主题配置后仍需创建页面。
+## CSDN 文章迁移
+
+- 迁移文章放在 `source/_posts/csdn-*.md`。每篇文章保留原文链接、日期、分类和标签。
+- 图片和图表放在 `source/images/csdn/`。图表使用 SVG 文件。
+- `tools/import-csdn.mjs` 可导入包含标题、日期、正文、图片和图表的 JSON。已有文章会跳过，下载失败的图片保留原地址。
+- 导入数据可放在被 Git 忽略的 `.tools/` 下。修改文章后运行 `./tools/blog.ps1 check`。
+
+## 首页封面
+
+- 文章首页封面由文章的 index_img 字段控制。未设置时使用 _config.fluid.yml 中的 post.default_index_img。
+- 分类图标保存在 source/images/covers/。可以修改文章头部的 index_img 来指定封面。

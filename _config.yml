@@ -1,0 +1,9 @@
+title: 个人博客
+language: zh-CN
+timezone: Asia/Shanghai
+url: https://example.com
+theme: fluid
+permalink: posts/:title/
+source_dir: source
+public_dir: public
+new_post_name: :title.md

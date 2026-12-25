@@ -1,0 +1,15 @@
+navbar:
+  blog_title: 个人博客
+custom_css:
+  - /css/custom.css
+index:
+  slogan:
+    enable: false
+about:
+  name: 个人博客
+  intro: ''
+  icons: []
+links:
+  enable: false
+post:
+  default_index_img: /images/covers/default.svg

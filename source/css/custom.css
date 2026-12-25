@@ -1,0 +1,16 @@
+/* 博客自定义样式。 */
+:root {
+  --card-radius: 12px;
+}
+
+.index-card {
+  border-radius: var(--card-radius);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

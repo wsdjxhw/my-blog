@@ -1,0 +1,274 @@
+<svg id="mermaid-svg-ot6nxlkwjVbpQpJn" width="100%" xmlns="http://www.w3.org/2000/svg" class="flowchart" style="max-width: 679.9193115234375px;" viewBox="0 0 679.9193115234375 1259.375">
+  <style>#mermaid-svg-ot6nxlkwjVbpQpJn{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#333;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mermaid-svg-ot6nxlkwjVbpQpJn .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mermaid-svg-ot6nxlkwjVbpQpJn .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mermaid-svg-ot6nxlkwjVbpQpJn .error-icon{fill:#552222;}#mermaid-svg-ot6nxlkwjVbpQpJn .error-text{fill:#552222;stroke:#552222;}#mermaid-svg-ot6nxlkwjVbpQpJn .edge-thickness-normal{stroke-width:1px;}#mermaid-svg-ot6nxlkwjVbpQpJn .edge-thickness-thick{stroke-width:3.5px;}#mermaid-svg-ot6nxlkwjVbpQpJn .edge-pattern-solid{stroke-dasharray:0;}#mermaid-svg-ot6nxlkwjVbpQpJn .edge-thickness-invisible{stroke-width:0;fill:none;}#mermaid-svg-ot6nxlkwjVbpQpJn .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-svg-ot6nxlkwjVbpQpJn .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-svg-ot6nxlkwjVbpQpJn .marker{fill:#333333;stroke:#333333;}#mermaid-svg-ot6nxlkwjVbpQpJn .marker.cross{stroke:#333333;}#mermaid-svg-ot6nxlkwjVbpQpJn svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#mermaid-svg-ot6nxlkwjVbpQpJn p{margin:0;}#mermaid-svg-ot6nxlkwjVbpQpJn .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#333;}#mermaid-svg-ot6nxlkwjVbpQpJn .cluster-label text{fill:#333;}#mermaid-svg-ot6nxlkwjVbpQpJn .cluster-label span{color:#333;}#mermaid-svg-ot6nxlkwjVbpQpJn .cluster-label span p{background-color:transparent;}#mermaid-svg-ot6nxlkwjVbpQpJn .label text,#mermaid-svg-ot6nxlkwjVbpQpJn span{fill:#333;color:#333;}#mermaid-svg-ot6nxlkwjVbpQpJn .node rect,#mermaid-svg-ot6nxlkwjVbpQpJn .node circle,#mermaid-svg-ot6nxlkwjVbpQpJn .node ellipse,#mermaid-svg-ot6nxlkwjVbpQpJn .node polygon,#mermaid-svg-ot6nxlkwjVbpQpJn .node path{fill:#ECECFF;stroke:#9370DB;stroke-width:1px;}#mermaid-svg-ot6nxlkwjVbpQpJn .rough-node .label text,#mermaid-svg-ot6nxlkwjVbpQpJn .node .label text,#mermaid-svg-ot6nxlkwjVbpQpJn .image-shape .label,#mermaid-svg-ot6nxlkwjVbpQpJn .icon-shape .label{text-anchor:middle;}#mermaid-svg-ot6nxlkwjVbpQpJn .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mermaid-svg-ot6nxlkwjVbpQpJn .rough-node .label,#mermaid-svg-ot6nxlkwjVbpQpJn .node .label,#mermaid-svg-ot6nxlkwjVbpQpJn .image-shape .label,#mermaid-svg-ot6nxlkwjVbpQpJn .icon-shape .label{text-align:center;}#mermaid-svg-ot6nxlkwjVbpQpJn .node.clickable{cursor:pointer;}#mermaid-svg-ot6nxlkwjVbpQpJn .root .anchor path{fill:#333333!important;stroke-width:0;stroke:#333333;}#mermaid-svg-ot6nxlkwjVbpQpJn .arrowheadPath{fill:#333333;}#mermaid-svg-ot6nxlkwjVbpQpJn .edgePath .path{stroke:#333333;stroke-width:2.0px;}#mermaid-svg-ot6nxlkwjVbpQpJn .flowchart-link{stroke:#333333;fill:none;}#mermaid-svg-ot6nxlkwjVbpQpJn .edgeLabel{background-color:rgba(232,232,232, 0.8);text-align:center;}#mermaid-svg-ot6nxlkwjVbpQpJn .edgeLabel p{background-color:rgba(232,232,232, 0.8);}#mermaid-svg-ot6nxlkwjVbpQpJn .edgeLabel rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#mermaid-svg-ot6nxlkwjVbpQpJn .labelBkg{background-color:rgba(232, 232, 232, 0.5);}#mermaid-svg-ot6nxlkwjVbpQpJn .cluster rect{fill:#ffffde;stroke:#aaaa33;stroke-width:1px;}#mermaid-svg-ot6nxlkwjVbpQpJn .cluster text{fill:#333;}#mermaid-svg-ot6nxlkwjVbpQpJn .cluster span{color:#333;}#mermaid-svg-ot6nxlkwjVbpQpJn div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:hsl(80, 100%, 96.2745098039%);border:1px solid #aaaa33;border-radius:2px;pointer-events:none;z-index:100;}#mermaid-svg-ot6nxlkwjVbpQpJn .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#333;}#mermaid-svg-ot6nxlkwjVbpQpJn rect.text{fill:none;stroke-width:0;}#mermaid-svg-ot6nxlkwjVbpQpJn .icon-shape,#mermaid-svg-ot6nxlkwjVbpQpJn .image-shape{background-color:rgba(232,232,232, 0.8);text-align:center;}#mermaid-svg-ot6nxlkwjVbpQpJn .icon-shape p,#mermaid-svg-ot6nxlkwjVbpQpJn .image-shape p{background-color:rgba(232,232,232, 0.8);padding:2px;}#mermaid-svg-ot6nxlkwjVbpQpJn .icon-shape .label rect,#mermaid-svg-ot6nxlkwjVbpQpJn .image-shape .label rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#mermaid-svg-ot6nxlkwjVbpQpJn .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#mermaid-svg-ot6nxlkwjVbpQpJn .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#mermaid-svg-ot6nxlkwjVbpQpJn :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style>
+  <g>
+   <marker id="mermaid-svg-ot6nxlkwjVbpQpJn_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path>
+   </marker>
+   <marker id="mermaid-svg-ot6nxlkwjVbpQpJn_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+    <path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path>
+   </marker>
+   <marker id="mermaid-svg-ot6nxlkwjVbpQpJn_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+    <circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle>
+   </marker>
+   <marker id="mermaid-svg-ot6nxlkwjVbpQpJn_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+    <circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle>
+   </marker>
+   <marker id="mermaid-svg-ot6nxlkwjVbpQpJn_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+    <path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path>
+   </marker>
+   <marker id="mermaid-svg-ot6nxlkwjVbpQpJn_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+    <path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path>
+   </marker>
+   <g class="root">
+    <g class="clusters"></g>
+    <g class="edgePaths">
+     <path d="M144.164,62L144.164,66.167C144.164,70.333,144.164,78.667,144.164,86.333C144.164,94,144.164,101,144.164,104.5L144.164,108" id="L_A_B_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" marker-end="url(#mermaid-svg-ot6nxlkwjVbpQpJn_flowchart-v2-pointEnd)"></path>
+     <path d="M108.945,248.656L100.587,260.693C92.229,272.729,75.513,296.802,67.155,321.495C58.797,346.188,58.797,371.5,58.797,384.156L58.797,396.813" id="L_B_C_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" marker-end="url(#mermaid-svg-ot6nxlkwjVbpQpJn_flowchart-v2-pointEnd)"></path>
+     <path d="M179.383,248.656L187.741,260.693C196.099,272.729,212.815,296.802,221.173,314.339C229.531,331.875,229.531,342.875,229.531,348.375L229.531,353.875" id="L_B_D_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" marker-end="url(#mermaid-svg-ot6nxlkwjVbpQpJn_flowchart-v2-pointEnd)"></path>
+     <path d="M198.868,467.087L190.063,478.364C181.258,489.641,163.649,512.196,154.844,536.129C146.039,560.063,146.039,585.375,146.039,598.031L146.039,610.688" id="L_D_E_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" marker-end="url(#mermaid-svg-ot6nxlkwjVbpQpJn_flowchart-v2-pointEnd)"></path>
+     <path d="M260.195,467.087L269,478.364C277.804,489.641,295.414,512.196,304.219,528.973C313.023,545.75,313.023,556.75,313.023,562.25L313.023,567.75" id="L_D_F_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" marker-end="url(#mermaid-svg-ot6nxlkwjVbpQpJn_flowchart-v2-pointEnd)"></path>
+     <path d="M284.571,683.173L277.09,694.082C269.608,704.99,254.645,726.808,247.164,747.706C239.682,768.604,239.682,788.583,239.682,798.573L239.682,808.563" id="L_F_G_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" marker-end="url(#mermaid-svg-ot6nxlkwjVbpQpJn_flowchart-v2-pointEnd)"></path>
+     <path d="M341.475,683.173L348.957,694.082C356.439,704.99,371.402,726.808,378.883,743.216C386.365,759.625,386.365,770.625,386.365,776.125L386.365,781.625" id="L_F_H_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" marker-end="url(#mermaid-svg-ot6nxlkwjVbpQpJn_flowchart-v2-pointEnd)"></path>
+     <path d="M360.36,867.495L350.584,877.996C340.808,888.497,321.255,909.498,311.479,933.989C301.703,958.479,301.703,986.458,301.703,1000.448L301.703,1014.438" id="L_H_I_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" marker-end="url(#mermaid-svg-ot6nxlkwjVbpQpJn_flowchart-v2-pointEnd)"></path>
+     <path d="M412.369,867.495L422.146,877.996C431.922,888.497,451.474,909.498,461.25,925.499C471.026,941.5,471.026,952.5,471.026,958L471.026,963.5" id="L_H_J_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" marker-end="url(#mermaid-svg-ot6nxlkwjVbpQpJn_flowchart-v2-pointEnd)"></path>
+     <path d="M434.981,1087.33L424.506,1099.504C414.032,1111.678,393.082,1136.027,382.608,1153.701C372.133,1171.375,372.133,1182.375,372.133,1187.875L372.133,1193.375" id="L_J_K_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" marker-end="url(#mermaid-svg-ot6nxlkwjVbpQpJn_flowchart-v2-pointEnd)"></path>
+     <path d="M507.071,1087.33L517.546,1099.504C528.02,1111.678,548.97,1136.027,559.445,1153.701C569.919,1171.375,569.919,1182.375,569.919,1187.875L569.919,1193.375" id="L_J_L_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" marker-end="url(#mermaid-svg-ot6nxlkwjVbpQpJn_flowchart-v2-pointEnd)"></path>
+    </g>
+    <g class="edgeLabels">
+     <g class="edgeLabel">
+      <g class="label" transform="translate(0, 0)">
+       <foreignObject width="0" height="0">
+        <div class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;">
+         <span class="edgeLabel"></span>
+        </div>
+       </foreignObject>
+      </g>
+     </g>
+     <g class="edgeLabel" transform="translate(58.796875, 320.875)">
+      <g class="label" transform="translate(-8, -12)">
+       <foreignObject width="16" height="24">
+        <div class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;">
+         <span class="edgeLabel"><p>是</p></span>
+        </div>
+       </foreignObject>
+      </g>
+     </g>
+     <g class="edgeLabel" transform="translate(229.53125, 320.875)">
+      <g class="label" transform="translate(-8, -12)">
+       <foreignObject width="16" height="24">
+        <div class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;">
+         <span class="edgeLabel"><p>否</p></span>
+        </div>
+       </foreignObject>
+      </g>
+     </g>
+     <g class="edgeLabel" transform="translate(146.0390625, 534.75)">
+      <g class="label" transform="translate(-8, -12)">
+       <foreignObject width="16" height="24">
+        <div class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;">
+         <span class="edgeLabel"><p>是</p></span>
+        </div>
+       </foreignObject>
+      </g>
+     </g>
+     <g class="edgeLabel" transform="translate(313.0234375, 534.75)">
+      <g class="label" transform="translate(-8, -12)">
+       <foreignObject width="16" height="24">
+        <div class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;">
+         <span class="edgeLabel"><p>否</p></span>
+        </div>
+       </foreignObject>
+      </g>
+     </g>
+     <g class="edgeLabel" transform="translate(239.6822910308838, 748.625)">
+      <g class="label" transform="translate(-8, -12)">
+       <foreignObject width="16" height="24">
+        <div class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;">
+         <span class="edgeLabel"><p>是</p></span>
+        </div>
+       </foreignObject>
+      </g>
+     </g>
+     <g class="edgeLabel" transform="translate(386.3645839691162, 748.625)">
+      <g class="label" transform="translate(-8, -12)">
+       <foreignObject width="16" height="24">
+        <div class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;">
+         <span class="edgeLabel"><p>否</p></span>
+        </div>
+       </foreignObject>
+      </g>
+     </g>
+     <g class="edgeLabel" transform="translate(301.703125, 930.5)">
+      <g class="label" transform="translate(-8, -12)">
+       <foreignObject width="16" height="24">
+        <div class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;">
+         <span class="edgeLabel"><p>是</p></span>
+        </div>
+       </foreignObject>
+      </g>
+     </g>
+     <g class="edgeLabel" transform="translate(471.0260429382324, 930.5)">
+      <g class="label" transform="translate(-8, -12)">
+       <foreignObject width="16" height="24">
+        <div class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;">
+         <span class="edgeLabel"><p>否</p></span>
+        </div>
+       </foreignObject>
+      </g>
+     </g>
+     <g class="edgeLabel" transform="translate(372.13281440734863, 1160.375)">
+      <g class="label" transform="translate(-8, -12)">
+       <foreignObject width="16" height="24">
+        <div class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;">
+         <span class="edgeLabel"><p>是</p></span>
+        </div>
+       </foreignObject>
+      </g>
+     </g>
+     <g class="edgeLabel" transform="translate(569.9192714691162, 1160.375)">
+      <g class="label" transform="translate(-8, -12)">
+       <foreignObject width="16" height="24">
+        <div class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;">
+         <span class="edgeLabel"><p>否</p></span>
+        </div>
+       </foreignObject>
+      </g>
+     </g>
+    </g>
+    <g class="nodes">
+     <g class="node default" id="flowchart-A-0" transform="translate(144.1640625, 35)">
+      <rect class="basic label-container" style="" x="-70" y="-27" width="140" height="54"></rect>
+      <g class="label" style="" transform="translate(-40, -12)">
+       <rect></rect>
+       <foreignObject width="80" height="24">
+        <div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 580px; text-align: center;">
+         <span class="nodeLabel"><p>准备存数据</p></span>
+        </div>
+       </foreignObject>
+      </g>
+     </g>
+     <g class="node default" id="flowchart-B-1" transform="translate(144.1640625, 197.9375)">
+      <polygon points="85.9375,0 171.875,-85.9375 85.9375,-171.875 0,-85.9375" class="label-container" transform="translate(-85.4375, 85.9375)"></polygon>
+      <g class="label" style="" transform="translate(-58.9375, -12)">
+       <rect></rect>
+       <foreignObject width="117.875" height="24">
+        <div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 580px; text-align: center;">
+         <span class="nodeLabel"><p>只是一个简单值?</p></span>
+        </div>
+       </foreignObject>
+      </g>
+     </g>
+     <g class="node default" id="flowchart-C-3" transform="translate(58.796875, 427.8125)">
+      <rect class="basic label-container" style="" x="-50.796875" y="-27" width="101.59375" height="54"></rect>
+      <g class="label" style="" transform="translate(-20.796875, -12)">
+       <rect></rect>
+       <foreignObject width="41.59375" height="24">
+        <div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 580px; text-align: center;">
+         <span class="nodeLabel"><p>String</p></span>
+        </div>
+       </foreignObject>
+      </g>
+     </g>
+     <g class="node default" id="flowchart-D-5" transform="translate(229.53125, 427.8125)">
+      <polygon points="69.9375,0 139.875,-69.9375 69.9375,-139.875 0,-69.9375" class="label-container" transform="translate(-69.4375, 69.9375)"></polygon>
+      <g class="label" style="" transform="translate(-42.9375, -12)">
+       <rect></rect>
+       <foreignObject width="85.875" height="24">
+        <div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 580px; text-align: center;">
+         <span class="nodeLabel"><p>像对象字段?</p></span>
+        </div>
+       </foreignObject>
+      </g>
+     </g>
+     <g class="node default" id="flowchart-E-7" transform="translate(146.0390625, 641.6875)">
+      <rect class="basic label-container" style="" x="-47.046875" y="-27" width="94.09375" height="54"></rect>
+      <g class="label" style="" transform="translate(-17.046875, -12)">
+       <rect></rect>
+       <foreignObject width="34.09375" height="24">
+        <div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 580px; text-align: center;">
+         <span class="nodeLabel"><p>Hash</p></span>
+        </div>
+       </foreignObject>
+      </g>
+     </g>
+     <g class="node default" id="flowchart-F-9" transform="translate(313.0234375, 641.6875)">
+      <polygon points="69.9375,0 139.875,-69.9375 69.9375,-139.875 0,-69.9375" class="label-container" transform="translate(-69.4375, 69.9375)"></polygon>
+      <g class="label" style="" transform="translate(-42.9375, -12)">
+       <rect></rect>
+       <foreignObject width="85.875" height="24">
+        <div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 580px; text-align: center;">
+         <span class="nodeLabel"><p>要保持顺序?</p></span>
+        </div>
+       </foreignObject>
+      </g>
+     </g>
+     <g class="node default" id="flowchart-G-11" transform="translate(239.6822910308838, 839.5625)">
+      <rect class="basic label-container" style="" x="-42.744791984558105" y="-27" width="85.48958396911621" height="54"></rect>
+      <g class="label" style="" transform="translate(-12.744791984558105, -12)">
+       <rect></rect>
+       <foreignObject width="25.48958396911621" height="24">
+        <div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 580px; text-align: center;">
+         <span class="nodeLabel"><p>List</p></span>
+        </div>
+       </foreignObject>
+      </g>
+     </g>
+     <g class="node default" id="flowchart-H-13" transform="translate(386.3645839691162, 839.5625)">
+      <polygon points="53.9375,0 107.875,-53.9375 53.9375,-107.875 0,-53.9375" class="label-container" transform="translate(-53.4375, 53.9375)"></polygon>
+      <g class="label" style="" transform="translate(-26.9375, -12)">
+       <rect></rect>
+       <foreignObject width="53.875" height="24">
+        <div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 580px; text-align: center;">
+         <span class="nodeLabel"><p>要去重?</p></span>
+        </div>
+       </foreignObject>
+      </g>
+     </g>
+     <g class="node default" id="flowchart-I-15" transform="translate(301.703125, 1045.4375)">
+      <rect class="basic label-container" style="" x="-41.385416984558105" y="-27" width="82.77083396911621" height="54"></rect>
+      <g class="label" style="" transform="translate(-11.385416984558105, -12)">
+       <rect></rect>
+       <foreignObject width="22.77083396911621" height="24">
+        <div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 580px; text-align: center;">
+         <span class="nodeLabel"><p>Set</p></span>
+        </div>
+       </foreignObject>
+      </g>
+     </g>
+     <g class="node default" id="flowchart-J-17" transform="translate(471.0260429382324, 1045.4375)">
+      <polygon points="77.9375,0 155.875,-77.9375 77.9375,-155.875 0,-77.9375" class="label-container" transform="translate(-77.4375, 77.9375)"></polygon>
+      <g class="label" style="" transform="translate(-50.9375, -12)">
+       <rect></rect>
+       <foreignObject width="101.875" height="24">
+        <div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 580px; text-align: center;">
+         <span class="nodeLabel"><p>要排序和排名?</p></span>
+        </div>
+       </foreignObject>
+      </g>
+     </g>
+     <g class="node default" id="flowchart-K-19" transform="translate(372.13281440734863, 1224.375)">
+      <rect class="basic label-container" style="" x="-45.78645896911621" y="-27" width="91.57291793823242" height="54"></rect>
+      <g class="label" style="" transform="translate(-15.786458969116211, -12)">
+       <rect></rect>
+       <foreignObject width="31.572917938232422" height="24">
+        <div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 580px; text-align: center;">
+         <span class="nodeLabel"><p>ZSet</p></span>
+        </div>
+       </foreignObject>
+      </g>
+     </g>
+     <g class="node default" id="flowchart-L-21" transform="translate(569.9192714691162, 1224.375)">
+      <rect class="basic label-container" style="" x="-102" y="-27" width="204" height="54"></rect>
+      <g class="label" style="" transform="translate(-72, -12)">
+       <rect></rect>
+       <foreignObject width="144" height="24">
+        <div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 580px; text-align: center;">
+         <span class="nodeLabel"><p>按具体场景继续设计</p></span>
+        </div>
+       </foreignObject>
+      </g>
+     </g>
+    </g>
+   </g>
+  </g>
+ </svg>
