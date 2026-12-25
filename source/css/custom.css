@@ -76,18 +76,10 @@ body:has(main #board) > footer {
 }
 
 .game-gallery {
-  --gallery-border: #d9d9e0;
-  --gallery-surface: #f9f9fb;
-  --gallery-muted: #60646c;
-  --gallery-selected: #e0e1e6;
-}
-
-:root[data-user-color-scheme='dark'] .game-gallery,
-:root[data-default-color-scheme='dark']:not([data-user-color-scheme]) .game-gallery {
-  --gallery-border: #363a3f;
-  --gallery-surface: #212225;
-  --gallery-muted: #b0b4ba;
-  --gallery-selected: #363a3f;
+  --gallery-border: var(--edge, #d9d9e0);
+  --gallery-surface: var(--surface, #f9f9fb);
+  --gallery-muted: var(--sec-text-color);
+  --gallery-selected: var(--surface-soft, #e0e1e6);
 }
 
 /* Fluid 在窄屏会裁掉正文上方的图标。 */

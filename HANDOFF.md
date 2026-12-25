@@ -10,6 +10,10 @@
 - 自定义样式放在 `source/css/custom.css`。
 - 导航字标使用 `source/images/brand-wsdjxhw.svg`。名称在 `_config.fluid.yml` 的 `navbar.blog_title` 中设置。更换字标时同步修改自定义样式中的图片地址。
 - 字标悬停会放大和倾斜。系统开启减少动态效果时，字标仍有较小幅度的过渡。
+- 字标右上角的黄色竖线使用 `source/images/brand-spark.svg`。悬停样式在 `source/css/theme-pink-ink.css`。
+- 全站粉色墨线主题放在 `source/css/theme-pink-ink.css`。主题颜色和横幅配置在 `_config.fluid.yml`。首页插画和内页横幅分别使用 `source/images/theme-hero.svg` 和 `source/images/theme-banner.svg`。
+- 主题支持浅色和深色模式。修改主题颜色时，同时检查导航、文章卡片、游戏影集和移动端菜单。
+- 横幅标题由 `source/js/banner-typewriter.js` 循环输入和删除。光标样式在主题 CSS 中。Fluid 自带打字效果保持关闭，避免重复运行。
 - Fluid 内容区铺满展示图下方。正文仍使用主题的阅读宽度。相关样式在 `source/css/custom.css` 的内容区规则中。
 - 文章放在 `source/_posts/`。
 - 首次运行 `./tools/setup.ps1`。缺少 Node.js 或 npm 时，脚本会安装便携版到 `.tools/node`。

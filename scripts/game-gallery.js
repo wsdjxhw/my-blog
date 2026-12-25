@@ -28,12 +28,25 @@ function assetUrl(...parts) {
   return `${root}/media/games/${parts.map(encodeURIComponent).join('/')}`;
 }
 
+const imageTypes = ['.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif'];
+
+// 首页取影集中的第一张图片，优先加载缩略图。
+hexo.extend.helper.register('gallery_postcard', () => {
+  const base = path.join(hexo.source_dir, 'media', 'games');
+  for (const game of directories(base)) {
+    const [file] = files(path.join(base, game, 'images'), imageTypes);
+    if (!file) continue;
+    const info = hexo.locals.get('data')?.['game-gallery']?.[`${game}/images/${file}`];
+    const folder = fs.existsSync(path.join(base, game, 'thumbs', file)) ? 'thumbs' : 'images';
+    return { game, title: info?.title || path.parse(file).name, src: assetUrl(game, folder, file) };
+  }
+});
+
 function renderGallery() {
   const base = path.join(hexo.source_dir, 'media', 'games');
   const metadata = hexo.locals.get('data')?.['game-gallery'] || {};
   const cards = [];
   const games = [];
-  const imageTypes = ['.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif'];
   for (const game of directories(base)) {
     const folder = path.join(base, game);
     const thumbs = files(path.join(folder, 'thumbs'), imageTypes);
@@ -58,7 +71,13 @@ function renderGallery() {
           const poster = cover ? ` poster="${escapeHtml(assetUrl(game, 'covers', cover))}"` : '';
           media = `<video controls preload="none" playsinline src="${src}"${poster}></video><button type="button" class="gallery-expand" data-expand aria-label="放大播放 ${title}">⛶</button>`;
         }
-        cards.push(`<article class="gallery-card" data-game="${escapeHtml(game)}" data-kind="${kind}"><div class="gallery-media">${media}</div><div class="gallery-caption"><h2>${title}</h2>${description}<span>${escapeHtml(game)}</span></div></article>`);
+        const badge = kind === 'images' && icon
+          ? `<img src="${escapeHtml(assetUrl(game, icon))}" data-no-lazyload alt="">` : '';
+        const caption = kind === 'images'
+          ? `<span>${badge}${escapeHtml(game)}</span><h2>${title}</h2>${description}
+             <button type="button" class="gallery-original" data-expand><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H4v16h16v-6M11 13 21 3h-7m7 0v7"/></svg>查看原图</button>`
+          : `<h2>${title}</h2>${description}<span>${escapeHtml(game)}</span>`;
+        cards.push(`<article class="gallery-card" data-game="${escapeHtml(game)}" data-kind="${kind}"><div class="gallery-media${kind === 'images' ? ' photo-tape' : ''}">${media}</div><div class="gallery-caption">${caption}</div></article>`);
       }
     }
   }

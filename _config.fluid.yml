@@ -16,16 +16,91 @@ navbar:
         - { key: games, name: 游戏, link: /world/games/ }
         - { key: music, name: 音乐, link: /world/music/ }
     - { key: about, link: /about/, icon: 'iconfont icon-user-fill' }
+favicon: /images/brand-icon.svg
+apple_touch_icon: /images/brand-icon.svg
+color:
+  body_bg_color: '#fff5ef'
+  body_bg_color_dark: '#211a2a'
+  board_color: '#fff5ef'
+  board_color_dark: '#271e30'
+  navbar_bg_color: '#30243c'
+  navbar_bg_color_dark: '#30243c'
+  navbar_text_color: '#fff0f5'
+  navbar_text_color_dark: '#fff0f5'
+  subtitle_color: '#fff0f5'
+  subtitle_color_dark: '#fff0f5'
+  text_color: '#38263e'
+  text_color_dark: '#f4dce8'
+  sec_text_color: '#705569'
+  sec_text_color_dark: '#c7aabd'
+  post_text_color: '#38263e'
+  post_text_color_dark: '#f4dce8'
+  post_heading_color: '#261d30'
+  post_heading_color_dark: '#fff0f5'
+  post_link_color: '#a73559'
+  post_link_color_dark: '#ff9fbe'
+  link_hover_color: '#a73559'
+  link_hover_color_dark: '#ffb7cf'
+  link_hover_bg_color: '#fbd5e3'
+  link_hover_bg_color_dark: '#493347'
+  line_color: '#e5c7d1'
+  line_color_dark: '#594155'
+  scrollbar_color: '#d69aaf'
+  scrollbar_color_dark: '#79536d'
+  scrollbar_hover_color: '#a73559'
+  scrollbar_hover_color_dark: '#c8799c'
+  button_hover_bg_color: '#fbd5e3'
+  button_hover_bg_color_dark: '#493347'
 custom_css:
   - /css/custom.css
-index:
-  slogan:
+  - /css/theme-pink-ink.css
+custom_js:
+  - /js/banner-typewriter.js
+banner:
+  parallax: false
+fun_features:
+  typing:
     enable: false
+  progressbar:
+    color: '#ef4878'
+index:
+  banner_img: /images/theme-hero.svg
+  banner_img_height: 58
+  banner_mask_alpha: 0.001
+  slogan:
+    enable: true
+    text: wsdjxhw
 about:
+  banner_img: /images/theme-banner.svg
+  banner_img_height: 38
+  banner_mask_alpha: 0.001
   name: 个人博客
   intro: ''
   icons: []
 links:
   enable: false
 post:
+  banner_img: /images/theme-banner.svg
+  banner_img_height: 42
   default_index_img: /images/covers/default.svg
+page:
+  banner_img: /images/theme-banner.svg
+  banner_img_height: 38
+  banner_mask_alpha: 0.001
+archive:
+  banner_img: /images/theme-banner.svg
+  banner_img_height: 38
+  banner_mask_alpha: 0.001
+category:
+  banner_img: /images/theme-banner.svg
+  banner_img_height: 38
+  banner_mask_alpha: 0.001
+tag:
+  banner_img: /images/theme-banner.svg
+  banner_img_height: 38
+  banner_mask_alpha: 0.001
+  tagcloud:
+    min_font: 16
+    max_font: 16
+    start_color: '#a73559'
+    end_color: '#a73559'
