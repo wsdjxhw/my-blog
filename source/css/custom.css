@@ -292,3 +292,52 @@ body:has(main #board) > footer {
     transition-duration: 140ms !important;
   }
 }
+
+.gallery-bili {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(135deg, var(--surface-soft), var(--edge));
+  cursor: pointer;
+}
+
+.gallery-bili img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-bili__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255, 255, 255, .65);
+  border-radius: 50%;
+  background: rgba(38, 29, 48, .75);
+  color: white;
+  transform: translate(-50%, -50%);
+  transition: background-color 150ms ease;
+}
+
+.gallery-bili__play svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+.gallery-bili:hover .gallery-bili__play {
+  background: var(--rose);
+}
+
+.gallery-view .bili-embed {
+  width: min(100%, calc(78vh * 16 / 9));
+  margin: 0 auto;
+}

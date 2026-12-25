@@ -35,3 +35,16 @@
 
 - 文章首页封面由文章的 index_img 字段控制。未设置时使用 _config.fluid.yml 中的 post.default_index_img。
 - 分类图标保存在 source/images/covers/。可以修改文章头部的 index_img 来指定封面。
+
+## B 站视频嵌入
+
+- 文章使用 `{% bilibili BV号 %}` 嵌入视频。分 P 可加 `p=2`。
+- 标签由 `scripts/bilibili-embed.js` 注册。交互脚本和样式位于 `source/js/bilibili-embed.js` 和 `source/css/bilibili-embed.css`。
+- 点击后才加载 B 站播放器。`blog:video` 提供点击和框架加载事件。跨站播放器的实际播放进度无法直接读取。
+
+## 游戏影集中的 B 站视频
+
+- 在游戏的 `videos/` 目录下放置 `.bilibili` 文本文件。内容为 BV 号或 B 站视频网址。
+- 可在 `covers/` 下放同名封面。文案配置使用 `游戏名/videos/文件名.bilibili` 作为键。
+- 游戏弹窗复用文章播放器。`blog:video` 事件的 `source` 为 `gallery`。
+- `tools/test-game-bilibili.cjs` 检查影集渲染和弹窗。构建检查会运行这些测试。

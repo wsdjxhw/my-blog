@@ -54,8 +54,10 @@ color:
 custom_css:
   - /css/custom.css
   - /css/theme-pink-ink.css
+  - /css/bilibili-embed.css
 custom_js:
   - /js/banner-typewriter.js
+  - /js/bilibili-embed.js
 banner:
   parallax: false
 fun_features:

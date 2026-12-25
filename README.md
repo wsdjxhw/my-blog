@@ -55,6 +55,45 @@ source/media/games/艾尔登法环/
 
 填写条目时，用上面的内容替换整个 `{}`。不要在条目前后保留花括号。没有文案时可省略条目。没有条目时保留 `{}`。修改渲染脚本后需要重启预览。部署时需上传构建出的 `public/` 内容。媒体文件也会包含在其中，请留意托管空间和流量额度。
 
+## 游戏影集中的 B 站视频
+
+在游戏的 `videos/` 目录下新建 `城堡.bilibili`。文件用 UTF-8 保存，内容写 BV 号或完整的 B 站视频网址。
+
+```text
+https://www.bilibili.com/video/BV1B7411m7LV/?p=2
+```
+
+例如文件放在 `source/media/games/空洞骑士/videos/城堡.bilibili`。可将同名图片放在 `covers/城堡.jpg` 作为封面。标题和描述仍可写在 `source/_data/game-gallery.yml` 中。
+
+```yaml
+空洞骑士/videos/城堡.bilibili:
+  title: 城堡探索
+```
+
+游戏影集会同时显示图片、本地视频和 B 站视频。点击 B 站视频卡片后，弹窗才加载播放器。关闭弹窗会停止播放。统计事件的 `source` 为 `gallery`。文章中的事件使用 `article`。
+## 文章中的 B 站视频嵌入
+
+在 Markdown 文章中插入标签。将 BV 号换成视频网址中的编号。
+
+```text
+{% bilibili BV1B7411m7LV %}
+```
+
+分 P 视频可指定集数。
+
+```text
+{% bilibili BV1B7411m7LV p=2 %}
+```
+
+访客点击后才加载播放器。视频由 B 站提供。视频无法嵌入时，可通过播放器下方的链接打开 B 站页面。此功能不读取本地媒体目录。
+
+浏览器会在 `window` 上发出 `blog:video` 事件。`detail` 包含 `provider`、`action`、`bvid`、`page`、`source` 和 `path`。点击时的动作是 `activate`。播放器框架加载时的动作是 `iframe_load`。框架加载不代表视频已经播放。站点不会自动上传或保存统计数据。
+
+```js
+window.addEventListener('blog:video', event => {
+  console.log(event.detail);
+});
+```
 ## 项目路径
 
 - `source/_posts/` 存放 Markdown 文章。

@@ -28,6 +28,25 @@ function assetUrl(...parts) {
   return `${root}/media/games/${parts.map(encodeURIComponent).join('/')}`;
 }
 
+function readBilibili(filePath) {
+  try {
+    if (fs.statSync(filePath).size > 2048) throw new Error('文件过大');
+    const value = fs.readFileSync(filePath, 'utf8').trim();
+    if (/^BV[0-9A-Za-z]{10}$/.test(value)) return { bvid: value, page: 1 };
+    const url = new URL(value);
+    if (!['http:', 'https:'].includes(url.protocol) ||
+        !['bilibili.com', 'www.bilibili.com', 'm.bilibili.com'].includes(url.hostname) ||
+        url.username || url.password) throw new Error('网址无效');
+    const match = /^\/video\/(BV[0-9A-Za-z]{10})\/?$/.exec(url.pathname);
+    const part = url.searchParams.get('p') || '1';
+    if (!match || !/^[1-9]\d{0,3}$/.test(part)) throw new Error('编号或分 P 无效');
+    return { bvid: match[1], page: Number(part) };
+  } catch (error) {
+    hexo.log.warn('跳过 B 站视频文件 %s：%s', path.basename(filePath), error.message);
+    return null;
+  }
+}
+
 const imageTypes = ['.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif'];
 
 // 首页取影集中的第一张图片，优先加载缩略图。
@@ -54,7 +73,7 @@ function renderGallery() {
     const icon = files(folder, ['.svg', '.webp', '.png']).find(file => path.parse(file).name === 'icon');
     games.push({ game, icon });
     for (const kind of ['images', 'videos']) {
-      const extensions = kind === 'images' ? imageTypes : ['.mp4', '.webm'];
+      const extensions = kind === 'images' ? imageTypes : ['.mp4', '.webm', '.bilibili'];
       for (const file of files(path.join(folder, kind), extensions)) {
         const key = `${game}/${kind}/${file}`;
         const info = metadata[key] || {};
@@ -66,6 +85,16 @@ function renderGallery() {
         if (kind === 'images') {
           const thumb = thumbs.includes(file) ? assetUrl(game, 'thumbs', file) : assetUrl(game, kind, file);
           media = `<button type="button" class="gallery-image" data-expand aria-label="查看图片 ${title}"><img src="${escapeHtml(thumb)}" data-original="${src}" alt="${title}" loading="lazy"></button>`;
+        } else if (path.extname(file).toLowerCase() === '.bilibili') {
+          const video = readBilibili(path.join(folder, kind, file));
+          if (!video) continue;
+          const cover = covers.find(name => path.parse(name).name === stem);
+          const preview = cover
+            ? '<img src="' + escapeHtml(assetUrl(game, 'covers', cover)) + '" data-no-lazyload loading="lazy" alt="">'
+            : '';
+          media = '<button type="button" class="gallery-bili" data-expand data-bvid="' + video.bvid +
+            '" data-page="' + video.page + '" aria-label="播放 ' + title + '">' + preview +
+            '<span class="gallery-bili__play"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z"/></svg></span></button>';
         } else {
           const cover = covers.find(name => path.parse(name).name === stem);
           const poster = cover ? ` poster="${escapeHtml(assetUrl(game, 'covers', cover))}"` : '';

@@ -1,0 +1,48 @@
+.bili-embed {
+  margin: 1.5rem 0;
+}
+
+.bili-embed__activate,
+.bili-embed__player {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--card-radius, 18px);
+}
+
+.bili-embed__activate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(135deg, var(--surface-soft, #fee9f0), var(--surface, #fffdfa));
+  border: 1px solid var(--edge, #d6aebf);
+  color: var(--accent, #a73559);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.bili-embed__activate svg {
+  width: 48px;
+  height: 48px;
+  padding: 13px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  fill: currentColor;
+}
+
+.bili-embed__activate:hover {
+  color: var(--accent, #a73559);
+  text-decoration: none;
+  border-color: currentColor;
+}
+
+.bili-embed__external {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 14px;
+}

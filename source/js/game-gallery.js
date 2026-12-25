@@ -29,6 +29,24 @@
     controls.hidden = true;
     if (card.dataset.kind === 'images') {
       showImage(card);
+    } else if (card.querySelector('[data-bvid]')) {
+      gallery.querySelectorAll('video').forEach(video => video.pause());
+      const remote = card.querySelector('[data-bvid]');
+      const bvid = remote.dataset.bvid;
+      const page = Number(remote.dataset.page);
+      const player = document.createElement('div');
+      player.className = 'bili-embed';
+      view.replaceChildren(player);
+      dialog.showModal();
+      if (!window.blogBilibili?.mount(player, bvid, page, 'gallery')) {
+        const link = document.createElement('a');
+        link.href = 'https://www.bilibili.com/video/' + bvid + '/?p=' + page;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = '在 B 站打开';
+        player.replaceChildren(link);
+      }
+      return;
     } else {
       const video = card.querySelector('video');
       video.pause();
