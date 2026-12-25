@@ -7,6 +7,36 @@
   border-radius: var(--card-radius);
 }
 
+/* 内容区铺满展示图下方，正文继续使用主题的阅读宽度。 */
+body:has(main #board) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  height: auto;
+}
+
+main:has(#board) {
+  flex: 1 0 auto;
+  background-color: var(--board-bg-color);
+}
+
+main:has(#board) > .container {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+
+main #board {
+  margin-top: 0 !important;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+body:has(main #board) > footer {
+  background-color: var(--board-bg-color);
+}
+
 .game-gallery {
   --gallery-border: #d9d9e0;
   --gallery-surface: #f9f9fb;
@@ -22,11 +52,61 @@
   --gallery-selected: #363a3f;
 }
 
+/* Fluid 在窄屏会裁掉正文上方的图标。 */
+.page-content:has(> .game-gallery) {
+  overflow: visible;
+}
+
 .gallery-filters {
+  --icon-size: 44px;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: calc(var(--icon-size) + 4px) 8px;
   margin-bottom: 24px;
+}
+
+.gallery-filters button {
+  position: relative;
+  overflow: visible;
+}
+
+.gallery-filter-icon {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--icon-size);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gallery-filter-icon img {
+  display: block;
+  width: 100%;
+  height: var(--icon-size);
+  object-fit: contain;
+  transform-origin: bottom;
+  transform: translateY(100%) scale(.7);
+  opacity: 0;
+  transition: transform 200ms ease-in, opacity 150ms ease-in;
+}
+
+.gallery-filters button:hover .gallery-filter-icon img,
+.gallery-filters:not(:has(button:hover)) button:focus-visible .gallery-filter-icon img {
+  transform: none;
+  opacity: 1;
+  transition: transform 250ms var(--icon-rise, ease-out), opacity 150ms ease-out;
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  .gallery-filters {
+    --icon-rise: linear(0, .4 16%, .82 35%, 1.035 58%, 1.02 75%, 1);
+  }
+}
+
+@media (any-hover: none) {
+  .gallery-filters { row-gap: 8px; }
+  .gallery-filter-icon { display: none; }
 }
 
 .gallery-filters button,
@@ -164,6 +244,7 @@
 }
 
 @media (max-width: 600px) {
+  .gallery-filters { --icon-size: 32px; }
   .gallery-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
