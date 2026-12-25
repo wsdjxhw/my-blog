@@ -10,7 +10,9 @@ if (-not (Test-Path -LiteralPath $hexo)) { throw 'Run tools/setup.ps1 first.' }
 $action = @{ dev = 'server'; build = 'generate'; version = 'version'; check = 'generate' }[$Command]
 Push-Location $root
 try {
-    if ($Command -eq 'check') {
+    if ($Command -eq 'dev') {
+        & $node (Join-Path $PSScriptRoot 'dev.mjs')
+    } elseif ($Command -eq 'check') {
         & $node $hexo $action --force
     } else {
         & $node $hexo $action

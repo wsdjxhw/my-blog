@@ -1,5 +1,21 @@
 navbar:
   blog_title: 个人博客
+  menu:
+    - { key: home, link: /, icon: 'iconfont icon-home-fill' }
+    - key: posts
+      name: 文章
+      icon: 'iconfont icon-category-fill'
+      submenu:
+        - { key: archive, name: 归档, link: /archives/, icon: 'iconfont icon-archive-fill' }
+        - { key: tag, name: 标签, link: /tags/, icon: 'iconfont icon-tags-fill' }
+        - { key: category, name: 分类, link: /categories/, icon: 'iconfont icon-category-fill' }
+    - key: world
+      name: 精神世界
+      icon: 'iconfont icon-love'
+      submenu:
+        - { key: games, name: 游戏, link: /world/games/ }
+        - { key: music, name: 音乐, link: /world/music/ }
+    - { key: about, link: /about/, icon: 'iconfont icon-user-fill' }
 custom_css:
   - /css/custom.css
 index:

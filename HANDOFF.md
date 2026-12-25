@@ -2,10 +2,13 @@
 
 - 使用 Hexo 和 Fluid 生成静态博客。
 - 主题配置放在 `_config.fluid.yml`。
+- 顶部导航也在 `_config.fluid.yml` 的 `navbar.menu` 中配置。归档、标签和分类放在“文章”的 `submenu` 下。各页面地址保持不变。
+- “精神世界”目前包含游戏和音乐入口。页面放在 `source/world/`。游戏视频配置放在 `source/_data/game-videos.yml`。渲染标签由 `scripts/game-videos.js` 提供。
 - 自定义样式放在 `source/css/custom.css`。
 - 文章放在 `source/_posts/`。
 - 首次运行 `./tools/setup.ps1`。缺少 Node.js 或 npm 时，脚本会安装便携版到 `.tools/node`。
 - 使用 `./tools/blog.ps1 dev` 预览。使用 `./tools/blog.ps1 build` 生成 `public/`。
+- 本地预览由 `tools/dev.mjs` 启动。它监听两个站点配置文件并重启 Hexo。`scripts/dev-live-reload.js` 在预览中通知浏览器刷新。正式构建不启用此功能。
 - 使用 `npm run check` 构建并检查静态输出。Hexo 会加载 `scripts/` 内的文件，因此辅助脚本放在 `tools/`。
 - Fluid 默认使用外部 CDN。上线前检查目标网络的资源访问情况。
 - 上线前将 `_config.yml` 中的 `url` 改为正式域名。

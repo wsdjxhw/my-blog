@@ -9,7 +9,7 @@
     "node": ">=20.19.0"
   },
   "scripts": {
-    "dev": "hexo server",
+    "dev": "node tools/dev.mjs",
     "build": "hexo generate",
     "check": "hexo generate --force && node tools/verify.mjs",
     "version": "hexo version"

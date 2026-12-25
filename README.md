@@ -18,6 +18,8 @@
 ./tools/blog.ps1 dev
 ```
 
+预览会监听文章、样式和图片的变化，并自动刷新浏览器。修改站点或 Fluid 配置后，预览服务会自动重启。首次使用新预览方式时，请先停止旧服务。也可使用 `npm run dev` 启动预览。端口被占用时，可使用 `npm run dev -- -p 4001`。
+
 生成静态文件。
 
 ```powershell
@@ -25,6 +27,18 @@
 ```
 
 输出目录为 `public/`。将目录内的文件上传到静态托管平台即可。上线前修改 `_config.yml` 中的 `url`。如果部署在子目录，还需设置 `root`。
+
+## 游戏视频
+
+将视频放到 `source/videos/`，封面放到 `source/images/`。在 `source/_data/game-videos.yml` 中填写条目。例如
+
+```yaml
+- title: 游戏片段
+  video: /videos/clip.mp4
+  cover: /images/cover.jpg
+```
+
+也可以用 `url` 代替 `video`，链接到视频播放页。`cover` 可省略。没有条目时保留 YAML 的空列表 `[]`。
 
 ## 项目路径
 
