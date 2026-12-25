@@ -30,6 +30,33 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
 
+/* 新快照直接使用目标色，避免 Fluid 的局部颜色过渡透出旧色。 */
+:root.theme-switching,
+:root.theme-switching *,
+:root.theme-switching *::before,
+:root.theme-switching *::after {
+  transition: none !important;
+}
+
+:root.theme-switching::view-transition-group(root),
+:root.theme-switching::view-transition-old(root),
+:root.theme-switching::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+:root.theme-switching::view-transition-image-pair(root) {
+  background: #fff1da;
+}
+
+:root.theme-switching::view-transition-old(root) {
+  z-index: 0;
+}
+
+:root.theme-switching::view-transition-new(root) {
+  z-index: 1;
+}
+
 ::selection {
   background: #f9a9c4;
   color: #261d30;
@@ -40,22 +67,58 @@ body {
   outline-offset: 3px;
 }
 
-#navbar,
-#navbar.top-nav-collapse,
-#navbar.navbar-col-show,
 #mobile-grid-menu {
   background: #30243c !important;
   backdrop-filter: none;
 }
 
 #navbar {
-  border-bottom: 2px solid #261d30;
-  box-shadow: 0 3px 0 rgba(38, 29, 48, .15);
+  top: 10px;
+  width: min(1320px, 100% - 32px);
+  margin-inline: auto;
+  padding-block: 6px;
+  border-radius: 32px;
+  background: transparent;
+  box-shadow: none;
+  will-change: auto;
+  transition: transform 250ms ease-out, opacity 250ms ease-out,
+    background-color 160ms ease, box-shadow 160ms ease;
+}
+
+:where(header:has(#banner[style*='theme-hero.svg'])) #navbar {
+  --navbar-text-color: var(--ink);
+}
+
+#navbar.nav-outside {
+  --navbar-text-color: light-dark(#38263e, #fff0f5);
+  background: light-dark(#fffafac7, #30243ccf);
+  box-shadow: inset 0 0 0 1px light-dark(#f0b3c480, #ffcee333), 0 5px 18px #5423381a;
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+}
+
+.mobile-menu-open #navbar {
+  --navbar-text-color: #fff0f5;
+  background: transparent;
+  box-shadow: none;
+}
+
+body:not(.mobile-menu-open) #navbar.nav-hidden:not(:has(.show, :focus-visible)) {
+  transform: translateY(calc(-100% - 24px));
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 200ms ease-in, opacity 200ms ease-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #navbar {
+    transition: none !important;
+  }
 }
 
 #navbar .nav-link,
 #navbar .navbar-brand {
-  color: #fff0f5;
+  color: var(--navbar-text-color);
   position: relative;
 }
 
@@ -96,9 +159,25 @@ header:has(#banner[style*='theme-hero.svg']) #subtitle.is-brand-typing::after {
   transform: none;
 }
 
+#navbar .nav-link,
+#navbar .dropdown-item {
+  font-size: 1rem;
+}
+
 #navbar .nav-link {
+  text-shadow: 0 1px 3px #261d30;
   border-radius: 20px;
   transition: color 150ms ease, background-color 150ms ease;
+}
+
+:where(header:has(#banner[style*='theme-hero.svg'])) #navbar .nav-link {
+  text-shadow: 0 0 3px #ffe8dd, 0 0 6px #ffe8dd;
+}
+
+#navbar.nav-outside .nav-link,
+#navbar .nav-link:is(:hover, :focus-visible),
+#navbar .nav-item.show > .nav-link {
+  text-shadow: none;
 }
 
 #navbar .nav-link:hover,
@@ -125,6 +204,11 @@ header:has(#banner[style*='theme-hero.svg']) #subtitle.is-brand-typing::after {
 #mobile-grid-menu .mobile-grid-item:hover {
   background: #57364f;
   color: #fff0f5;
+}
+
+#mobile-grid-menu .mobile-grid-item span,
+#mobile-grid-menu .mobile-grid-group-header {
+  font-size: .875rem;
 }
 
 #mobile-grid-menu .mobile-grid-item {

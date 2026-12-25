@@ -59,7 +59,10 @@ custom_css:
   - /css/theme-pink-ink.css
   - /css/bilibili-embed.css
 custom_js:
+  - /js/navbar-scroll.js
+  - /js/theme-wave.js
   - /js/banner-typewriter.js
+  - /js/brand-hover-sound.js
   - /js/bilibili-embed.js
 banner:
   parallax: false

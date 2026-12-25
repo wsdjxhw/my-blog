@@ -17,10 +17,14 @@
 - 游戏横幅放在游戏目录下。文件名用 `banner.webp`、`banner.jpg`、`banner.png` 或 `banner.svg`，每个游戏只放一个。没有专用横幅时使用 `images/` 中的第一张图片。点“全部”或加载失败时恢复默认横幅。切换时保留 Fluid 的原背景样式，主题靠它识别内页。
 - 自定义样式放在 `source/css/custom.css`。
 - 导航字标使用 `source/images/brand-wsdjxhw.svg`。名称在 `_config.fluid.yml` 的 `navbar.blog_title` 中设置。更换字标时同步修改自定义样式中的图片地址。
+- 导航滚动逻辑在 `source/js/navbar-scroll.js`。导航下沿离开横幅后，下滑隐藏，上滑显示磨砂底板。样式在 `source/css/theme-pink-ink.css`。首页较短时，可缩小窗口高度测试。
 - 字标悬停会放大和倾斜。系统开启减少动态效果时，字标仍有较小幅度的过渡。
 - 字标右上角的黄色竖线使用 `source/images/brand-spark.svg`。悬停样式在 `source/css/theme-pink-ink.css`。
+- 字标悬停音效放在 `source/audio/brand-hover.wav`。播放逻辑在 `source/js/brand-hover-sound.js`。浏览器通常要求访客先与页面交互才能播放声音。
 - 全站粉色墨线主题放在 `source/css/theme-pink-ink.css`。主题颜色和横幅配置在 `_config.fluid.yml`。首页插画和内页横幅分别使用 `source/images/theme-hero.svg` 和 `source/images/theme-banner.svg`。
 - 主题支持浅色和深色模式。修改主题颜色时，同时检查导航、文章卡片、游戏影集和移动端菜单。
+- 主题扩散动画在 `source/js/theme-wave.js`。脚本在快照更新时触发 Fluid 原有的点击处理。升级 Fluid 后检查桌面和移动端按钮的事件绑定位置。
+- 主题按钮在开启“减少动态效果”时也播放海浪动画。浏览器不支持视图过渡时直接切换。首页插画在亮暗主题下相同，需检查浪尖经过插画时是否可见。
 - 横幅标题由 `source/js/banner-typewriter.js` 循环输入和删除。光标样式在主题 CSS 中。Fluid 自带打字效果保持关闭，避免重复运行。
 - Fluid 内容区铺满展示图下方。正文仍使用主题的阅读宽度。相关样式在 `source/css/custom.css` 的内容区规则中。
 - 文章放在 `source/_posts/`。
@@ -44,6 +48,8 @@
 
 - 文章首页封面由文章的 index_img 字段控制。未设置时使用 _config.fluid.yml 中的 post.default_index_img。
 - 分类图标保存在 source/images/covers/。可以修改文章头部的 index_img 来指定封面。
+- 归档和分类的文章预览由 `scripts/post-preview.js` 在生成时写入列表。简介依次取 `description`、`excerpt` 和正文开头。交互和样式在 `source/js/post-preview.js` 和 `source/css/post-preview.css`。升级 Fluid 后检查文章链接是否仍能匹配。
+- 预览在文章链接内部展开，整行都能打开文章。字数和阅读时间使用 Fluid 的 `wordcount` 和 `min2read`。不要在预览里嵌套链接。
 
 ## B 站视频嵌入
 
