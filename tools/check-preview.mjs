@@ -20,6 +20,22 @@ try {
   const response = await fetch(base, { cache: 'no-store' });
   if (!response.ok || !(await response.text()).includes('__blog_live')) failures.push('页面未启用自动刷新');
 } catch (error) { failures.push(error.message); }
+try {
+  const page = await fetch(new URL('world/music/', base));
+  const html = await page.text();
+  const track = html.match(/data-audio="([^"]*\/media\/music\/[^"]+)"/);
+  if (!page.ok) failures.push('无法打开音乐页');
+  if (track) {
+    const url = new URL(track[1], base);
+    if (url.origin === base.origin) {
+      const response = await fetch(url, { headers: { Range: 'bytes=0-15' } });
+      if (response.status !== 206 || !response.headers.get('content-range')?.startsWith('bytes 0-15/')) {
+        failures.push('音乐预览不支持分段读取，拖动进度条可能失效');
+      }
+      await response.body?.cancel();
+    }
+  }
+} catch (error) { failures.push(error.message); }
 if (failures.length) {
   console.error(failures.join('\n'));
   process.exitCode = 1;

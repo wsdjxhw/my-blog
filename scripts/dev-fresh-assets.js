@@ -14,6 +14,11 @@ if (process.env.BLOG_LIVE_RELOAD === '1' && hexo.env.cmd === 'server') {
   };
 
   hexo.extend.filter.register('server_middleware', app => {
+    // Hexo 的动态路由不处理 Range。复用预览服务器的静态中间件，让音频可以拖动。
+    const serverRequire = require('node:module').createRequire(require.resolve('hexo-server'));
+    app.use(`${root}/media/music`, serverRequire('serve-static')(path.join(source, 'media/music'), {
+      index: false, redirect: false, setHeaders: res => res.setHeader('Cache-Control', 'no-store')
+    }));
     app.use(async (req, res, next) => {
       res.setHeader('Cache-Control', 'no-store');
       if (req.method !== 'GET' && req.method !== 'HEAD') return next();

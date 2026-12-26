@@ -1,7 +1,6 @@
 ---
 title: 音乐
-layout: page
+layout: music
 comments: false
+lazyload: false
 ---
-
-暂无音乐记录。

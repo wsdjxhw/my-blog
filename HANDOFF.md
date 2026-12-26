@@ -17,6 +17,9 @@
 - 发布前可运行 `node tools/sync-message-board.mjs` 更新快照。可通过环境变量 `GITHUB_TOKEN` 提高接口额度。令牌只在同步进程中使用，不写入站点文件。同步失败时保留原快照。
 - 发表入口位于 `source/message/write/`。utterances 使用固定 Issue 编号。发表页显示历史记录和输入框。跨站 iframe 不做裁切。
 - “精神世界”目前包含游戏和音乐入口。页面放在 `source/world/`。
+- 音乐页使用 `scripts/music.js` 中的 `music` 布局。按 `source/_data/music.yml` 的顺序播放。每首填写 `title`、`artist`、`cover` 和 `audio`。可选填 `album` 和 `genre`。当前三首是 Sound 生成的试听曲，封面由 imagegen 生成。
+- 音频和方形封面放在 `source/media/music/`。本机预览通过 `scripts/dev-fresh-assets.js` 处理这个目录的分段请求。Hexo 默认动态路由会使拖动进度条后跳回开头。上线后也要检查音频的 Range 请求能否返回 206。
+- 唱片旋转表示正在播放。普通模式每圈 5 秒，减少动态效果时每圈 10 秒。暂停时保留角度。检查两种模式下的实际转角，不能只看播放按钮。
 - 游戏影集按 `source/media/games/游戏名/` 下的 `images/` 和 `videos/` 自动分组。可用 `covers/` 存视频封面，用 `thumbs/` 存图片缩略图。标题和文案放在 `source/_data/game-gallery.yml`。渲染脚本为 `scripts/game-gallery.js`，交互脚本为 `source/js/game-gallery.js`。
 - 游戏目录即使没有素材，也会显示筛选入口。空目录用 `.gitkeep` 保留。
 - 游戏按钮的悬停图标放在 `source/media/games/游戏名/` 下。用 `icon.svg`、`icon.webp` 或 `icon.png`，每个游戏只放一个。建议用透明背景。图标保留 `data-no-lazyload`，避免 Fluid 把它换成加载占位图。

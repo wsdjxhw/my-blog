@@ -1,0 +1,20 @@
+- title: 落日放送
+  artist: Sound
+  album: 城市漫游
+  genre: Funk
+  cover: /media/music/dusk.webp
+  audio: /media/music/dusk.mp3
+
+- title: 海岸线列车
+  artist: Sound
+  album: 城市漫游
+  genre: Chillhop
+  cover: /media/music/tide.webp
+  audio: /media/music/tide.mp3
+
+- title: 失重星球
+  artist: Sound
+  album: 城市漫游
+  genre: Synth Pop
+  cover: /media/music/orbit.webp
+  audio: /media/music/orbit.mp3
