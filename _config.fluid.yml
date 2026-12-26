@@ -88,6 +88,8 @@ about:
 links:
   enable: false
 post:
+  toc:
+    enable: false
   banner_img: /images/theme-banner.svg
   banner_img_height: 42
   default_index_img: /images/covers/default.svg

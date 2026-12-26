@@ -21,7 +21,7 @@
 - 导航滚动逻辑在 `source/js/navbar-scroll.js`。导航下沿离开横幅后，下滑隐藏，上滑显示磨砂底板。样式在 `source/css/theme-pink-ink.css`。首页较短时，可缩小窗口高度测试。
 - 字标悬停会放大和倾斜。系统开启减少动态效果时，字标仍有较小幅度的过渡。
 - 字标右上角的黄色竖线使用 `source/images/brand-spark.svg`。悬停样式在 `source/css/theme-pink-ink.css`。
-- 字标悬停音效放在 `source/audio/brand-hover.wav`。播放逻辑在 `source/js/brand-hover-sound.js`。浏览器通常要求访客先与页面交互才能播放声音。
+- 导航字标悬停和阅读完成共用 `source/audio/brand-hover.wav`。首页横幅中央的字标保持静音。`source/js/brand-hover-sound.js` 监听 `blog:reading-complete` 事件，按导航字标音量播放一次。浏览器通常要求访客先与页面交互才能播放声音。
 - 全站粉色墨线主题放在 `source/css/theme-pink-ink.css`。主题颜色和横幅配置在 `_config.fluid.yml`。首页插画和内页横幅分别使用 `source/images/theme-hero.svg` 和 `source/images/theme-banner.svg`。
 - 主题支持浅色和深色模式。修改主题颜色时，同时检查导航、文章卡片、游戏影集和移动端菜单。
 - 主题扩散动画在 `source/js/theme-wave.js`。脚本在快照更新时触发 Fluid 原有的点击处理。升级 Fluid 后检查桌面和移动端按钮的事件绑定位置。
@@ -39,6 +39,16 @@
 - 上线前将 `_config.yml` 中的 `url` 改为正式域名。
 
 - 关于页放在 source/about/index.md。使用 layout: about。启用主题配置后仍需创建页面。
+
+## 文章目录和阅读进度
+
+- 保持 `_config.fluid.yml` 的 `post.toc.enable` 为 `false`。否则 Fluid 会再加载一份目录。
+- `scripts/post-reading.js` 通过 Fluid 的 `postLeft` 插入 `source/_partials/post-reading.ejs`。水龙头和小狗的 SVG 都在模板里。
+- 样式和交互在 `source/css/post-reading.css` 和 `source/js/post-reading.js`。Fluid 用标题伪元素预留了 5rem。升级主题后检查目录跳转和高亮位置。
+- 迁移文章常用唯一的二级标题作总标题。下面有多个同级章节时，目录直接列出这些章节。文章设置 `toc: false` 时只显示进度条。
+- 目录和水滴共用一条 SVG 路径。路径按可见标题的位置绘制。改动目录缩进、行高或插画尺寸后，检查 `drawRoute` 中的转弯位置和末端对齐。
+- 进度按正文末尾计算。图片加载会改变正文高度。正文高度稳定后才触发洗澡。每次打开文章只触发一次。浏览器禁止自动播放时，保留动画，跳过铃声。
+
 ## CSDN 文章迁移
 
 - 迁移文章放在 `source/_posts/csdn-*.md`。每篇文章保留原文链接、日期、分类和标签。

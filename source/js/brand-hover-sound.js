@@ -1,11 +1,11 @@
-/* 字标悬停音效。浏览器首次交互后允许播放声音。 */
+/* 字标悬停和阅读完成共用一份音效。 */
 (() => {
   const script = document.currentScript;
   if (!script) return;
   const url = new URL('../audio/brand-hover.wav', script.src);
   const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-  const brands = document.querySelectorAll('#navbar .navbar-brand, #banner #subtitle.is-brand-typing');
-  if (!AudioContextClass || !brands.length) return;
+  const brands = document.querySelectorAll('#navbar .navbar-brand');
+  if (!AudioContextClass) return;
 
   let context;
   let bufferPromise;
@@ -32,8 +32,34 @@
     unlock().catch(() => {});
   }
 
+  function play(buffer, when = 0) {
+    const source = context.createBufferSource();
+    const gain = context.createGain();
+    gain.gain.value = 0.45;
+    source.buffer = buffer;
+    source.connect(gain).connect(context.destination);
+    source.onended = () => {
+      source.disconnect();
+      gain.disconnect();
+      if (playing === source) playing = null;
+    };
+    source.start(when);
+    return source;
+  }
+
   document.addEventListener('pointerdown', onGesture, { passive: true });
+  document.addEventListener('touchend', onGesture, { passive: true });
   document.addEventListener('keydown', onGesture);
+
+  document.addEventListener('blog:reading-complete', event => {
+    if (document.hidden) return;
+    onGesture();
+    const when = context.currentTime + event.detail.delay;
+    loadBuffer().then(buffer => {
+      // 若浏览器仍禁止播放，跳过本次音效，不在下次点击时补播。
+      if (buffer && context.state === 'running' && !document.hidden) play(buffer, when);
+    });
+  }, { once: true });
 
   brands.forEach(brand => {
     brand.addEventListener('pointerenter', event => {
@@ -50,18 +76,7 @@
         if (playing) {
           playing.stop();
         }
-        const source = context.createBufferSource();
-        const gain = context.createGain();
-        gain.gain.value = 0.45;
-        source.buffer = buffer;
-        source.connect(gain).connect(context.destination);
-        source.onended = () => {
-          source.disconnect();
-          gain.disconnect();
-          if (playing === source) playing = null;
-        };
-        playing = source;
-        source.start();
+        playing = play(buffer);
       }).catch(() => {});
     });
     brand.addEventListener('pointerleave', () => {
