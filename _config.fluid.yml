@@ -16,7 +16,7 @@ navbar:
         - { key: games, name: 游戏, link: /world/games/ }
         - { key: music, name: 音乐, link: /world/music/ }
     - { key: message, name: 留言板, link: /message/, icon: 'nav-community-icon nav-message-icon' }
-    - { key: recommendations, name: 热门组件推荐, link: /recommendations/, icon: 'nav-community-icon nav-recommendations-icon' }
+    - { key: recommendations, name: 开源项目推荐, link: /recommendations/, icon: 'nav-community-icon nav-recommendations-icon' }
     - { key: about, link: /about/, icon: 'iconfont icon-user-fill' }
 favicon: /images/brand-icon.svg
 apple_touch_icon: /images/brand-icon.svg

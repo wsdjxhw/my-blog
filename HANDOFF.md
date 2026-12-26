@@ -4,7 +4,8 @@
 - 主题配置放在 `_config.fluid.yml`。
 - 顶部导航也在 `_config.fluid.yml` 的 `navbar.menu` 中配置。归档、标签和分类放在“文章”的 `submenu` 下。各页面地址保持不变。
 - 留言板位于 `source/message/`。`scripts/community.js` 使用 utterances 将留言保存到 GitHub Issues。公开站点需在 `wsdjxhw/my-blog` 安装 utterances GitHub App，并启用 Issues。访客需登录 GitHub 留言。
-- 热门组件推荐位于 `source/recommendations/`。在 `source/_data/recommendations.yml` 中维护名称、作用和项目网址。
+- 开源项目推荐位于 `source/recommendations/`。在 `source/_data/recommendations.yml` 中维护名称、作用和项目网址。
+- 推荐页按 `category` 提供分类筛选。筛选逻辑在 `source/js/recommendations.js`。禁用 JavaScript 时仍显示全部项目。
 - 推荐卡片在桌面端每行两张。窄屏每行一张。点击卡片可打开项目网址。
 - 推荐页使用 `scripts/community.js` 中的页面模板。模板在生成时读取数据，避免 Markdown 缓存保留旧卡片。
 - 推荐卡片样式在 `source/css/recommendations.css`。预览脚本监听 CSS 和数据目录，变化后重启 Hexo，避免静态资源缓存过期。
@@ -30,6 +31,7 @@
 - 文章放在 `source/_posts/`。
 - 首次运行 `./tools/setup.ps1`。缺少 Node.js 或 npm 时，脚本会安装便携版到 `.tools/node`。
 - 使用 `./tools/blog.ps1 dev` 预览。使用 `./tools/blog.ps1 build` 生成 `public/`。
+- Windows 下可双击项目根目录的 `启动博客.cmd` 打开预览。双击 `.ps1` 可能会打开文本编辑器。
 - 本地预览由 `tools/dev.mjs` 启动。它监听站点配置和 `scripts/*.js`，变化后重启 Hexo。`scripts/dev-live-reload.js` 在预览中通知浏览器刷新。正式构建不启用此功能。
 - 预览同时监听 `source/`。资源直接从源码读取，响应禁用缓存。使用 `npm run check:preview -- http://localhost:4000/` 检查预览资源和自动刷新。修改 `tools/dev.mjs` 后需重新启动预览脚本。
 - 使用 `npm run check` 构建并检查静态输出。Hexo 会加载 `scripts/` 内的文件，因此辅助脚本放在 `tools/`。

@@ -26,3 +26,129 @@
   tags: [图表, JavaScript]
   description: 用于展示交互式图表和数据可视化的 JavaScript 库。
   url: https://github.com/apache/echarts
+- name: Naive UI
+  category: UI 组件
+  tone: teal
+  mark: N
+  tags: [Vue 3, TypeScript]
+  description: 支持主题定制的 Vue 3 组件库，适合构建管理后台。
+  url: https://github.com/tusen-ai/naive-ui
+- name: Ant Design Vue
+  category: UI 组件
+  tone: blue
+  mark: A
+  tags: [Vue 3, 企业应用]
+  description: 基于 Ant Design 设计规范的 Vue 组件库。
+  url: https://github.com/vueComponent/ant-design-vue
+- name: Ant Design
+  category: UI 组件
+  tone: blue
+  mark: A
+  tags: [React, 企业应用]
+  description: 提供表单、表格和布局等 React 组件。
+  url: https://github.com/ant-design/ant-design
+- name: Radix Primitives
+  category: UI 组件
+  tone: violet
+  mark: R
+  tags: [React, 无障碍]
+  description: 无样式的 React 基础组件，可用于定制交互和外观。
+  url: https://github.com/radix-ui/primitives
+- name: Mantine
+  category: UI 组件
+  tone: teal
+  mark: M
+  tags: [React, 主题]
+  description: 提供 React 界面组件和 Hooks，支持主题定制。
+  url: https://github.com/mantinedev/mantine
+- name: Tabler Icons
+  category: 图标库
+  tone: blue
+  mark: T
+  tags: [SVG, 图标]
+  description: 提供线性和填充风格的 SVG 图标，适合界面设计。
+  url: https://github.com/tabler/tabler-icons
+- name: Tailwind CSS
+  category: 样式工具
+  tone: teal
+  mark: T
+  tags: [CSS, 原子化]
+  description: 通过工具类组合页面样式，适合快速搭建界面。
+  url: https://github.com/tailwindlabs/tailwindcss
+- name: UnoCSS
+  category: 样式工具
+  tone: violet
+  mark: U
+  tags: [CSS, 按需生成]
+  description: 按需生成原子化 CSS，支持自定义规则和预设。
+  url: https://github.com/unocss/unocss
+- name: D3.js
+  category: 数据可视化
+  tone: blue
+  mark: D
+  tags: [SVG, 数据可视化]
+  description: 提供数据映射和绘图工具，可制作定制图表。
+  url: https://github.com/d3/d3
+- name: Chart.js
+  category: 数据可视化
+  tone: rose
+  mark: C
+  tags: [Canvas, 图表]
+  description: 基于 Canvas 的图表库，支持折线图、柱状图等。
+  url: https://github.com/chartjs/Chart.js
+- name: Monaco Editor
+  category: 编辑器
+  tone: blue
+  mark: M
+  tags: [代码编辑, Web]
+  description: 在浏览器中提供代码编辑、语法高亮和补全功能。
+  url: https://github.com/microsoft/monaco-editor
+- name: CodeMirror
+  category: 编辑器
+  tone: rose
+  mark: C
+  tags: [代码编辑, 扩展]
+  description: 可扩展的网页代码编辑器，支持多种语言语法。
+  url: https://github.com/codemirror/dev
+- name: Tiptap
+  category: 编辑器
+  tone: violet
+  mark: T
+  tags: [富文本, 扩展]
+  description: 基于 ProseMirror 的富文本编辑框架，可定制工具栏。
+  url: https://github.com/ueberdosis/tiptap
+- name: Vite
+  category: 构建工具
+  tone: violet
+  mark: V
+  tags: [开发服务器, 构建]
+  description: 提供前端开发服务器和生产构建工具。
+  url: https://github.com/vitejs/vite
+- name: Pinia
+  category: 状态管理
+  tone: rose
+  mark: P
+  tags: [Vue, 状态管理]
+  description: 为 Vue 应用提供响应式状态管理和开发工具支持。
+  url: https://github.com/vuejs/pinia
+- name: TanStack Query
+  category: 数据请求
+  tone: teal
+  mark: T
+  tags: [缓存, 服务端状态]
+  description: 管理数据请求、缓存和后台更新，支持多种前端框架。
+  url: https://github.com/tanstack/query
+- name: Axios
+  category: 数据请求
+  tone: blue
+  mark: A
+  tags: [HTTP, JavaScript]
+  description: 提供浏览器和 Node.js 中的 HTTP 请求功能。
+  url: https://github.com/axios/axios
+- name: Day.js
+  category: 工具库
+  tone: teal
+  mark: D
+  tags: [日期, JavaScript]
+  description: 轻量日期处理库，支持格式化、计算和插件扩展。
+  url: https://github.com/iamkun/dayjs

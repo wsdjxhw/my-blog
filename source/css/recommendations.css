@@ -1,3 +1,32 @@
+.recommendation-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.recommendation-filters[hidden],
+.page-content .recommendation-card[hidden] {
+  display: none;
+}
+
+.recommendation-filters button {
+  padding: 5px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  background: transparent;
+  color: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.recommendation-filters button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--surface-soft);
+  color: var(--accent);
+}
+
 .recommendation-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -129,6 +158,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .recommendation-filters button,
   .page-content .recommendation-card,
   .page-content .recommendation-card:hover { transition: none; transform: none; }
 }
