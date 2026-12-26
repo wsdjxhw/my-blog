@@ -1,0 +1,70 @@
+{
+  "name": "鸡蛋灌饼NB",
+  "avatar": "https://avatars.steamstatic.com/e1dde7fe207a397634580d4755f7890ccf24ddd7_full.jpg",
+  "level": 21,
+  "gameCount": 123,
+  "minutes": 209127,
+  "fortnight": 85,
+  "recent": [
+    582010,
+    431960
+  ],
+  "top": [
+    1180320,
+    431960,
+    582010,
+    367520,
+    2246340
+  ],
+  "games": [
+    {
+      "appid": 582010,
+      "name": "Monster Hunter: World",
+      "minutes": 19104,
+      "fortnight": 58,
+      "unlocked": 92,
+      "total": 100
+    },
+    {
+      "appid": 431960,
+      "name": "Wallpaper Engine",
+      "minutes": 31658,
+      "fortnight": 27,
+      "unlocked": 17,
+      "total": 17
+    },
+    {
+      "appid": 1180320,
+      "name": " War of the Three Kingdoms",
+      "minutes": 34041,
+      "fortnight": 0,
+      "unlocked": 0,
+      "total": 10
+    },
+    {
+      "appid": 367520,
+      "name": "Hollow Knight",
+      "minutes": 16645,
+      "fortnight": 0,
+      "unlocked": 63,
+      "total": 63
+    },
+    {
+      "appid": 2246340,
+      "name": "Monster Hunter Wilds",
+      "minutes": 10325,
+      "fortnight": 0,
+      "unlocked": 50,
+      "total": 50
+    },
+    {
+      "appid": 2357570,
+      "name": "Overwatch®",
+      "minutes": 25,
+      "fortnight": 0,
+      "unlocked": 0,
+      "total": 164
+    }
+  ],
+  "updatedAt": "2026-12-26T14:19:20.635Z"
+}
