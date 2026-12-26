@@ -156,8 +156,8 @@
   .preview-heading { padding: .5rem .75rem; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .post-preview, .preview-open .post-preview {
+
+  :where(:root:is([data-motion='reduced'], [data-motion='off'])) .post-preview,
+  :where(:root:is([data-motion='reduced'], [data-motion='off'])) .preview-open .post-preview {
     transition: none;
   }
-}

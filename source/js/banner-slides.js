@@ -6,16 +6,15 @@
   const images = new URL('../images/', document.currentScript.src);
   const slides = [
     [new URL('theme-hero.webp', images).href, '38% 50%'],
+    ...[
+      ['mai.jpg', '40% 32%'], ['cats-ink.jpg', '50% 50%'], ['kosaki.jpg', '51% 28%'],
+      ['lunch.jpg', '50% 6%'], ['duo.jpg', '50% 6%'], ['cats-dinner.jpg', '50% 50%']
+    ].map(([name, position]) => [new URL('banner/' + name, images).href, position, true]),
     [new URL('theme-banner.webp', images).href, '50% 50%']
   ];
-  const preview = document.getElementById('banner-preview');
-  if (preview && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
-    slides.splice(1, 0, ...JSON.parse(preview.textContent).map(([src, position]) => [src, position, true]));
-  }
 
   const interval = 8000;
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const key = 'blog:banner:' + slides.length;
+  const key = 'blog:banner:v3:' + slides.length;
   let index, remaining, paused;
   let visible = false, loading = false;
   let timer, deadline, current;
@@ -33,9 +32,10 @@
 
   function schedule() {
     stop();
-    toggle.setAttribute('aria-label', paused ? '播放封面轮播' : '暂停封面轮播');
-    toggle.classList.toggle('is-paused', paused);
-    if (paused || document.hidden || !visible || loading) return;
+    toggle.setAttribute('aria-label', window.blogMotion.off ? '下一张封面' : paused ? '播放封面轮播' : '暂停封面轮播');
+    toggle.classList.toggle('is-paused', paused && !window.blogMotion.off);
+    toggle.classList.toggle('is-next', window.blogMotion.off);
+    if (window.blogMotion.off || paused || document.hidden || !visible || loading) return;
     deadline = performance.now() + remaining;
     timer = setTimeout(() => {
       timer = null;
@@ -44,19 +44,21 @@
     }, remaining);
   }
 
-  async function show(next, restoring = false) {
+  async function show(next, restoring = false, manual = false, direction = 1) {
+    if (loading) return;
     loading = true;
     // 解码完成前保留当前画面。缺图时跳过，不清空横幅。
     for (let i = 0; i < slides.length; i++) {
-      const candidate = (next + i) % slides.length;
+      const candidate = (next + i * direction + slides.length) % slides.length;
       const [src, position, portrait = false] = slides[candidate];
       const image = new Image();
       image.className = 'banner-slide';
       image.alt = '';
-      image.style.objectPosition = position;
+      image.style.setProperty('--slide-position', position);
       image.src = src;
       try { await image.decode(); } catch { continue; }
-      if (!restoring && (paused || document.hidden || !visible)) break;
+      if (!restoring && ((!manual && paused) || document.hidden || !visible)) break;
+      if (candidate === index && current) break;
       let frame = image;
       if (portrait) {
         frame = document.createElement('div');
@@ -71,10 +73,10 @@
       current = frame;
       index = candidate;
       banner.classList.toggle('has-portrait', portrait);
-      if (previous && !restoring && !motion.matches) {
+      if (previous && !restoring && !window.blogMotion.reduced && frame.animate) {
         frame.animate([{ opacity: 0 }, { opacity: 1 }], {
           duration: 600, easing: 'ease-in-out'
-        }).finished.then(() => previous.remove());
+        }).finished.then(() => previous.remove(), () => previous.remove());
       } else {
         previous?.remove();
       }
@@ -88,7 +90,10 @@
     let saved;
     try { saved = JSON.parse(sessionStorage.getItem(key)); } catch {}
     index = slides.findIndex(([src]) => src === saved?.src);
-    if (index < 0) index = banner.style.backgroundImage.includes('theme-hero.webp') ? 0 : slides.length - 1;
+    if (index < 0) {
+      const initial = banner.style.backgroundImage.includes('theme-hero.webp') ? 'theme-hero.webp' : 'theme-banner.webp';
+      index = slides.findIndex(([src]) => src.endsWith(initial));
+    }
     remaining = saved?.remaining > 0 ? Math.min(saved.remaining, interval) : interval;
     paused = !!saved?.paused;
     show(index, true);
@@ -96,9 +101,31 @@
   }
 
   toggle.addEventListener('click', () => {
+    if (window.blogMotion.off) {
+      if (!loading) show((index + 1) % slides.length, false, true);
+      return;
+    }
     paused = !paused;
     schedule();
   });
+  let touch;
+  banner.addEventListener('touchstart', event => {
+    touch = null;
+    if (event.touches.length !== 1 || toggle.contains(event.target)) return;
+    touch = [event.touches[0].clientX, event.touches[0].clientY];
+  }, { passive: true });
+  banner.addEventListener('touchcancel', () => { touch = null; }, { passive: true });
+  banner.addEventListener('touchend', event => {
+    if (!touch || !event.changedTouches.length) return;
+    const dx = event.changedTouches[0].clientX - touch[0];
+    const dy = event.changedTouches[0].clientY - touch[1];
+    touch = null;
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.5 || loading) return;
+    stop();
+    remaining = interval;
+    show((index + (dx < 0 ? 1 : slides.length - 1)) % slides.length, false, true, dx < 0 ? 1 : -1);
+  }, { passive: true });
+  document.addEventListener('blog:motion-change', schedule);
   document.addEventListener('visibilitychange', schedule);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
@@ -111,7 +138,7 @@
     } catch {}
   });
   window.addEventListener('pageshow', event => {
-    if (event.persisted) restore();
+    if (event.persisted) schedule();
   });
   restore();
 })();

@@ -12,7 +12,6 @@
   const levelButton = nav?.querySelector('.reading-level');
   const drop = nav?.querySelector('.reading-drop');
   const compact = matchMedia('(max-width: 991px)');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
   function buildContents() {
     if (!list) return [];
@@ -104,7 +103,7 @@
     const distance = y >= end ? routeLength : from + (to - from) * fraction;
     course.parentNode.style.setProperty('--stream', distance + ' ' + routeLength);
     // 反光随正文滚动向下移动，停下阅读时不循环播放。
-    if (!reduced.matches) course.parentNode.style.setProperty('--ripple', -y / 4);
+    if (!window.blogMotion.reduced) course.parentNode.style.setProperty('--ripple', -y / 4);
     drop.style.offsetDistance = distance + 'px';
     if (y >= end && lastPercent !== 100) scroller.scrollTop = scroller.scrollHeight;
   }
@@ -214,7 +213,7 @@
         washed = true;
         bath.classList.add('is-washed');
         document.dispatchEvent(new CustomEvent('blog:reading-complete', {
-          detail: { delay: reduced.matches ? 0 : .42 }
+          detail: { delay: window.blogMotion.reduced ? 0 : .42 }
         }));
       }, 240);
     }

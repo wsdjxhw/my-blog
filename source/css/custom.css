@@ -290,20 +290,22 @@ body:has(main #board) > footer {
   .gallery-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+
+  :where(:root:is([data-motion='reduced'], [data-motion='off'])) *,
+  :where(:root:is([data-motion='reduced'], [data-motion='off'])) *::before,
+  :where(:root:is([data-motion='reduced'], [data-motion='off'])) *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 
-  #navbar .navbar-brand strong {
+  :where(:root:is([data-motion='reduced'], [data-motion='off'])) #navbar .navbar-brand strong {
     --brand-scale: 1.035;
     --brand-angle: -2deg;
     --brand-lift: 0px;
     transition-duration: 140ms !important;
   }
-}
 
 .gallery-bili {
   position: relative;

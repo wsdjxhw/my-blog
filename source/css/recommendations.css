@@ -157,8 +157,7 @@
   .recommendation-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .recommendation-filters button,
-  .page-content .recommendation-card,
-  .page-content .recommendation-card:hover { transition: none; transform: none; }
-}
+
+  :where(:root:is([data-motion='reduced'], [data-motion='off'])) .recommendation-filters button,
+  :where(:root:is([data-motion='reduced'], [data-motion='off'])) .page-content .recommendation-card,
+  :where(:root:is([data-motion='reduced'], [data-motion='off'])) .page-content .recommendation-card:hover { transition: none; transform: none; }

@@ -12,6 +12,7 @@ hexo.theme.setView('music.ejs', `
 <% if (first) { %>
 <link rel="stylesheet" href="<%= url_for('/css/music.css') %>">
 <script defer src="<%= url_for('/js/music.js') %>"></script>
+<script defer src="<%= url_for('/js/music-navigation.js') %>"></script>
 <article class="music" aria-label="音乐播放器">
   <section class="music-list" aria-label="歌单">
     <h2>
@@ -63,6 +64,10 @@ hexo.theme.setView('music.ejs', `
     <div class="music-error" role="status"></div>
   </section>
 </article>
+<aside class="music-dock" aria-label="音乐" hidden>
+  <a href="<%= url_for('/world/music/') %>" aria-label="返回音乐页"><img alt="" width="36" height="36"></a>
+  <button type="button" aria-label="暂停"></button>
+</aside>
 <% } else { %>
   <p>暂无音乐记录。</p>
 <% } %>

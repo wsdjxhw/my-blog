@@ -413,12 +413,73 @@
   .music-sleeve::after { bottom: 34%; width: 21%; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .music *, .music *::after {
+
+  :where(:root:is([data-motion='reduced'], [data-motion='off'])) .music *,
+  :where(:root:is([data-motion='reduced'], [data-motion='off'])) .music *::after {
     transition: none !important;
   }
-  /* 覆盖 custom.css 的全站 0.01ms 规则，保留唱片的播放状态反馈。 */
+  /* 保留唱片的播放状态反馈。 */
+  :where(:root:is([data-motion='reduced'], [data-motion='off']))
   .music-vinyl { animation-duration: 10s !important; }
-  .music.is-playing [aria-current="true"] .music-bars i { animation: none; }
-  .music-record:hover, .music-controls button:hover { transform: none; }
+:root[data-motion='reduced'] .music-vinyl { animation-iteration-count: infinite !important; }
+  :where(:root:is([data-motion='reduced'], [data-motion='off'])) .music.is-playing [aria-current="true"] .music-bars i { animation: none; }
+  :where(:root:is([data-motion='reduced'], [data-motion='off'])) .music-record:hover,
+  :where(:root:is([data-motion='reduced'], [data-motion='off'])) .music-controls button:hover { transform: none; }
+
+/* 听歌时，其他页面独立滚动。隐藏原页面，保留正在播放的音频。 */
+body:has(> .music-page) > :is(header, main, footer, .modal-backdrop) {
+  display: none !important;
+}
+
+.music-page {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--board-bg-color);
+}
+
+.music-dock:not([hidden]) {
+  position: fixed;
+  z-index: 1;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  display: flex;
+  padding: 2px;
+  border: 2px solid var(--ink);
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: 2px 3px 0 var(--ink);
+}
+
+.music-dock :is(a, button) {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  background: none;
+  color: var(--post-heading-color);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.music-dock img {
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.music-dock svg {
+  width: 22px;
+  fill: currentColor;
+}
+
+.music-dock button:not(.is-playing) path:last-child,
+.music-dock button.is-playing path:first-child { display: none; }
+
+.music-dock :is(a, button):is(:hover, :focus-visible) {
+  background: var(--surface-soft);
+  color: var(--accent);
 }

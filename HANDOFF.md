@@ -1,5 +1,13 @@
 # 博客项目
 
+## 全站动效
+
+- 首页右下角的齿轮提供正常、减弱和关闭三档。默认正常。选择保存在 `localStorage`，同站标签页会同步。
+- 站内档位独立于系统动效设置。正常档播放完整动效。减弱档降低位移或速度。关闭档停止装饰动画。
+- 关闭档停止横幅自动换图。横幅按钮可手动切换下一张。阅读进度和音乐播放功能仍可使用。
+- `scripts/motion-settings.js` 注入设置。`source/js/motion-settings.js` 在页面内容绘制前恢复档位。其他脚本读取 `window.blogMotion`，并监听 `blog:motion-change`。
+- CSS 使用根元素的 `data-motion`。新增循环动画时检查减弱档的时长和关闭档的静止状态。运行 `node --test tools/test-motion-settings.cjs` 检查设置逻辑。
+
 - 使用 Hexo 和 Fluid 生成静态博客。
 - 主题配置放在 `_config.fluid.yml`。
 - 顶部导航也在 `_config.fluid.yml` 的 `navbar.menu` 中配置。归档、标签和分类放在“文章”的 `submenu` 下。各页面地址保持不变。
@@ -18,8 +26,9 @@
 - 发表入口位于 `source/message/write/`。utterances 使用固定 Issue 编号。发表页显示历史记录和输入框。跨站 iframe 不做裁切。
 - “精神世界”目前包含游戏和音乐入口。页面放在 `source/world/`。
 - 音乐页使用 `scripts/music.js` 中的 `music` 布局。按 `source/_data/music.yml` 的顺序播放。每首填写 `title`、`artist`、`cover` 和 `audio`。可选填 `album` 和 `genre`。当前三首是 Sound 生成的试听曲，封面由 imagegen 生成。
+- 首次播放后，`source/js/music-navigation.js` 保留原播放器。站内链接用同源 iframe 显示目标页，外层维护地址和历史记录。左下角可暂停，点封面回音乐页。刷新或离开站点会结束播放。部署时需允许同源页面嵌入。
 - 音频和方形封面放在 `source/media/music/`。本机预览通过 `scripts/dev-fresh-assets.js` 处理这个目录的分段请求。Hexo 默认动态路由会使拖动进度条后跳回开头。上线后也要检查音频的 Range 请求能否返回 206。
-- 唱片旋转表示正在播放。普通模式每圈 5 秒，减少动态效果时每圈 10 秒。暂停时保留角度。检查两种模式下的实际转角，不能只看播放按钮。
+- 唱片旋转表示正在播放。正常模式每圈 5 秒，减弱时每圈 10 秒。关闭时唱片静止。暂停时保留角度。检查各档位的实际转角。
 - 游戏影集按 `source/media/games/游戏名/` 下的 `images/` 和 `videos/` 自动分组。可用 `covers/` 存视频封面，用 `thumbs/` 存图片缩略图。标题和文案放在 `source/_data/game-gallery.yml`。渲染脚本为 `scripts/game-gallery.js`，交互脚本为 `source/js/game-gallery.js`。
 - 游戏目录即使没有素材，也会显示筛选入口。空目录用 `.gitkeep` 保留。
 - 游戏按钮的悬停图标放在 `source/media/games/游戏名/` 下。用 `icon.svg`、`icon.webp` 或 `icon.png`，每个游戏只放一个。建议用透明背景。图标保留 `data-no-lazyload`，避免 Fluid 把它换成加载占位图。
@@ -27,19 +36,21 @@
 - 自定义样式放在 `source/css/custom.css`。
 - 导航字标使用 `source/images/brand-wsdjxhw.svg`。名称在 `_config.fluid.yml` 的 `navbar.blog_title` 中设置。更换字标时同步修改自定义样式中的图片地址。
 - 导航滚动逻辑在 `source/js/navbar-scroll.js`。导航下沿离开横幅后，下滑隐藏，上滑显示磨砂底板。样式在 `source/css/theme-pink-ink.css`。首页较短时，可缩小窗口高度测试。
-- 字标悬停会放大和倾斜。系统开启减少动态效果时，字标仍有较小幅度的过渡。
+- 字标悬停会放大和倾斜。站内动效设为减弱时，字标使用较小幅度的过渡。
 - 字标右上角的黄色竖线使用 `source/images/brand-spark.svg`。悬停样式在 `source/css/theme-pink-ink.css`。
 - 导航字标和阅读完成共用 `source/audio/brand-hover.wav`。首页横幅中央的字标保持静音。导航字标在电脑上悬停播放，在手机上点击播放。手机点击后稍等再跳转，避免页面卸载打断铃声。`source/js/brand-hover-sound.js` 监听 `blog:reading-complete` 事件播放一次。
 - 全站粉色墨线主题放在 `source/css/theme-pink-ink.css`。主题颜色和横幅配置在 `_config.fluid.yml`。首页和普通内页共用 `source/js/banner-slides.js`。每 8 秒换图。同一标签页用 `sessionStorage` 保留进度和暂停状态。减少动态效果时直接换图。
 - 默认首图为 `source/images/theme-hero.webp` 和 `source/images/theme-banner.webp`。两张图来自みんちりえ的[樱花街道](https://min-chi.material.jp/fm/bg_c/street_in_spring/)和[黄昏天台](https://min-chi.material.jp/fm/bg_c/school_rooftop/)。不要单独作为素材分发。游戏页保留 `theme-banner.svg`。游戏影集的邮票仍用 `theme-hero.svg`。
-- 动漫图仅供本机预览。文件放在 Git 忽略的 `.tools/banner-preview/`。文件名和取景位置见 `scripts/dev-banner-preview.js`。用 `./tools/blog.ps1 dev` 启动并通过 localhost 访问。缺图时自动跳过。不要将这些图放入 `source/` 或 `public/`。
-- 京剧猫预览图 `cats-ink.jpg` 使用[墨紫插画](https://i2.hdslb.com/bfs/archive/485b47639801bfeb96a61fef04b29e0848be4810.jpg)，尺寸为 1728×1080。`cats-dinner.jpg` 使用[白糖插画](https://i0.hdslb.com/bfs/archive/34ab25d377026c2617594207df00d07ca5c3579e.jpg)，尺寸为 1920×1082。文件名沿用旧配置。
+- 首页和普通内页共用八张轮播图。六张动漫图放在 `source/images/banner/`。本机预览和正式构建读取相同资源。顺序和取景位置在 `source/js/banner-slides.js`。缺图时自动跳过。
+- 手机端完整显示动漫图。背景用同图模糊填充。左右滑动横幅可切图。竖向滑动仍可滚动页面。
+- 京剧猫图 `cats-ink.jpg` 使用[墨紫插画](https://i2.hdslb.com/bfs/archive/485b47639801bfeb96a61fef04b29e0848be4810.jpg)，尺寸为 1728×1080。`cats-dinner.jpg` 使用[白糖插画](https://i0.hdslb.com/bfs/archive/34ab25d377026c2617594207df00d07ca5c3579e.jpg)，尺寸为 1920×1082。文件名沿用旧配置。发布前确认各图片的使用许可。
 - 主题支持浅色和深色模式。修改主题颜色时，同时检查导航、文章卡片、游戏影集和移动端菜单。
 - 主题扩散动画在 `source/js/theme-wave.js`。脚本在快照更新时触发 Fluid 原有的点击处理。升级 Fluid 后检查桌面和移动端按钮的事件绑定位置。
 - 窄屏时，主题按钮移到导航折叠按钮旁。脚本保留原按钮并在宽屏时移回。移动菜单隐藏重复入口。
-- 主题按钮在开启“减少动态效果”时也播放海浪动画。浏览器不支持视图过渡时直接切换。首页插画在亮暗主题下相同，需检查浪尖经过插画时是否可见。
+- 主题按钮在正常档播放海浪动画。减弱、关闭或浏览器不支持视图过渡时直接切换。首页插画在亮暗主题下相同，需检查浪尖经过插画时是否可见。
 - 横幅标题由 `source/js/banner-typewriter.js` 循环输入和删除。光标样式在主题 CSS 中。Fluid 自带打字效果保持关闭，避免重复运行。
 - Fluid 内容区铺满展示图下方。正文仍使用主题的阅读宽度。相关样式在 `source/css/custom.css` 的内容区规则中。
+- 波浪和小船通过 Fluid 的 `header` 插入，独立于轮播和游戏换图。前浪每个 `--cycle` 移动一个波长。小船每四个周期往返一次。`--phase` 根据船的位置和波浪进度计算起伏。修改浪形或航线后，检查船底是否贴合水面，掉头时船身是否可见。
 - 文章放在 `source/_posts/`。
 - 归档页不分页。文章按日期倒序排列。分页配置在 `_config.yml` 的 `archive_generator` 下。
 - 归档页使用 `scripts/archive-timeline.js` 渲染年份列表和写作日历。日历按月统计，点击有文章的月份可跳到该月首篇。样式在 `source/css/archive-timeline.css`。
@@ -58,7 +69,8 @@
 
 - 关于页使用 Fluid 的 `about` 布局。在 `_config.fluid.yml` 的 `about` 下设置浏览器标题 `title`、横幅标题 `subtitle`、头像和昵称。导航名称单独设置。
 - 欢迎语和 GitHub 链接在 `source/about/index.md`。保留 `lazyload: false` 让首屏头像直接加载。骑士和单字共用 `source/css/about.css` 的 `--step` 宽度。`source/js/about.js` 根据字数计算落点。
-- 开启“减少动态效果”时，小骑士降低跳跃高度和速度，文字只变色。点击欢迎语可暂停或继续。验收时检查两种模式下的实际移动。
+- 小骑士的身体在 `source/images/about-knight.svg`。骨钉、弧光和火花在关于页的内联 SVG 中。两者共用 80 × 72 的坐标系。骨钉绕手心 (49, 52) 下劈，刀尖落在 (40, 94)。保留 SVG 的 `overflow: visible`，避免裁掉刀尖。
+- 动效设为减弱时，小骑士降低反弹高度和速度，隐藏弧光和火花，文字只变色。关闭时骑士静止。点击欢迎语可暂停或继续。
 
 ## 文章目录和阅读进度
 

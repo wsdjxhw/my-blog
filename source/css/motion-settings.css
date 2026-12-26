@@ -1,0 +1,117 @@
+.motion-settings {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 1030;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  color: var(--post-heading-color, var(--ink));
+  font: 500 14px/1.4 -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+.motion-settings[hidden] { display: none; }
+
+.motion-settings-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 2px 3px 0 var(--card-shadow);
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease-out;
+}
+
+.motion-settings-toggle:hover { background: var(--surface-soft); }
+.motion-settings-toggle:active { transform: translateY(1px); }
+.motion-settings-toggle svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.motion-settings-panel {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  right: 0;
+  width: 156px;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 2px 3px 0 var(--card-shadow);
+}
+
+.motion-settings-panel[hidden] { display: none; }
+.motion-settings-panel legend {
+  float: none;
+  width: auto;
+  margin: 0 0 5px;
+  padding: 0 5px;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 700;
+}
+.motion-settings-panel label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  margin: 0;
+  padding: 4px 6px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.motion-settings-panel label:has(input:checked),
+.motion-settings-panel label:hover { background: var(--surface-soft); }
+.motion-settings-panel input { margin: 0; accent-color: var(--accent); }
+
+/* 首页的返回顶部按钮与设置入口分开。 */
+body:has(.motion-settings) #scroll-top-button { right: 76px !important; }
+
+/* 恢复 Bootstrap 在系统减弱动效时关闭的过渡。 */
+:root[data-motion='normal'] .fade { transition: opacity .15s linear; }
+:root[data-motion='normal'] .collapsing { transition: height .35s ease; }
+:root[data-motion='normal'] .modal.fade .modal-dialog { transition: transform .3s ease-out; }
+
+:root[data-motion='off'] *,
+:root[data-motion='off'] *::before,
+:root[data-motion='off'] *::after {
+  scroll-behavior: auto !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+:root[data-motion='off'] .banner-typing-cursor { display: none; }
+:root[data-motion='off'] #navbar .navbar-brand:is(:hover, :focus-visible) strong,
+:root[data-motion='off'] .index-card:hover,
+:root[data-motion='off'] .digest-post:hover,
+:root[data-motion='off'] .game-print:hover,
+:root[data-motion='off'] .motion-settings-toggle:active { transform: none; }
+
+.banner-toggle.is-next::before {
+  width: 0;
+  height: 0;
+  margin-left: 0;
+  border: 6px solid transparent;
+  border-right: 0;
+  border-left: 9px solid;
+}
+.banner-toggle.is-next::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 12px;
+  margin-left: 12px;
+  background: currentColor;
+}

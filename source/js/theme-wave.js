@@ -100,7 +100,7 @@
     let transition;
     const animations = [];
     try {
-      if (!document.startViewTransition || !window.KeyframeEffect ||
+      if (window.blogMotion.reduced || !document.startViewTransition || !window.KeyframeEffect ||
           !('pseudoElement' in KeyframeEffect.prototype)) {
         applyTheme();
         return;

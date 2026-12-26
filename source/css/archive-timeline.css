@@ -261,6 +261,5 @@ a.archive-cell:focus-visible {
   .archive-category { display: none; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .archive-timeline * { transition-duration: 0.01ms !important; }
-}
+
+  :where(:root:is([data-motion='reduced'], [data-motion='off'])) .archive-timeline * { transition-duration: 0.01ms !important; }

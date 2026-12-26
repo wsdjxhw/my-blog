@@ -1,0 +1,17 @@
+<div class="banner-sea" aria-hidden="true">
+  <% for (const layer of ['far', 'middle', 'near']) { %>
+    <svg class="sea-wave sea-wave-<%= layer %>" viewBox="0 0 400 40" preserveAspectRatio="none">
+      <path d="M0 0 c20 0 30 24 50 24 s30-24 50-24 30 24 50 24 30-24 50-24 30 24 50 24 30-24 50-24 30 24 50 24 30-24 50-24 V40 H0Z"/>
+    </svg>
+  <% } %>
+  <svg class="sea-boat" viewBox="0 0 88 80" fill="none" stroke="#302039" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M42 63V6"/>
+    <path fill="#ffcb55" d="M42 6Q34 1 22 6L28 10 22 15Q33 10 42 14Z"/>
+    <path fill="#fff9eb" d="M37 18Q27 39 10 55L37 52Z"/>
+    <path fill="#ff86aa" d="M47 12Q68 27 76 55Q62 50 47 53Z"/>
+    <path fill="#ffeddf" stroke="none" d="M48.4 27Q58 30 64 35L69 43Q58 37 48.4 38Z"/>
+    <path fill="#fff4de" d="M9 59Q42 63 80 57L75 65H14Z"/>
+    <path fill="#ed527e" d="M13 64Q44 67 76 63Q70 74 61 77H27Q18 74 13 64Z"/>
+    <path d="M29 70h4m7 0h4m7 0h4" stroke="#fff4de"/>
+  </svg>
+</div>

@@ -20,7 +20,6 @@
   title.replaceChildren(accessible, visible, cursor);
   if (brand) title.classList.add('is-brand-typing');
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let count = 0;
   let deleting = false;
   let timer;
@@ -34,7 +33,7 @@
 
   function schedule(delay) {
     clearTimeout(timer);
-    if (!document.hidden) {
+    if (!document.hidden && !window.blogMotion.off) {
       timer = setTimeout(step, delay);
     }
   }
@@ -47,23 +46,23 @@
         deleting = false;
         schedule(500);
       } else {
-        schedule(reducedMotion.matches ? 90 : 45);
+        schedule(window.blogMotion.reduced ? 90 : 45);
       }
     } else {
       count++;
       render();
       if (count === characters.length) {
         deleting = true;
-        schedule(reducedMotion.matches ? 3000 : 2200);
+        schedule(window.blogMotion.reduced ? 3000 : 2200);
       } else {
-        schedule(reducedMotion.matches ? 140 : 85);
+        schedule(window.blogMotion.reduced ? 140 : 85);
       }
     }
   }
 
   function updateMotion() {
     clearTimeout(timer);
-    count = 0;
+    count = window.blogMotion.off ? characters.length : 0;
     deleting = false;
     render();
     schedule(450);
@@ -73,6 +72,6 @@
     clearTimeout(timer);
     if (!document.hidden) schedule(450);
   });
-  reducedMotion.addEventListener('change', updateMotion);
+  document.addEventListener('blog:motion-change', updateMotion);
   updateMotion();
 })();

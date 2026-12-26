@@ -34,11 +34,11 @@
     const previous = activeBanner;
     activeBanner = image;
     const layer = image || previous;
-    if (layer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (layer && !window.blogMotion.reduced) {
       const fade = image
         ? layer.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250, easing: 'ease-out' })
         : layer.animate([{ opacity: getComputedStyle(layer).opacity }, { opacity: 0 }], { duration: 200, easing: 'ease-in' });
-      await fade.finished;
+      try { await fade.finished; } catch {}
     }
     previous?.remove();
   }

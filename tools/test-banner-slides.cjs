@@ -1,0 +1,93 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const vm = require('node:vm');
+
+const script = readFileSync('source/js/banner-slides.js', 'utf8');
+const flush = () => new Promise(resolve => setImmediate(resolve));
+
+function createCarousel(failed = '') {
+  class Element {
+    constructor() {
+      this.children = [];
+      this.events = {};
+      this.style = { setProperty() {}, backgroundImage: 'url(theme-hero.webp)' };
+      this.classList = { toggle() {} };
+    }
+    append(child) { this.children.push(child); child.parent = this; }
+    prepend(child) { this.children.unshift(child); child.parent = this; }
+    after(child) {
+      this.parent.children.splice(this.parent.children.indexOf(this) + 1, 0, child);
+      child.parent = this.parent;
+    }
+    remove() { this.parent.children.splice(this.parent.children.indexOf(this), 1); }
+    contains(element) { return element === this; }
+    setAttribute() {}
+    addEventListener(name, fn) { this.events[name] = fn; }
+    async decode() { if (failed && this.src.includes(failed)) throw Error('Missing image'); }
+  }
+  const banner = new Element();
+  const document = {
+    currentScript: { src: 'https://example.test/js/banner-slides.js' },
+    querySelector: selector => selector === '.game-gallery' ? null : banner,
+    createElement: () => new Element(),
+    addEventListener() {},
+    hidden: false
+  };
+  const timers = new Map();
+  let id = 0;
+  const context = {
+    document, URL, Image: Element, matchMedia: () => ({ matches: true }),
+    performance: { now: () => 0 },
+    sessionStorage: { getItem: () => null, setItem() {} },
+    window: { blogMotion: { reduced: true, off: false }, addEventListener() {} },
+    IntersectionObserver: class { constructor(fn) { this.fn = fn; } observe() { this.fn([{ isIntersecting: true }]); } },
+    setTimeout: fn => { timers.set(++id, fn); return id; },
+    clearTimeout: timer => timers.delete(timer)
+  };
+  vm.runInNewContext(script, context);
+  return {
+    banner, timers,
+    image: () => {
+      const slide = banner.children.find(child => child.className?.includes('banner-slide'));
+      return (slide?.children[0] || slide)?.src?.split('/').at(-1);
+    },
+    tick: async () => {
+      const [timer, fn] = timers.entries().next().value;
+      timers.delete(timer);
+      fn();
+      await flush();
+    },
+    swipe: async (from, to) => {
+      banner.events.touchstart({ target: banner, touches: [{ clientX: from, clientY: 20 }] });
+      banner.events.touchend({ changedTouches: [{ clientX: to, clientY: 20 }] });
+      await flush();
+    }
+  };
+}
+
+test('八张站点图片依次播放并循环', async () => {
+  const carousel = createCarousel();
+  await flush();
+  const seen = [carousel.image()];
+  for (let i = 0; i < 8; i++) {
+    await carousel.tick();
+    seen.push(carousel.image());
+  }
+  assert.deepEqual(seen, [
+    'theme-hero.webp', 'mai.jpg', 'cats-ink.jpg', 'kosaki.jpg', 'lunch.jpg',
+    'duo.jpg', 'cats-dinner.jpg', 'theme-banner.webp', 'theme-hero.webp'
+  ]);
+});
+
+test('暂停后仍可滑动，缺图时继续轮播', async () => {
+  const carousel = createCarousel('mai.jpg');
+  await flush();
+  carousel.banner.children.find(child => child.className === 'banner-toggle').events.click();
+  assert.equal(carousel.timers.size, 0);
+  await carousel.swipe(200, 100);
+  assert.equal(carousel.image(), 'cats-ink.jpg');
+  await carousel.swipe(100, 200);
+  assert.equal(carousel.image(), 'theme-hero.webp');
+  assert.equal(carousel.timers.size, 0);
+});

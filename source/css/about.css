@@ -81,14 +81,27 @@
   transform-origin: 50% 100%;
 }
 
-.about-knight::before {
-  content: '';
+.about-knight .about-strike {
   display: block;
   width: 1.7em;
   height: 1.53em;
   margin-left: -.225em;
+  overflow: visible;
   background: url('../images/about-knight.svg') center / contain no-repeat;
   filter: drop-shadow(0 0 1px light-dark(transparent, #fff0f5));
+}
+
+.about-nail {
+  transform-origin: 49px 52px;
+  transform: rotate(-34deg);
+}
+
+.about-arc {
+  transform-origin: 49px 52px;
+}
+
+.about-impact {
+  transform-origin: 40px 94px;
 }
 
 .markdown-body .about-github {
@@ -125,9 +138,8 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .markdown-body .about-github {
+
+  :where(:root:is([data-motion='reduced'], [data-motion='off'])) .markdown-body .about-github {
     transform: none !important;
     transition: none;
   }
-}

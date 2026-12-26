@@ -5,6 +5,8 @@ import { execFileSync } from 'node:child_process';
 const files = [
   'index.html', 'about/index.html', 'archives/index.html',
   'images/theme-hero.webp', 'images/theme-banner.webp', 'js/banner-slides.js',
+  ...['mai.jpg', 'cats-ink.jpg', 'kosaki.jpg', 'lunch.jpg', 'duo.jpg', 'cats-dinner.jpg']
+    .map(name => `images/banner/${name}`),
   'world/games/index.html', 'world/music/index.html',
   'message/index.html', 'recommendations/index.html',
   'message/write/index.html', 'message/comments.json', 'css/message-board.css', 'js/message-board.js',
@@ -24,6 +26,11 @@ for (const directory of ['css', 'js']) {
   }
 }
 const home = readFileSync('public/index.html', 'utf8');
+const about = readFileSync('public/about/index.html', 'utf8');
+if (!home.includes('class="motion-settings"') || about.includes('class="motion-settings"') ||
+    !home.includes('/js/motion-settings.js') || !about.includes('/js/motion-settings.js')) {
+  throw new Error('动效设置入口或全站脚本缺失。');
+}
 if (existsSync('public/__banner-preview') || home.includes('id="banner-preview"') || home.includes('/__banner-preview/')) {
   throw new Error('正式构建包含本机预览横幅。');
 }
@@ -59,4 +66,6 @@ if (!recommendations.includes('recommendation-card__tags') || !recommendations.i
   throw new Error('Recommendation card details are missing.');
 }
 execFileSync(process.execPath, ['--test', 'tools/test-game-bilibili.cjs'], { stdio: 'inherit' });
+execFileSync(process.execPath, ['--test', 'tools/test-banner-slides.cjs'], { stdio: 'inherit' });
+execFileSync(process.execPath, ['--test', 'tools/test-motion-settings.cjs'], { stdio: 'inherit' });
 console.log('Static output checks passed.');

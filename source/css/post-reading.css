@@ -109,8 +109,8 @@
   transition: opacity 250ms ease-out 350ms;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .is-washed .bath-splash {
+
+  :where(:root[data-motion='normal']) .is-washed .bath-splash {
     transform-origin: 50% 12%;
     animation: bath-splash 580ms ease-out;
   }
@@ -120,11 +120,11 @@
     65% { transform: translateY(-4px) scale(.88); }
     to { opacity: 0; transform: translateY(12px) scale(1.05); }
   }
-  .is-washed .bath-pup {
+  :where(:root[data-motion='normal']) .is-washed .bath-pup {
     transform-origin: 50% 60%;
     animation: bath-shake 460ms ease-out 140ms;
   }
-  .is-washed .bath-stars {
+  :where(:root[data-motion='normal']) .is-washed .bath-stars {
     transform-origin: 50% 32%;
     animation: bath-sparkle 550ms ease-out 380ms;
   }
@@ -137,7 +137,6 @@
     from { transform: scale(.5); }
     55% { transform: scale(1.08); }
   }
-}
 
 #reading-nav {
   min-width: 0;
@@ -388,9 +387,9 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .reading *, .reading *::after {
+
+  :where(:root:is([data-motion='reduced'], [data-motion='off'])) .reading *,
+  :where(:root:is([data-motion='reduced'], [data-motion='off'])) .reading *::after {
     transition: none !important;
     animation: none !important;
   }
-}
