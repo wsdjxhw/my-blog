@@ -27,7 +27,8 @@
 - 发表入口位于 `source/message/write/`。utterances 使用固定 Issue 编号。发表页显示历史记录和输入框。跨站 iframe 不做裁切。
 - “精神世界”包含游戏、音乐、动漫和书架。页面放在 `source/world/`。
 - 动漫海报墙和书架分别按 `source/_data/anime.yml` 和 `source/_data/books.yml` 的顺序展示。必填 `title`、`category`、`cover`、`intro`，动漫另填 `year`，书籍另填 `author`。可用 `progress` 写进度、`note` 写感想。分类多于一个时自动显示筛选。布局由 `scripts/collection.js` 注册，模板在 `source/_partials/collection.ejs`，样式和交互使用 `collection` 同名文件。
-- 动漫可用 `position` 调整横图的水平取景，`detail` 指定详情图。`source/images/anime/` 的海报来自[辉夜大小姐想让我告白](https://bangumi.tv/subject/248175)、[喜欢本大爷的竟然只有你一个？](https://gnn.gamer.com.tw/detail.php?sn=187012)和[纳米神兵](https://baike.so.com/gallery/list?eid=7471545&ghid=first&pic_idx=1&sid=24850281)。发布前确认图片使用许可。
+- 动漫海报和详情图单独存放在 `source/images/anime/`，避免与站内横幅等图片重复。可用 `position` 调整横图的水平取景，`detail` 指定详情图。发布前确认图片使用许可。
+- 图片来源有《京剧猫》的[海报](https://www.themoviedb.org/tv/89104/images/posters?language=zh-CN)和[插画](https://i2.hdslb.com/bfs/archive/7fcda8cd802acb624ac67e6fcfa19579fda7c315.jpg)、《恋人不行》的[海报](https://www.watanare-anime.com/news/post-21)和[第一集剧照](https://www.watanare-anime.com/story/post-1)，以及[辉夜大小姐想让我告白](https://bangumi.tv/subject/248175)、[喜欢本大爷的竟然只有你一个？](https://gnn.gamer.com.tw/detail.php?sn=187012)和[纳米神兵](https://baike.so.com/gallery/list?eid=7471545&ghid=first&pic_idx=1&sid=24850281)的海报。
 - 书架的 `jianghu.webp` 是 imagegen 生成的双联画，`panel` 选 `left` 或 `right`。新增书目可直接使用独立的 2:3 竖版底图，省略 `panel`，右上角给书名留白。
 - 音乐页使用 `scripts/music.js` 中的 `music` 布局。按 `source/_data/music.yml` 的顺序播放。每首填写 `title`、`artist`、`cover` 和 `audio`。可选填 `album` 和 `genre`。当前三首是 Sound 生成的试听曲，封面由 imagegen 生成。
 - 首次播放后，`source/js/music-navigation.js` 保留原播放器。站内链接用同源 iframe 显示目标页，外层维护地址和历史记录。左下角可暂停，点封面回音乐页。刷新或离开站点会结束播放。部署时需允许同源页面嵌入。
