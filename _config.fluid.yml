@@ -16,9 +16,16 @@ navbar:
       submenu:
         - { key: games, name: 游戏, link: /world/games/ }
         - { key: music, name: 音乐, link: /world/music/ }
+        - { key: anime, name: 动漫, link: /world/anime/ }
+        - { key: books, name: 书架, link: /world/books/ }
     - { key: message, name: 留言板, link: /message/, icon: 'nav-community-icon nav-message-icon' }
     - { key: recommendations, name: 开源项目推荐, link: /recommendations/, icon: 'nav-community-icon nav-recommendations-icon' }
     - { key: about, link: /about/, icon: 'iconfont icon-user-fill' }
+footer:
+  content: |
+    <a href="/about/">橘子饼的小站</a> ·
+    <a href="/atom.xml" type="application/atom+xml">RSS</a> ·
+    <a href="https://github.com/wsdjxhw" target="_blank" rel="noopener noreferrer">GitHub</a>
 favicon: /images/brand-icon.svg
 apple_touch_icon: /images/brand-icon.svg
 color:

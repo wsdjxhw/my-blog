@@ -12,7 +12,8 @@ hexo.extend.filter.register('theme_inject', injects => {
 const stylesheet = 'css/theme-pink-ink.css';
 let version;
 hexo.extend.filter.register('before_generate', () => {
-  version = hash('sha256', readFileSync(join(hexo.source_dir, stylesheet))).slice(0, 12);
+  const css = readFileSync(join(hexo.source_dir, stylesheet), 'utf8').replace(/\r\n/g, '\n');
+  version = hash('sha256', css).slice(0, 12);
 });
 
 // Hexo 的 css() 会给带查询参数的地址再补一次 .css，因此在渲染后加版本号。

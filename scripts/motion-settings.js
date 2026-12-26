@@ -6,7 +6,7 @@ hexo.extend.filter.register('theme_inject', injects => {
     <script src="<%= url_for('/js/motion-settings.js') %>"></script>
     <%- css('/css/motion-settings.css') %>
   `);
-  injects.bodyBegin.raw('motion-settings', `
+  injects.header.raw('motion-settings', `
     <% if (page.path === 'index.html') { %>
       <aside class="motion-settings" aria-label="动效设置" hidden>
         <button class="motion-settings-toggle" type="button" aria-label="动效设置" aria-expanded="false" aria-controls="motion-settings-panel">

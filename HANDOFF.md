@@ -25,7 +25,10 @@
 - GitHub 公共接口按访问者 IP 限流。限流或断网时，页面优先显示浏览器缓存，再读取 `source/message/comments.json` 快照。缓存可能不是最新留言。
 - 发布前可运行 `node tools/sync-message-board.mjs` 更新快照。可通过环境变量 `GITHUB_TOKEN` 提高接口额度。令牌只在同步进程中使用，不写入站点文件。同步失败时保留原快照。
 - 发表入口位于 `source/message/write/`。utterances 使用固定 Issue 编号。发表页显示历史记录和输入框。跨站 iframe 不做裁切。
-- “精神世界”目前包含游戏和音乐入口。页面放在 `source/world/`。
+- “精神世界”包含游戏、音乐、动漫和书架。页面放在 `source/world/`。
+- 动漫海报墙和书架分别按 `source/_data/anime.yml` 和 `source/_data/books.yml` 的顺序展示。必填 `title`、`category`、`cover`、`intro`，动漫另填 `year`，书籍另填 `author`。可用 `progress` 写进度、`note` 写感想。分类多于一个时自动显示筛选。布局由 `scripts/collection.js` 注册，模板在 `source/_partials/collection.ejs`，样式和交互使用 `collection` 同名文件。
+- 动漫可用 `position` 调整横图的水平取景，`detail` 指定详情图。`source/images/anime/` 的海报来自[辉夜大小姐想让我告白](https://bangumi.tv/subject/248175)、[喜欢本大爷的竟然只有你一个？](https://gnn.gamer.com.tw/detail.php?sn=187012)和[纳米神兵](https://baike.so.com/gallery/list?eid=7471545&ghid=first&pic_idx=1&sid=24850281)。发布前确认图片使用许可。
+- 书架的 `jianghu.webp` 是 imagegen 生成的双联画，`panel` 选 `left` 或 `right`。新增书目可直接使用独立的 2:3 竖版底图，省略 `panel`，右上角给书名留白。
 - 音乐页使用 `scripts/music.js` 中的 `music` 布局。按 `source/_data/music.yml` 的顺序播放。每首填写 `title`、`artist`、`cover` 和 `audio`。可选填 `album` 和 `genre`。当前三首是 Sound 生成的试听曲，封面由 imagegen 生成。
 - 首次播放后，`source/js/music-navigation.js` 保留原播放器。站内链接用同源 iframe 显示目标页，外层维护地址和历史记录。左下角可暂停，点封面回音乐页。刷新或离开站点会结束播放。部署时需允许同源页面嵌入。
 - 音频和方形封面放在 `source/media/music/`。本机预览通过 `scripts/dev-fresh-assets.js` 处理这个目录的分段请求。Hexo 默认动态路由会使拖动进度条后跳回开头。上线后也要检查音频的 Range 请求能否返回 206。
@@ -96,7 +99,8 @@
 
 - 首页第一页横幅占约八成屏高。首屏下方露出部分内容。横幅高度样式在 `source/css/theme-pink-ink.css`，生成配置在 `_config.fluid.yml` 的 `index` 下。
 
-- 首页第一页由 `scripts/home.js` 渲染。最近更新只显示前三篇文章。调整布局时修改 `source/css/theme-pink-ink.css` 中的 `.home-digest` 和 `.digest-post`。其他分页仍使用 Fluid 的 `.index-card`。
+- 首页第一页由 `scripts/home.js` 和 `source/_partials/home.ejs` 渲染。手机端按最近更新、我的近况、精神世界、我的作品、最近的碎碎念排列。首页仅展示这五个区域。调整布局时修改 `source/css/theme-pink-ink.css` 中的 `.home-digest` 和 `.digest-post`。其他分页仍使用 Fluid 的 `.index-card`。
+- 在 `source/_data/home.yml` 中编辑横幅标语、四条近况和一条碎碎念。最近更新取前三篇文章，摘要复用 `scripts/post-preview.js` 的 `post_summary`。我的作品取 `source/_data/projects.yml` 的前三项，点击直达对应 GitHub 仓库。
 - 首页拍立得由 `scripts/game-gallery.js` 中的 `gallery_postcard` 选图。它取首个有图片的游戏目录中的第一张图。优先使用同名缩略图。
 - 文章首页封面由文章的 index_img 字段控制。未设置时使用 _config.fluid.yml 中的 post.default_index_img。
 - 分类图标保存在 source/images/covers/。可以修改文章头部的 index_img 来指定封面。

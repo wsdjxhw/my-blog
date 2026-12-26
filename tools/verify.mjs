@@ -10,6 +10,7 @@ const files = [
   ...['mai.jpg', 'cats-ink.jpg', 'kosaki.jpg', 'lunch.jpg', 'duo.jpg', 'cats-dinner.jpg']
     .map(name => `images/banner/${name}`),
   'world/games/index.html', 'world/music/index.html',
+  'world/anime/index.html', 'world/books/index.html',
   'message/index.html', 'recommendations/index.html', 'projects/index.html',
   'images/projects-icon.svg', 'images/project-ledger.svg', 'images/project-blog.svg',
   'message/write/index.html', 'message/comments.json', 'css/message-board.css', 'js/message-board.js',
@@ -23,7 +24,9 @@ for (const directory of ['css', 'js']) {
   for (const entry of readdirSync(join('source', directory), { withFileTypes: true })) {
     if (!entry.isFile() || !/\.(css|js)$/.test(entry.name)) continue;
     const route = join(directory, entry.name);
-    if (!existsSync(join('public', route)) || !readFileSync(join('source', route)).equals(readFileSync(join('public', route)))) {
+    // Hexo 渲染文本时会把 Windows 换行转换为 LF。
+    const source = readFileSync(join('source', route), 'utf8').replace(/\r\n/g, '\n');
+    if (!existsSync(join('public', route)) || source !== readFileSync(join('public', route), 'utf8').replace(/\r\n/g, '\n')) {
       throw new Error(`Generated asset is stale: ${route}`);
     }
   }
@@ -60,8 +63,29 @@ if (!home.includes('/js/banner-slides.js') || !home.includes('theme-hero.webp') 
 if (!home.includes('custom.css') || !home.includes('/about/')) {
   throw new Error('Homepage about link or custom stylesheet is missing.');
 }
-if (!home.includes('/world/games/') || !home.includes('/world/music/')) {
-  throw new Error('World navigation links are missing.');
+const sections = [...home.matchAll(/<section class="digest-(\w+)"/g)].map(match => match[1]);
+if (sections.join(',') !== 'recent,now,world,works,note' || !home.includes('class="home-tagline"') ||
+    (home.match(/class="digest-post"/g) || []).length !== 3 ||
+    (home.match(/<img src="\/images\/project-/g) || []).length !== 3 ||
+    !home.includes('class="digest-all" href="/archives/"') || !home.includes('>RSS</a>')) {
+  throw new Error('首页分区、文章、作品或订阅入口异常。');
+}
+const [desktopNav, mobileNav] = home.split('id="mobile-grid-menu"');
+for (const section of ['games', 'music', 'anime', 'books']) {
+  const link = `href="/world/${section}/"`;
+  if (!desktopNav.includes(link) || !mobileNav?.split('</header>')[0].includes(link)) {
+    throw new Error(`精神世界导航入口缺失 ${section}`);
+  }
+}
+for (const section of ['anime', 'books']) {
+  const html = readFileSync(`public/world/${section}/index.html`, 'utf8');
+  if (!html.includes('class="collection-open"') || !html.includes('/js/collection.js') ||
+      !html.includes('/css/collection.css')) {
+    throw new Error(`精神世界页面内容缺失 ${section}`);
+  }
+  for (const [, path] of html.matchAll(/(?:src="|background-image:url\(')\/(images\/[^"']+)/g)) {
+    if (!existsSync(join('public', path))) throw new Error(`图片缺失 ${path}`);
+  }
 }
 if (!home.includes('/message/') || !home.includes('/recommendations/')) {
   throw new Error('Community navigation links are missing.');

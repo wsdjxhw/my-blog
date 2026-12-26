@@ -10,6 +10,8 @@ function summary(post) {
   return clean.length > 130 ? clean.slice(0, 130) + '…' : clean;
 }
 
+hexo.extend.helper.register('post_summary', summary);
+
 let posts;
 hexo.extend.filter.register('before_generate', () => { posts = null; });
 

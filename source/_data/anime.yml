@@ -1,0 +1,40 @@
+# 按海报顺序排列。可选 progress: 追到第 8 集、note: 观后感
+- title: 京剧猫
+  category: 国漫
+  year: 2015
+  cover: /images/banner/cats-dinner.jpg
+  detail: /images/banner/cats-ink.jpg
+  intro: 没有名门血统的小白糖，抱着一根锣槌，想成为一只京剧猫。跟着星罗班走过猫土十二宗，唱念做打都成了招式。
+  link: https://bangumi.tv/subject/160970
+
+- title: 恋人不行
+  full_title: 我们不可能成为恋人！绝对不行。（※似乎可行？）
+  category: 日漫
+  year: 2025
+  cover: /images/banner/mai.jpg
+  position: 32%
+  detail: /images/banner/lunch.jpg
+  intro: 甘织玲奈子只想和王塚真唯成为挚友，真唯却想和她谈恋爱。两个人决定轮流试试这两种关系。
+  link: https://bangumi.tv/subject/524707
+
+- title: 辉夜大小姐想让我告白
+  category: 日漫
+  year: 2019
+  cover: /images/anime/kaguya.jpg
+  intro: 学生会里，两个人都喜欢对方，也都坚信谁先告白谁就输了。连约对方看场电影，都要先在脑子里推演好几回。
+  link: https://bangumi.tv/subject/248175
+
+- title: 喜欢本大爷的竟然只有你一个？
+  wrap_after: 喜欢本大爷的
+  category: 日漫
+  year: 2019
+  cover: /images/anime/oresuki.jpg
+  intro: 两次约会，同一张长椅。花洒以为自己要被告白了，结果两位女生都来找他商量怎么追他的好朋友。
+  link: https://bangumi.tv/subject/262943
+
+- title: 纳米神兵
+  category: 国漫
+  year: 2014
+  cover: /images/anime/nano.jpg
+  intro: 班里来了两个神秘的转学生，敏敏和阿离。小光好奇地戴上了纳米手环，他从小就做的英雄梦，突然有了成真的机会。
+  link: https://bangumi.tv/subject/209662

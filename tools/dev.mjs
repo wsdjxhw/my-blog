@@ -2,6 +2,7 @@ import { spawn } from 'node:child_process';
 import { watch } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
+import steamPreview from './steam-preview.cjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const hexo = join(root, 'node_modules', 'hexo', 'bin', 'hexo');
@@ -58,6 +59,9 @@ function scheduleRestart() {
   clearTimeout(timer);
   timer = setTimeout(restartServer, 300);
 }
+
+// 每次手动启动只检查一次。热重载重启 Hexo 时复用本地缓存。
+await steamPreview.refreshSteam();
 
 const configWatcher = watch(root, (event, filename) => {
   if (filename && ['_config.yml', '_config.fluid.yml'].includes(filename.toString())) scheduleRestart();

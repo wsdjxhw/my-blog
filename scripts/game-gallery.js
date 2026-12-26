@@ -115,7 +115,9 @@ function renderGallery() {
     }
   }
   const data = hexo.locals.get('data');
-  const steam = data?.steam;
+  const steam = hexo.env?.cmd === 'server' && process.env.BLOG_LIVE_RELOAD === '1'
+    ? require('../tools/steam-preview.cjs').previewSteam(data?.steam)
+    : data?.steam;
   const dashboard = steam ? hexo.render.renderSync({
     path: path.join(hexo.source_dir, '_partials/steam.ejs')
   }, {

@@ -1,0 +1,9 @@
+tagline: 写代码，也记录喜欢的世界。
+
+now:
+  - { icon: book, label: 正在学习, text: Redis 与并发控制, link: /categories/ }
+  - { icon: code, label: 正在开发, text: QingLedger, link: /posts/csdn-163913569/ }
+  - { icon: game, label: 正在游玩, text: 怪物猎人：世界, link: /world/games/ }
+  - { icon: music, label: 最近在听, text: 海岸线列车, link: /world/music/ }
+
+note: 给首页的小船调了好久，终于让船底贴着浪尖走了。现在每次打开博客，都想先看它晃一会儿。

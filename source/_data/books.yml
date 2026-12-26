@@ -1,0 +1,16 @@
+# 按书架顺序排列。可选 progress: 读到第十回、note: 读书笔记
+- title: 神雕侠侣
+  author: 金庸
+  category: 武侠
+  series: 射雕三部曲 · 第二部
+  cover: /images/books/jianghu.webp
+  panel: left
+  intro: 杨过逃出重阳宫，误打误撞进了活死人墓。小龙女收下这个徒弟时，没想到有一天，两人会一起走进江湖。
+
+- title: 射雕英雄传
+  author: 金庸
+  category: 武侠
+  series: 射雕三部曲 · 第一部
+  cover: /images/books/jianghu.webp
+  panel: right
+  intro: 从大漠到江南，郭靖背着十八年前的一场约定上路。张家口的一顿饭，让他认识了扮成小乞丐的黄蓉。
