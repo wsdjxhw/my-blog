@@ -12,13 +12,14 @@
 - 主题配置放在 `_config.fluid.yml`。
 - 顶部导航也在 `_config.fluid.yml` 的 `navbar.menu` 中配置。归档、标签和分类放在“文章”的 `submenu` 下。各页面地址保持不变。
 - 留言板位于 `source/message/`。`scripts/community.js` 使用 utterances 将留言保存到 GitHub Issues。仓库需启用 Issues 并安装 utterances GitHub App。访客需登录 GitHub 留言。
+- 顶部「项目」指向 `source/projects/`。个人作品按 `source/_data/projects.yml` 的顺序展示，按 `group` 筛选。卡片的 `link` 填站内路径，`doc` 填 GitHub 仓库中的分支名和文件路径。模板在 `source/_partials/projects.ejs`，样式在 `source/css/projects.css`，筛选与开源推荐页共用 `source/js/recommendations.js`。
 - 开源项目推荐位于 `source/recommendations/`。在 `source/_data/recommendations.yml` 中维护名称、作用和项目网址。
 - 推荐页按 `category` 提供分类筛选。筛选逻辑在 `source/js/recommendations.js`。禁用 JavaScript 时仍显示全部项目。
 - 推荐卡片在桌面端每行两张。窄屏每行一张。点击卡片可打开项目网址。
 - 推荐页使用 `scripts/community.js` 中的页面模板。模板在生成时读取数据，避免 Markdown 缓存保留旧卡片。
 - 推荐卡片样式在 `source/css/recommendations.css`。预览脚本监听 CSS 和数据目录，变化后重启 Hexo，避免静态资源缓存过期。
 - 推荐卡片支持 `category`、`tone`、`mark` 和 `tags`。色系可用 `violet`、`teal`、`rose`、`blue`。卡片支持深浅色模式。
-- 两个社区导航图标使用本地 SVG。样式在 `source/css/community-nav.css`。
+- 个人项目和社区导航图标使用本地 SVG。样式在 `source/css/community-nav.css`。
 - 留言列表从公开 GitHub Issue 读取。仓库和编号在 `_config.yml` 的 `message_board` 下配置。列表脚本在 `source/js/message-board.js`，样式在 `source/css/message-board.css`。
 - 从发表页返回或切回留言页时，脚本会重新读取第一页留言。
 - GitHub 公共接口按访问者 IP 限流。限流或断网时，页面优先显示浏览器缓存，再读取 `source/message/comments.json` 快照。缓存可能不是最新留言。
@@ -54,6 +55,8 @@
 - 手机出现三行黑浪和整屏小船时，检查页面是否用了旧版主题样式。`scripts/banner-sea.js` 在渲染后给 `theme-pink-ink.css` 加内容版本号。保留模板上的 `hidden`。样式未加载时，装饰不占空间。
 - 文章放在 `source/_posts/`。
 - 归档页不分页。文章按日期倒序排列。分页配置在 `_config.yml` 的 `archive_generator` 下。
+- 「文章 → 分类」首页由 `scripts/learning-map.js` 和 `source/_partials/learning-map.ejs` 生成技能树，样式在 `source/css/learning-map.css`。下方保留 Fluid 的分类列表，各分类地址不变。
+- 在 `source/_data/learning-map.yml` 的 `topics` 中按阅读顺序填写 `posts`，使用相对 `source/_posts/` 的文件名，省略 `.md`。有已发布文章的节点自动点亮，未分配的文章进入「其他文章」。`labels` 可单独指定地图中的文章标题。暂无文章的知识点可设 `status: learning` 或 `status: planned`，用 `note` 填写展开后的笔记。
 - 归档页使用 `scripts/archive-timeline.js` 渲染年份列表和写作日历。日历按月统计，点击有文章的月份可跳到该月首篇。样式在 `source/css/archive-timeline.css`。
 - 写作日历按年份分列，月份从上到下排列。宽屏放在文章列表右侧。窄屏放在列表上方。
 - 年份列用标题和竖线区分。年份较多时可横向滚动，月份标签固定在左侧。

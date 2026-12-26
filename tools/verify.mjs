@@ -2,6 +2,7 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { hash } from 'node:crypto';
+import { unescapeHTML } from 'hexo-util';
 
 const files = [
   'index.html', 'about/index.html', 'archives/index.html',
@@ -9,7 +10,8 @@ const files = [
   ...['mai.jpg', 'cats-ink.jpg', 'kosaki.jpg', 'lunch.jpg', 'duo.jpg', 'cats-dinner.jpg']
     .map(name => `images/banner/${name}`),
   'world/games/index.html', 'world/music/index.html',
-  'message/index.html', 'recommendations/index.html',
+  'message/index.html', 'recommendations/index.html', 'projects/index.html',
+  'images/projects-icon.svg', 'images/project-ledger.svg', 'images/project-blog.svg',
   'message/write/index.html', 'message/comments.json', 'css/message-board.css', 'js/message-board.js',
   'categories/index.html', 'tags/index.html', 'css/custom.css',
   'js/bilibili-embed.js', 'css/bilibili-embed.css', 'js/game-gallery.js',
@@ -28,6 +30,15 @@ for (const directory of ['css', 'js']) {
 }
 const home = readFileSync('public/index.html', 'utf8');
 const about = readFileSync('public/about/index.html', 'utf8');
+const categories = readFileSync('public/categories/index.html', 'utf8');
+const archive = readFileSync('public/archives/index.html', 'utf8');
+const mapLinks = new Set([...categories.matchAll(/class="map-post" href="([^"]+)"/g)].map(match => unescapeHTML(match[1])));
+const archiveLinks = [...archive.matchAll(/<a href="([^"]+)" class="[^"]*\barchive-entry\b/g)].map(match => unescapeHTML(match[1]));
+if (!categories.includes('class="learning-map"') || !categories.includes('/css/learning-map.css') ||
+    !categories.includes('class="category-list"') || mapLinks.size !== archiveLinks.length ||
+    archiveLinks.some(link => !mapLinks.has(link))) {
+  throw new Error('分类页缺少学习地图、原分类列表，或地图和归档的文章链接不一致。');
+}
 const themeVersion = hash('sha256', readFileSync('public/css/theme-pink-ink.css')).slice(0, 12);
 for (const html of [home, about]) {
   if (!html.includes(`/css/theme-pink-ink.css?v=${themeVersion}"`) ||
@@ -54,6 +65,18 @@ if (!home.includes('/world/games/') || !home.includes('/world/music/')) {
 }
 if (!home.includes('/message/') || !home.includes('/recommendations/')) {
   throw new Error('Community navigation links are missing.');
+}
+const projects = readFileSync('public/projects/index.html', 'utf8');
+if (!home.includes('class="nav-link" href="/projects/"') ||
+    !home.split('id="mobile-grid-menu"')[1]?.includes('href="/projects/"') ||
+    !projects.includes('/css/projects.css') || !projects.includes('github.com/wsdjxhw/QingLedger') ||
+    !projects.includes('github.com/wsdjxhw/my-blog') || !projects.includes('/js/recommendations.js') ||
+    !projects.includes('data-category="Skills"') || !projects.includes('github.com/wsdjxhw/daily-worklog') ||
+    !projects.includes('github.com/wsdjxhw/oss-project-skill')) {
+  throw new Error('个人项目导航或项目卡片缺失。');
+}
+for (const [, icon] of projects.matchAll(/<img src="\/(images\/project-[^"]+)"/g)) {
+  if (!existsSync(join('public', icon))) throw new Error(`项目图标缺失 ${icon}`);
 }
 const board = readFileSync('public/message/index.html', 'utf8');
 const recommendations = readFileSync('public/recommendations/index.html', 'utf8');

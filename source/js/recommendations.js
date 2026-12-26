@@ -2,7 +2,7 @@
   const browser = document.querySelector('.recommendation-browser');
   if (!browser) return;
   const filters = browser.querySelector('.recommendation-filters');
-  const cards = [...browser.querySelectorAll('.recommendation-card')];
+  const cards = [...browser.querySelectorAll('.recommendation-card, .project-card')];
   filters.hidden = false;
   filters.addEventListener('click', event => {
     const button = event.target.closest('button[data-category]');

@@ -1,0 +1,47 @@
+name: 同步 Steam 游戏数据
+
+on:
+  schedule:
+    - cron: '23 22 * * *' # 北京时间每天 06:23
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/steam.yml'
+      - 'tools/sync-steam.mjs'
+      - 'source/_data/steam-games.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: steam-snapshot
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: master
+          sparse-checkout: |
+            tools
+            source/_data
+      - name: 检查同步逻辑
+        run: node --test tools/test-steam.mjs
+      - name: 获取公开摘要
+        env:
+          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
+          STEAM_ID: ${{ secrets.STEAM_ID }}
+        run: node tools/sync-steam.mjs
+      - name: 仅在数据变化时提交，由 EdgeOne Pages 自动部署
+        run: |
+          git add -- source/_data/steam.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "更新 Steam 游戏摘要"
+          git push origin HEAD:master

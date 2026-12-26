@@ -1,0 +1,46 @@
+<%
+  page.subtitle = page.title
+  page.banner_img = theme.page.banner_img
+  page.banner_img_height = theme.page.banner_img_height
+  page.banner_mask_alpha = theme.page.banner_mask_alpha
+  const groups = ['全部', ...new Set(site.data.projects.map(project => project.group))]
+%>
+<link rel="stylesheet" href="<%= url_for('/css/recommendations.css') %>">
+<link rel="stylesheet" href="<%= url_for('/css/projects.css') %>">
+<script defer src="<%= url_for('/js/recommendations.js') %>"></script>
+<section class="page-content recommendation-browser" aria-label="<%= page.title %>">
+  <div class="recommendation-filters" role="group" aria-label="作品分类" hidden>
+    <% for (const group of groups) { %>
+      <button type="button" data-category="<%= group %>" aria-pressed="<%= group === '全部' %>"><%= group %></button>
+    <% } %>
+  </div>
+  <div class="projects">
+    <% for (const project of site.data.projects) { %>
+      <article class="project-card" data-category="<%= project.group %>" data-tone="<%= project.tone || 'rose' %>">
+        <div class="project-heading">
+          <div>
+            <span><%= project.category %></span>
+            <h2><%= project.name %></h2>
+          </div>
+          <img src="<%= url_for(project.icon) %>" width="88" height="76" alt="" data-no-lazyload>
+        </div>
+        <p><%= project.description %></p>
+        <ul class="project-tags" aria-label="技术标签">
+          <% for (const tag of project.tags) { %>
+            <li><%= tag %></li>
+          <% } %>
+        </ul>
+        <div class="project-links">
+          <% if (project.github) { %>
+            <a href="https://github.com/<%= project.github %>" target="_blank" rel="noopener noreferrer" aria-label="<%= project.name %> 的 GitHub 仓库">GitHub <span aria-hidden="true">↗</span></a>
+          <% } %>
+          <% if (project.link) { %>
+            <a href="<%= url_for(project.link) %>"><%= project.label %> <span aria-hidden="true">→</span></a>
+          <% } else if (project.github && project.doc) { %>
+            <a href="https://github.com/<%= project.github %>/blob/<%= project.doc %>" target="_blank" rel="noopener noreferrer"><%= project.label %> <span aria-hidden="true">↗</span></a>
+          <% } %>
+        </div>
+      </article>
+    <% } %>
+  </div>
+</section>

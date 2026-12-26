@@ -11,6 +11,12 @@
   let activeCard;
   let modalVideo;
 
+  gallery.querySelectorAll('[data-steam-image]').forEach(image => {
+    const hide = () => { image.hidden = true; };
+    image.addEventListener('error', hide, { once: true });
+    if (image.complete && !image.naturalWidth) hide();
+  });
+
   async function switchBanner(src) {
     if (!banner) return;
     const image = src ? new Image() : null;
@@ -100,11 +106,25 @@
   }
 
   gallery.addEventListener('click', event => {
+    const album = event.target.closest('[data-album]')?.dataset.album;
+    if (album && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      const button = [...gallery.querySelectorAll('[data-filter]')].find(item => item.dataset.filter === album);
+      if (button) {
+        event.preventDefault();
+        button.click();
+        button.focus({ preventScroll: true });
+        gallery.querySelector('#game-albums').scrollIntoView();
+        return;
+      }
+    }
     const filter = event.target.closest('[data-filter]');
     if (filter) {
       if (filter.getAttribute('aria-pressed') === 'true') return;
       const game = filter.dataset.filter;
       switchBanner(filter.dataset.banner);
+      gallery.querySelectorAll('[data-album-detail]').forEach(item => {
+        item.hidden = item.dataset.albumDetail !== game;
+      });
       gallery.querySelectorAll('[data-filter]').forEach(button => button.setAttribute('aria-pressed', String(button === filter)));
       cards.forEach(card => {
         card.hidden = !!game && card.dataset.game !== game;

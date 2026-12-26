@@ -1,0 +1,46 @@
+# posts 使用 source/_posts/ 下的文件名，省略 .md。有文章就点亮。
+# 没有文章时，可写 { name: 知识点名称, status: learning, note: 学习笔记 }，计划学习用 planned。
+branches:
+  - name: Java 与 Web 开发
+    icon: coffee
+    topics:
+      - name: Redis
+        posts: [csdn-161743186]
+      - name: 并发控制
+        posts: [csdn-163913569]
+      - name: MySQL 查询
+        posts: [csdn-173005599]
+      - name: 前端数据联动
+        posts: [csdn-173005414]
+  - name: 算法与数据结构
+    icon: blocks
+    topics:
+      - name: 二分查找
+        posts: [csdn-160720979, csdn-160746043, csdn-160768886, csdn-160794688, csdn-160869458]
+      - name: 滑动窗口
+        posts: [csdn-160692942]
+      - name: 哈希表
+        posts: [csdn-160927013, csdn-160955704]
+      - name: 前缀和
+        posts: [csdn-160903001]
+  - name: AI 应用
+    icon: robot
+    topics:
+      - name: 提示词工程
+        posts: [csdn-164053641]
+      - name: Coze 智能体
+        posts: [csdn-160281178]
+      - name: 多智能体协作
+        posts: [csdn-160509856]
+
+# 在地图里用题目区分同名或只写日期的每日一题，正文标题保持不变。
+labels:
+  csdn-160692942: 黑块涂色与子数组最大和
+  csdn-160720979: 查找元素的首尾位置
+  csdn-160746043: 搜索插入位置与精确查找
+  csdn-160768886: 最小字母与数组间的距离值
+  csdn-160794688: 比较最小字母的出现频次
+  csdn-160869458: 咒语和药水的成功对数
+  csdn-160903001: 和有限的最长子序列
+  csdn-160927013: 区间内查询数字的频率
+  csdn-160955704: 两数之和与好数对的数目

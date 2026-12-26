@@ -1,0 +1,102 @@
+<%
+  const categories = partial('categories')
+  page.subtitle = '技术学习地图'
+  const map = learning_map()
+  const states = { published: '已整理成文', learning: '正在学习', planned: '计划学习' }
+%>
+<link rel="stylesheet" href="<%= url_for('css/learning-map.css') %>">
+<section class="learning-map" aria-labelledby="map-title">
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <path id="map-star" d="M0-6Q1-1 5 0Q1 1 0 6Q-1 1-5 0Q-1-1 0-6Z" fill="#ffcc5d"/>
+      <symbol id="map-book" viewBox="0 0 84 68">
+        <path fill="#eb7396" d="M10 26Q25 22 42 31Q58 22 74 26L81 56Q61 54 47 63Q42 67 37 63Q23 54 3 56Z"/>
+        <path fill="#ffdcac" d="M12 23L7 52Q28 51 42 60Q56 51 77 52L72 23Z"/>
+        <path fill="#fff9e6" d="M42 56Q27 46 10 48L15 18Q30 17 42 27Q54 17 69 18L74 48Q57 46 42 56V27"/>
+        <path stroke="#cd9266" d="M20 27Q28 27 35 32M19 34Q26 34 34 38M18 40L28 42M62 27Q55 28 49 32M64 34Q56 35 50 38"/>
+        <path fill="#ff819d" d="M56 44L64 42L66 59L61 56L57 61Z"/>
+        <use href="#map-star" transform="translate(42 12) scale(1.6)"/>
+        <use href="#map-star" x="18" y="8"/><use href="#map-star" x="72" y="9"/>
+      </symbol>
+      <symbol id="map-coffee" viewBox="0 0 56 56">
+        <ellipse cx="27" cy="45" rx="23" ry="5" fill="#ffaf86"/>
+        <path fill="#fff5df" d="M38 22Q54 15 52 29Q50 37 37 37L38 32Q47 32 47 26Q47 23 39 27Z"/>
+        <path fill="#fff8e6" d="M7 20L10 35Q12 45 25 45Q39 45 41 34L43 20Z"/>
+        <ellipse cx="25" cy="20" rx="18" ry="5" fill="#c47a53"/>
+        <path d="M16 31L13 34L16 37M33 31L36 34L33 37M27 29L23 39M21 12C15 7 24 7 21 3M29 12C24 8 33 7 30 2"/>
+        <use href="#map-star" x="46" y="10"/>
+      </symbol>
+      <g id="map-cube">
+        <path fill="currentColor" d="M0 6L11 0L22 6V19L11 25L0 19Z"/>
+        <path fill="#fff" fill-opacity=".55" d="M0 6L11 12L22 6L11 0Z"/>
+        <path fill="#554168" fill-opacity=".18" d="M11 12V25L22 19V6Z"/>
+      </g>
+      <symbol id="map-blocks" viewBox="0 0 56 56">
+        <use href="#map-cube" x="4" y="26" color="#ffd776"/>
+        <use href="#map-cube" x="30" y="26" color="#8adbd0"/>
+        <use href="#map-cube" x="17" y="4" color="#91c3fa"/>
+      </symbol>
+      <symbol id="map-robot" viewBox="0 0 56 56">
+        <path d="M28 16V8"/><circle cx="28" cy="6" r="4" fill="#ffcb6f"/>
+        <rect x="2" y="25" width="52" height="14" rx="5" fill="#b49ce9"/>
+        <rect x="7" y="15" width="42" height="33" rx="13" fill="#fff7fe"/>
+        <rect x="13" y="22" width="30" height="17" rx="8" fill="#544568"/>
+        <path stroke="#8af3dc" stroke-width="3.5" d="M21 29V32M35 29V32"/>
+        <path stroke="#ffc4d1" d="M26 32Q28 35 30 32"/>
+        <use href="#map-star" x="46" y="10"/>
+      </symbol>
+    </defs>
+  </svg>
+  <div class="map-root">
+    <svg class="map-art" aria-hidden="true" viewBox="0 0 84 68"><use href="#map-book"/></svg>
+    <div>
+      <h1 id="map-title">我的技术世界</h1>
+      <div class="map-stats"><i class="map-gem" aria-hidden="true"></i>已点亮 <%= map.lit %> 个知识点 · <%= map.count %> 篇文章</div>
+    </div>
+  </div>
+  <div class="map-branches">
+    <% for (const branch of map.paths) { %>
+      <details class="map-branch map-<%= branch.icon %>" open>
+        <summary>
+          <svg class="map-art" aria-hidden="true" viewBox="0 0 56 56"><use href="#map-<%= branch.icon %>"/></svg>
+          <strong><%= branch.name %></strong>
+          <small><%= branch.count %> 篇</small>
+        </summary>
+        <% for (const topic of branch.topics) { %>
+          <details class="map-topic <%= topic.status %>">
+            <summary>
+              <i class="map-gem" aria-hidden="true"></i>
+              <span><%= topic.name %></span>
+              <% if (topic.articles.length) { %>
+                <small><span class="sr-only">已整理成文</span><%= topic.articles.length %> 篇</small>
+              <% } else { %>
+                <small><%= states[topic.status] %></small>
+              <% } %>
+            </summary>
+            <% if (topic.note || !topic.articles.length) { %>
+              <p><%= topic.note || '暂时还没有公开笔记。' %></p>
+            <% } %>
+            <% for (const { post, label } of topic.articles) { %>
+              <a class="map-post" href="<%= url_for(post.path) %>" title="<%= post.title %>">
+                <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'MM.DD') %></time>
+                <span><%= label %></span>
+              </a>
+            <% } %>
+          </details>
+        <% } %>
+      </details>
+    <% } %>
+  </div>
+  <% if (map.others.length) { %>
+    <div class="map-others">
+      <strong>其他文章</strong>
+      <% for (const post of map.others) { %>
+        <a class="map-post" href="<%= url_for(post.path) %>"><%= post.title %></a>
+      <% } %>
+    </div>
+  <% } %>
+</section>
+<details class="map-directory">
+  <summary>按原分类浏览 <small><%= site.posts.length %> 篇文章</small></summary>
+  <%- categories %>
+</details>

@@ -1,0 +1,85 @@
+<%
+  const hours = minutes => minutes > 0 && minutes < 6 ? '<0.1' :
+    (minutes / 60).toLocaleString('zh-CN', { maximumFractionDigits: 1 })
+  const games = new Map(steam.games.map(g => [g.appid, g]))
+  const title = g => names[g.appid] || g.name
+  const album = g => albums.find(a => a.game === names[g.appid])
+  const link = g => album(g) ? '#game-albums' : 'https://store.steampowered.com/app/' + g.appid + '/'
+  const progress = g => g.unlocked + ' / ' + g.total + ' · ' + Math.floor(100 * g.unlocked / g.total) + '%'
+  const date = new Date(steam.updatedAt).toLocaleDateString('zh-CN', { timeZone: 'Asia/Shanghai' })
+%>
+<link rel="stylesheet" href="<%= root %>css/steam.css">
+<section class="steam" aria-label="Steam 游戏记录">
+  <header class="steam-player">
+    <div class="steam-identity">
+      <div class="steam-avatar">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path fill="#fff6df" stroke="#40293f" stroke-width="3" d="M21 17h22q9 0 12 14l3 13q0 13-13 4l-7-7H26l-7 7Q6 57 6 44l3-13q3-14 12-14Z"/>
+          <path stroke="#40293f" stroke-width="4" stroke-linecap="round" d="M16 30h10m-5-5v10"/>
+          <circle fill="#ed6688" cx="40" cy="32" r="3.5"/><circle fill="#4e9d9b" cx="47" cy="26" r="3.5"/>
+        </svg>
+        <% if (steam.avatar) { %><img data-steam-image data-no-lazyload src="<%= steam.avatar %>" referrerpolicy="no-referrer" alt=""><% } %>
+      </div>
+      <div>
+        <small>STEAM <% if (steam.level != null) { %> · Lv. <%= steam.level %><% } %></small>
+        <strong><%= steam.name %></strong>
+        <time datetime="<%= steam.updatedAt %>"><%= date %> 更新</time>
+      </div>
+    </div>
+    <dl>
+      <% for (const [label, value, unit] of [['拥有游戏', steam.gameCount, '款'], ['累计时长', hours(steam.minutes), '小时'], ['近两周', hours(steam.fortnight), '小时']]) { %>
+        <div><dt><%= label %></dt><dd><%= value %><span><%= unit %></span></dd></div>
+      <% } %>
+    </dl>
+  </header>
+  <h2 class="steam-heading">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>
+    最近在玩
+  </h2>
+  <% if (!steam.recent.length) { %><p class="steam-quiet">最近两周没有游玩记录。</p><% } %>
+  <div class="steam-recent">
+    <% for (const id of steam.recent) {
+      const g = games.get(id)
+      const cover = album(g)?.background || 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/' + id + '/header.jpg'
+    %>
+      <a class="steam-game" href="<%= link(g) %>" data-album="<%= album(g)?.game || '' %>">
+        <div class="steam-cover">
+          <span aria-hidden="true"><%= title(g) %></span>
+          <img data-no-lazyload data-steam-image loading="lazy" referrerpolicy="no-referrer" src="<%= cover %>" alt="">
+        </div>
+        <div class="steam-info">
+          <strong><%= title(g) %></strong>
+          <span>近两周 <b><%= hours(g.fortnight) %></b> 小时 · 累计 <%= hours(g.minutes) %> 小时</span>
+          <% if (g.total) { %><span>成就 <%= progress(g) %></span><% } %>
+          <span class="steam-action"><%= album(g) ? '查看影集 ↓' : 'Steam 商店 ↗' %></span>
+        </div>
+      </a>
+    <% } %>
+  </div>
+  <% if (steam.top.length) { %>
+    <h2 class="steam-heading">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3q0 7 4 7M17 5h4q0 7-4 7M12 15v5m-5 1h10"/></svg>
+      游玩时长排行
+    </h2>
+    <ol class="steam-ranking">
+      <% steam.top.forEach((id, index) => { const g = games.get(id) %>
+        <li>
+          <span class="steam-place">0<%= index + 1 %></span>
+          <a href="<%= link(g) %>" data-album="<%= album(g)?.game || '' %>"><%= title(g) %><%= album(g) ? ' ↓' : ' ↗' %></a>
+          <div class="steam-bar" aria-hidden="true"><i style="width:<%= 100 * g.minutes / games.get(steam.top[0]).minutes %>%"></i></div>
+          <strong><%= hours(g.minutes) %> 小时</strong>
+          <span class="steam-score"><%= g.total ? '成就 ' + progress(g) : '' %></span>
+        </li>
+      <% }) %>
+    </ol>
+  <% } %>
+</section>
+<h2 id="game-albums" class="steam-heading">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="m5 19 5-5 3 3 4-5 4 5"/></svg>
+  游戏影集
+</h2>
+<div class="steam-details" aria-live="polite">
+  <% for (const g of steam.games.filter(album)) { %>
+    <p data-album-detail="<%= title(g) %>" hidden><b><%= title(g) %></b>　累计 <%= hours(g.minutes) %> 小时 · 近两周 <%= hours(g.fortnight) %> 小时<% if (g.total) { %> · 成就 <%= progress(g) %><% } %></p>
+  <% } %>
+</div>

@@ -114,7 +114,14 @@ function renderGallery() {
       }
     }
   }
-  if (!games.length) return '<p>暂无游戏图片或视频。</p>';
+  const data = hexo.locals.get('data');
+  const steam = data?.steam;
+  const dashboard = steam ? hexo.render.renderSync({
+    path: path.join(hexo.source_dir, '_partials/steam.ejs')
+  }, {
+    steam, albums: games, names: data['steam-games'] || {}, root: hexo.config.root
+  }) : '';
+  if (!games.length) return dashboard + '<p>暂无游戏图片或视频。</p>';
   const filters = games.map(({ game, icon, background }) => {
     const decoration = icon
       ? `<span class="gallery-filter-icon"><img src="${escapeHtml(assetUrl(game, icon))}" data-no-lazyload alt=""></span>`
@@ -123,7 +130,9 @@ function renderGallery() {
     return `<button type="button" data-filter="${escapeHtml(game)}"${bannerAttr} aria-pressed="false">${decoration}${escapeHtml(game)}</button>`;
   }).join('');
   const script = `${hexo.config.root.replace(/\/$/, '')}/js/game-gallery.js`;
-  return `<div class="game-gallery"><div class="gallery-filters" aria-label="按游戏筛选"><button type="button" data-filter="" aria-pressed="true">全部</button>${filters}</div><div class="gallery-grid">${cards.join('')}</div><p class="gallery-empty"${cards.length ? ' hidden' : ''}>暂无游戏图片或视频。</p><dialog class="gallery-dialog" aria-label="放大查看"><button type="button" class="gallery-close" aria-label="关闭">×</button><div class="gallery-view"></div><div class="gallery-controls"><button type="button" data-step="-1">上一张</button><button type="button" data-step="1">下一张</button></div></dialog></div><script defer src="${escapeHtml(script)}"></script>`;
+  return `<div class="game-gallery">${dashboard}
+    <div class="gallery-filters" aria-label="按游戏筛选"><button type="button" data-filter="" aria-pressed="true">全部</button>${filters}</div>
+    <div class="gallery-grid">${cards.join('')}</div><p class="gallery-empty"${cards.length ? ' hidden' : ''}>暂无游戏图片或视频。</p><dialog class="gallery-dialog" aria-label="放大查看"><button type="button" class="gallery-close" aria-label="关闭">×</button><div class="gallery-view"></div><div class="gallery-controls"><button type="button" data-step="-1">上一张</button><button type="button" data-step="1">下一张</button></div></dialog></div><script defer src="${escapeHtml(script)}"></script>`;
 }
 
 hexo.extend.filter.register('template_locals', locals => {

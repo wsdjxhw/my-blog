@@ -8,6 +8,10 @@
   -webkit-mask: var(--nav-icon) center / contain no-repeat;
 }
 
+.nav-projects-icon {
+  --nav-icon: url('../images/projects-icon.svg');
+}
+
 .nav-message-icon {
   --nav-icon: url('../images/message-icon.svg');
 }

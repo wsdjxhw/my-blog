@@ -1,0 +1,106 @@
+- name: QingLedger
+  group: 应用
+  category: AI 记账系统
+  description: 说句「午饭花了 35 元」就能记账。三级锁可防止并发请求重复入账。
+  tags: [Java, Redis, 并发控制]
+  icon: /images/project-ledger.svg
+  tone: mint
+  github: wsdjxhw/QingLedger
+  link: /posts/csdn-163913569/
+  label: 三级锁设计
+
+- name: 橘子饼的小站
+  group: 应用
+  category: 个人博客
+  description: 我写技术笔记的地方。水滴标记阅读进度，翻到下一页，音乐接着播。
+  tags: [Hexo, Fluid, JavaScript]
+  icon: /images/project-blog.svg
+  github: wsdjxhw/my-blog
+  link: /world/music/
+  label: 去听音乐
+
+- name: daily-worklog
+  group: Skills
+  category: 工作复盘 Skill
+  description: 从当天改过的代码或文档里整理日报草稿，把需要自己确认的地方留成问题。
+  tags: [Python, Git, 日报]
+  icon: /images/project-worklog.svg
+  tone: honey
+  github: wsdjxhw/daily-worklog
+  doc: main/assets/example-report.md
+  label: 日报示例
+
+- name: 开源项目研读
+  group: Skills
+  category: oss-project-to-resume
+  description: 挑一个开源项目，沿着源码学六节课，再把亲手做过的改进写进简历。
+  tags: [选型, 源码分析, 简历]
+  icon: /images/project-study.svg
+  tone: lilac
+  github: wsdjxhw/oss-project-skill
+  doc: main/SKILL.md
+  label: 查看 SKILL.md
+
+- name: AI 面试官
+  group: 应用
+  category: 模拟面试
+  description: 围绕简历里的项目逐层追问。上次没答好的知识点，下次还可以接着练。
+  tags: [Python, FastAPI, RAG]
+  icon: /images/project-interview.svg
+  github: wsdjxhw/My-Agent
+  doc: main/docs/comparison-langgraph.md
+  label: 框架对比
+
+- name: 海御智控
+  group: 应用
+  category: 水下网络仿真
+  description: 模拟恶意程序在水下网络中的传播，观察不同防控策略怎样改变传播曲线。
+  tags: [Python, LLM, PPO]
+  icon: /images/project-sonar.svg
+  tone: mint
+  github: wsdjxhw/ai-control-designer
+  doc: main/bisai/README.md
+  label: 仿真说明
+
+- name: Learn from Bug
+  group: 应用
+  category: 调试练习 · 开发中
+  description: 从一张故障工单开始，复现 JavaScript 问题，改完代码再用测试用例验证。
+  tags: [JavaScript, React, Java]
+  icon: /images/project-bug.svg
+  tone: lilac
+  github: wsdjxhw/learn-from-bug
+  doc: main/ARCHITECTURE.md
+  label: 系统架构
+
+- name: Minimal Agent
+  group: 应用
+  category: 智能体运行时
+  description: 用 Python 从零写一个小型 Agent，让模型调用工具、记住对话，重启后还能接着聊。
+  tags: [Python, 工具调用, 会话管理]
+  icon: /images/project-agent.svg
+  tone: honey
+  github: wsdjxhw/HDBS
+  doc: main/minimal_agent/README.md
+  label: 运行说明
+
+- name: AI 应用开发入门
+  group: 学习
+  category: 编程练习
+  description: 从第一个 Python 脚本写到流式聊天和文档问答，每一步都有能跑的示例。
+  tags: [FastAPI, DeepSeek, RAG]
+  icon: /images/project-code.svg
+  tone: mint
+  github: wsdjxhw/learn
+  doc: main/START_HERE.md
+  label: 学习路线
+
+- name: 计算机学习库
+  group: 学习
+  category: 互动教程
+  description: 把前后端和数据结构笔记做成学习页，配上图解、代码示例和练习题。
+  tags: [Java, TypeScript, 数据结构]
+  icon: /images/project-books.svg
+  github: wsdjxhw/Computer-Learning-Library
+  doc: master/.agents/skills/computer-learning-library/SKILL.md
+  label: 配套 Skill
