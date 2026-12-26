@@ -79,7 +79,8 @@ for (const section of ['games', 'music', 'anime', 'books']) {
 }
 for (const section of ['anime', 'books']) {
   const html = readFileSync(`public/world/${section}/index.html`, 'utf8');
-  if (!html.includes('class="collection-open"') || !html.includes('/js/collection.js') ||
+  if (!html.includes('class="collection-open"') || !html.includes('class="collection-detail"') ||
+      !html.includes('class="collection-close"') || !html.includes('/js/collection.js') ||
       !html.includes('/css/collection.css')) {
     throw new Error(`精神世界页面内容缺失 ${section}`);
   }

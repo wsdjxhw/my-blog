@@ -22,6 +22,7 @@
       <%= anime ? '动漫海报墙' : '我的书架' %>
       <small aria-live="polite"><span><%= items.length %></span> <%= anime ? '部' : '本' %></small>
     </h1>
+    <small class="collection-hint">点击卡片查看详细信息</small>
     <% if (categories.length > 1) { %>
       <div class="collection-filters" role="group" aria-label="按分类筛选" hidden>
         <% for (const category of ['全部', ...categories]) { %>
@@ -33,7 +34,7 @@
   <div class="<%= anime ? 'poster-wall' : 'bookshelf' %>">
     <% items.forEach((item, index) => { %>
       <article class="collection-item" data-category="<%= item.category %>">
-        <button type="button" class="collection-open" aria-haspopup="dialog" aria-controls="entry-<%= index %>">
+        <button type="button" class="collection-open" aria-expanded="false" aria-controls="entry-<%= index %>">
           <% if (anime) { %>
             <img src="<%= url_for(item.cover) %>" style="object-position:<%= item.position || '50%' %> center" alt="" data-no-lazyload>
             <span class="poster-title"><%= item.wrap_after ? item.title.replace(item.wrap_after, '$&\n') : item.title %></span>
@@ -49,20 +50,23 @@
           <% } %>
           <% if (item.progress) { %><span class="collection-progress"><%= item.progress %></span><% } %>
         </button>
-        <dialog id="entry-<%= index %>" class="collection-dialog" aria-labelledby="title-<%= index %>">
-          <form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
-          <% if (anime) { %>
-            <img src="<%= url_for(item.detail || item.cover) %>" alt="" loading="lazy" data-no-lazyload>
-          <% } %>
+        <section id="entry-<%= index %>" class="collection-detail" aria-labelledby="title-<%= index %>" hidden>
+          <div class="entry-art" data-panel="<%= item.panel || '' %>">
+            <img src="<%= url_for(item.detail || item.cover) %>" alt="" data-no-lazyload>
+          </div>
+          <span class="entry-number" aria-hidden="true">NO.<%= String(index + 1).padStart(2, '0') %></span>
+          <button type="button" class="collection-close" aria-label="收起《<%= item.title %>》">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg>
+          </button>
           <div class="entry-text">
-            <small><%= [item.category, item.year, item.author, item.series].filter(Boolean).join(' · ') %></small>
             <h2 id="title-<%= index %>"><%= item.full_title || item.title %></h2>
+            <small><%= [item.category, item.year, item.author].filter(Boolean).join(' · ') %><% if (item.series) { %> <span><%= item.series %></span><% } %></small>
             <% if (item.progress) { %><strong><%= item.progress %></strong><% } %>
             <p><%= item.intro %></p>
             <% if (item.note) { %><p class="entry-note"><%= item.note %></p><% } %>
             <% if (item.link) { %><a href="<%= item.link %>" target="_blank" rel="noopener noreferrer">查看作品资料 ↗</a><% } %>
           </div>
-        </dialog>
+        </section>
       </article>
     <% }) %>
   </div>
