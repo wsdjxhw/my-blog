@@ -164,18 +164,22 @@
   function update() {
     frame = 0;
     const y = Math.max(0, window.scrollY);
-    const height = window.innerHeight;
+    const height = window.visualViewport?.height || window.innerHeight;
     if (measure) {
       // Fluid 的标题盒子比实际文字高出 5rem。
       for (const h of headings) h.start = h.node.getBoundingClientRect().top + y - Math.min(56, height * .15);
     }
     const bottom = article.getBoundingClientRect().bottom + y;
-    const limit = document.documentElement.scrollHeight - height;
-    // 末段进入视野后完成。短文至少滚动一小段，避免打开页面就响。
-    const end = Math.max(1, Math.min(limit, Math.max(height * .24, bottom - height * .82, (headings.at(-1)?.start ?? 0) + 80)));
+    const root = document.scrollingElement;
+    const limit = root.scrollHeight - root.clientHeight;
+    // 手机上正文末尾完整露出就算读完。滚动高度取整时，页底可能相差一两个像素。
+    const target = compact.matches
+      ? bottom - height + 24
+      : Math.max(bottom - height * .82, (headings.at(-1)?.start ?? 0) + 80);
+    const end = Math.max(1, Math.min(limit - 2, Math.max(height * .24, target)));
     const progress = Math.min(1, y / end);
     const percent = Math.floor(progress * 100);
-    const active = headings.findLast(h => h.start <= y || y >= limit - 1);
+    const active = headings.findLast(h => h.start <= y || y >= limit - 2);
     if (active !== current) {
       current?.link.removeAttribute('aria-current');
       if (current?.section !== active?.section) {
@@ -226,6 +230,7 @@
   }
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', refresh);
+  window.visualViewport?.addEventListener('resize', refresh);
   window.addEventListener('pageshow', refresh);
   document.addEventListener('visibilitychange', refresh);
   new ResizeObserver(refresh).observe(article);

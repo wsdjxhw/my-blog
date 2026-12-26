@@ -29,7 +29,7 @@
 - 导航滚动逻辑在 `source/js/navbar-scroll.js`。导航下沿离开横幅后，下滑隐藏，上滑显示磨砂底板。样式在 `source/css/theme-pink-ink.css`。首页较短时，可缩小窗口高度测试。
 - 字标悬停会放大和倾斜。系统开启减少动态效果时，字标仍有较小幅度的过渡。
 - 字标右上角的黄色竖线使用 `source/images/brand-spark.svg`。悬停样式在 `source/css/theme-pink-ink.css`。
-- 导航字标悬停和阅读完成共用 `source/audio/brand-hover.wav`。首页横幅中央的字标保持静音。`source/js/brand-hover-sound.js` 监听 `blog:reading-complete` 事件，按导航字标音量播放一次。浏览器通常要求访客先与页面交互才能播放声音。
+- 导航字标和阅读完成共用 `source/audio/brand-hover.wav`。首页横幅中央的字标保持静音。导航字标在电脑上悬停播放，在手机上点击播放。手机点击后稍等再跳转，避免页面卸载打断铃声。`source/js/brand-hover-sound.js` 监听 `blog:reading-complete` 事件播放一次。
 - 全站粉色墨线主题放在 `source/css/theme-pink-ink.css`。主题颜色和横幅配置在 `_config.fluid.yml`。首页和普通内页共用 `source/js/banner-slides.js`。每 8 秒换图。同一标签页用 `sessionStorage` 保留进度和暂停状态。减少动态效果时直接换图。
 - 默认首图为 `source/images/theme-hero.webp` 和 `source/images/theme-banner.webp`。两张图来自みんちりえ的[樱花街道](https://min-chi.material.jp/fm/bg_c/street_in_spring/)和[黄昏天台](https://min-chi.material.jp/fm/bg_c/school_rooftop/)。不要单独作为素材分发。游戏页保留 `theme-banner.svg`。游戏影集的邮票仍用 `theme-hero.svg`。
 - 动漫图仅供本机预览。文件放在 Git 忽略的 `.tools/banner-preview/`。文件名和取景位置见 `scripts/dev-banner-preview.js`。用 `./tools/blog.ps1 dev` 启动并通过 localhost 访问。缺图时自动跳过。不要将这些图放入 `source/` 或 `public/`。
@@ -67,7 +67,7 @@
 - 样式和交互在 `source/css/post-reading.css` 和 `source/js/post-reading.js`。Fluid 用标题伪元素预留了 5rem。升级主题后检查目录跳转和高亮位置。
 - 迁移文章常用唯一的二级标题作总标题。下面有多个同级章节时，目录直接列出这些章节。文章设置 `toc: false` 时只显示进度条。
 - 目录和水滴共用一条 SVG 路径。路径按可见标题的位置绘制。改动目录缩进、行高或插画尺寸后，检查 `drawRoute` 中的转弯位置和末端对齐。
-- 进度按正文末尾计算。图片加载会改变正文高度。正文高度稳定后才触发洗澡。每次打开文章只触发一次。浏览器禁止自动播放时，保留动画，跳过铃声。
+- 进度按正文末尾计算。手机按可视区域判断文末，页底允许 2 像素误差。图片加载会改变正文高度。正文高度稳定后才触发洗澡。每次打开文章只触发一次。浏览器禁止自动播放时，保留动画，跳过铃声。
 
 ## CSDN 文章迁移
 

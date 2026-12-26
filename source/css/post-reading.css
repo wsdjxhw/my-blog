@@ -76,10 +76,11 @@
 }
 
 .bath-water {
+  position: absolute;
+  inset: 0 0 auto;
   height: calc(var(--read) * (100% - 24px));
-  background: linear-gradient(90deg, var(--flow), #aff3ff 35%, #4acbff 65%, #129ae2);
+  background: linear-gradient(90deg, #1c9fe8, #aff3ff 35%, #4acbff 65%, #129ae2);
   border-radius: 0 0 8px 8px;
-  position: relative;
   transition: height 120ms linear;
 }
 
@@ -98,7 +99,7 @@
 
 .bath-dog { overflow: visible; }
 .bath-after, .bath-splash { opacity: 0; }
-.is-washed .bath-water { height: calc(var(--read) * 100%); }
+.reading-bath[aria-valuenow="100"] .bath-water { height: 100%; }
 .is-washed .bath-mud, .is-washed .bath-before, .is-washed[aria-valuenow="100"] .bath-water::after {
   opacity: 0;
   transition: opacity 220ms ease-in 180ms;

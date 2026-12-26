@@ -62,6 +62,42 @@
   }, { once: true });
 
   brands.forEach(brand => {
+    // 触摸没有悬停。按下时开始加载，确认是点击而不是滑动后才播放。
+    brand.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'touch') return;
+      onGesture();
+      loadBuffer();
+    }, { passive: true });
+
+    brand.addEventListener('click', event => {
+      const touch = event.pointerType === 'touch' ||
+        (!event.pointerType && matchMedia('(pointer: coarse)').matches);
+      if (!touch || event.defaultPrevented || event.button !== 0 || event.ctrlKey ||
+          event.metaKey || event.shiftKey || event.altKey || brand.target === '_blank') return;
+
+      event.preventDefault();
+      const home = brand.href;
+      const onHome = location.href === home;
+      if (onHome) window.scrollTo(0, 0);
+
+      // 直接卸载页面会截断声音。给三次铃响留出时间，加载慢也不阻塞返回首页。
+      const goHome = () => {
+        if (!onHome) location.assign(home);
+      };
+      const fallback = onHome ? null : setTimeout(goHome, 550);
+      Promise.all([unlock(), loadBuffer()]).then(([, buffer]) => {
+        clearTimeout(fallback);
+        if (!buffer || context.state !== 'running' || document.hidden) return goHome();
+        if (playing) playing.stop();
+        playing = play(buffer);
+        lastPlayed = performance.now();
+        if (!onHome) setTimeout(goHome, 420);
+      }).catch(() => {
+        clearTimeout(fallback);
+        goHome();
+      });
+    });
+
     brand.addEventListener('pointerenter', event => {
       if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
       hovered = brand;
