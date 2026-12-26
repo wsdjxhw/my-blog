@@ -1,6 +1,7 @@
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { hash } from 'node:crypto';
 
 const files = [
   'index.html', 'about/index.html', 'archives/index.html',
@@ -27,6 +28,13 @@ for (const directory of ['css', 'js']) {
 }
 const home = readFileSync('public/index.html', 'utf8');
 const about = readFileSync('public/about/index.html', 'utf8');
+const themeVersion = hash('sha256', readFileSync('public/css/theme-pink-ink.css')).slice(0, 12);
+for (const html of [home, about]) {
+  if (!html.includes(`/css/theme-pink-ink.css?v=${themeVersion}"`) ||
+      !/<div class="banner-sea"[^>]*\shidden\b/.test(html)) {
+    throw new Error('横幅样式版本不匹配，或缺少样式加载前的隐藏保护。');
+  }
+}
 if (!home.includes('class="motion-settings"') || about.includes('class="motion-settings"') ||
     !home.includes('/js/motion-settings.js') || !about.includes('/js/motion-settings.js')) {
   throw new Error('动效设置入口或全站脚本缺失。');

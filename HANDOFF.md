@@ -51,6 +51,7 @@
 - 横幅标题由 `source/js/banner-typewriter.js` 循环输入和删除。光标样式在主题 CSS 中。Fluid 自带打字效果保持关闭，避免重复运行。
 - Fluid 内容区铺满展示图下方。正文仍使用主题的阅读宽度。相关样式在 `source/css/custom.css` 的内容区规则中。
 - 波浪和小船通过 Fluid 的 `header` 插入，独立于轮播和游戏换图。前浪每个 `--cycle` 移动一个波长。小船每四个周期往返一次。`--phase` 根据船的位置和波浪进度计算起伏。修改浪形或航线后，检查船底是否贴合水面，掉头时船身是否可见。
+- 手机出现三行黑浪和整屏小船时，检查页面是否用了旧版主题样式。`scripts/banner-sea.js` 在渲染后给 `theme-pink-ink.css` 加内容版本号。保留模板上的 `hidden`。样式未加载时，装饰不占空间。
 - 文章放在 `source/_posts/`。
 - 归档页不分页。文章按日期倒序排列。分页配置在 `_config.yml` 的 `archive_generator` 下。
 - 归档页使用 `scripts/archive-timeline.js` 渲染年份列表和写作日历。日历按月统计，点击有文章的月份可跳到该月首篇。样式在 `source/css/archive-timeline.css`。

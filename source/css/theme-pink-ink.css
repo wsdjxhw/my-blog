@@ -259,6 +259,8 @@ body:has(.home-digest) > header {
 }
 
 .banner-sea {
+  /* 只有对应样式加载后才显示，避免旧缓存把 SVG 当成整行图片。 */
+  display: block !important;
   --wave-count: 2;
   --period: calc(100% / var(--wave-count));
   --cycle: 7s;
