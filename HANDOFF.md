@@ -3,7 +3,7 @@
 - 使用 Hexo 和 Fluid 生成静态博客。
 - 主题配置放在 `_config.fluid.yml`。
 - 顶部导航也在 `_config.fluid.yml` 的 `navbar.menu` 中配置。归档、标签和分类放在“文章”的 `submenu` 下。各页面地址保持不变。
-- 留言板位于 `source/message/`。`scripts/community.js` 使用 utterances 将留言保存到 GitHub Issues。公开站点需在 `wsdjxhw/my-blog` 安装 utterances GitHub App，并启用 Issues。访客需登录 GitHub 留言。
+- 留言板位于 `source/message/`。`scripts/community.js` 使用 utterances 将留言保存到 GitHub Issues。仓库需启用 Issues 并安装 utterances GitHub App。访客需登录 GitHub 留言。
 - 开源项目推荐位于 `source/recommendations/`。在 `source/_data/recommendations.yml` 中维护名称、作用和项目网址。
 - 推荐页按 `category` 提供分类筛选。筛选逻辑在 `source/js/recommendations.js`。禁用 JavaScript 时仍显示全部项目。
 - 推荐卡片在桌面端每行两张。窄屏每行一张。点击卡片可打开项目网址。
@@ -11,6 +11,11 @@
 - 推荐卡片样式在 `source/css/recommendations.css`。预览脚本监听 CSS 和数据目录，变化后重启 Hexo，避免静态资源缓存过期。
 - 推荐卡片支持 `category`、`tone`、`mark` 和 `tags`。色系可用 `violet`、`teal`、`rose`、`blue`。卡片支持深浅色模式。
 - 两个社区导航图标使用本地 SVG。样式在 `source/css/community-nav.css`。
+- 留言列表从公开 GitHub Issue 读取。仓库和编号在 `_config.yml` 的 `message_board` 下配置。列表脚本在 `source/js/message-board.js`，样式在 `source/css/message-board.css`。
+- 从发表页返回或切回留言页时，脚本会重新读取第一页留言。
+- GitHub 公共接口按访问者 IP 限流。限流或断网时，页面优先显示浏览器缓存，再读取 `source/message/comments.json` 快照。缓存可能不是最新留言。
+- 发布前可运行 `node tools/sync-message-board.mjs` 更新快照。可通过环境变量 `GITHUB_TOKEN` 提高接口额度。令牌只在同步进程中使用，不写入站点文件。同步失败时保留原快照。
+- 发表入口位于 `source/message/write/`。utterances 使用固定 Issue 编号。发表页显示历史记录和输入框。跨站 iframe 不做裁切。
 - “精神世界”目前包含游戏和音乐入口。页面放在 `source/world/`。
 - 游戏影集按 `source/media/games/游戏名/` 下的 `images/` 和 `videos/` 自动分组。可用 `covers/` 存视频封面，用 `thumbs/` 存图片缩略图。标题和文案放在 `source/_data/game-gallery.yml`。渲染脚本为 `scripts/game-gallery.js`，交互脚本为 `source/js/game-gallery.js`。
 - 游戏目录即使没有素材，也会显示筛选入口。空目录用 `.gitkeep` 保留。
@@ -22,13 +27,22 @@
 - 字标悬停会放大和倾斜。系统开启减少动态效果时，字标仍有较小幅度的过渡。
 - 字标右上角的黄色竖线使用 `source/images/brand-spark.svg`。悬停样式在 `source/css/theme-pink-ink.css`。
 - 导航字标悬停和阅读完成共用 `source/audio/brand-hover.wav`。首页横幅中央的字标保持静音。`source/js/brand-hover-sound.js` 监听 `blog:reading-complete` 事件，按导航字标音量播放一次。浏览器通常要求访客先与页面交互才能播放声音。
-- 全站粉色墨线主题放在 `source/css/theme-pink-ink.css`。主题颜色和横幅配置在 `_config.fluid.yml`。首页插画和内页横幅分别使用 `source/images/theme-hero.svg` 和 `source/images/theme-banner.svg`。
+- 全站粉色墨线主题放在 `source/css/theme-pink-ink.css`。主题颜色和横幅配置在 `_config.fluid.yml`。首页和普通内页共用 `source/js/banner-slides.js`。每 8 秒换图。同一标签页用 `sessionStorage` 保留进度和暂停状态。减少动态效果时直接换图。
+- 默认首图为 `source/images/theme-hero.webp` 和 `source/images/theme-banner.webp`。两张图来自みんちりえ的[樱花街道](https://min-chi.material.jp/fm/bg_c/street_in_spring/)和[黄昏天台](https://min-chi.material.jp/fm/bg_c/school_rooftop/)。不要单独作为素材分发。游戏页保留 `theme-banner.svg`。游戏影集的邮票仍用 `theme-hero.svg`。
+- 动漫图仅供本机预览。文件放在 Git 忽略的 `.tools/banner-preview/`。文件名和取景位置见 `scripts/dev-banner-preview.js`。用 `./tools/blog.ps1 dev` 启动并通过 localhost 访问。缺图时自动跳过。不要将这些图放入 `source/` 或 `public/`。
+- 京剧猫预览图 `cats-ink.jpg` 使用[墨紫插画](https://i2.hdslb.com/bfs/archive/485b47639801bfeb96a61fef04b29e0848be4810.jpg)，尺寸为 1728×1080。`cats-dinner.jpg` 使用[白糖插画](https://i0.hdslb.com/bfs/archive/34ab25d377026c2617594207df00d07ca5c3579e.jpg)，尺寸为 1920×1082。文件名沿用旧配置。
 - 主题支持浅色和深色模式。修改主题颜色时，同时检查导航、文章卡片、游戏影集和移动端菜单。
 - 主题扩散动画在 `source/js/theme-wave.js`。脚本在快照更新时触发 Fluid 原有的点击处理。升级 Fluid 后检查桌面和移动端按钮的事件绑定位置。
 - 主题按钮在开启“减少动态效果”时也播放海浪动画。浏览器不支持视图过渡时直接切换。首页插画在亮暗主题下相同，需检查浪尖经过插画时是否可见。
 - 横幅标题由 `source/js/banner-typewriter.js` 循环输入和删除。光标样式在主题 CSS 中。Fluid 自带打字效果保持关闭，避免重复运行。
 - Fluid 内容区铺满展示图下方。正文仍使用主题的阅读宽度。相关样式在 `source/css/custom.css` 的内容区规则中。
 - 文章放在 `source/_posts/`。
+- 归档页不分页。文章按日期倒序排列。分页配置在 `_config.yml` 的 `archive_generator` 下。
+- 归档页使用 `scripts/archive-timeline.js` 渲染年份列表和写作日历。日历按月统计，点击有文章的月份可跳到该月首篇。样式在 `source/css/archive-timeline.css`。
+- 写作日历按年份分列，月份从上到下排列。宽屏放在文章列表右侧。窄屏放在列表上方。
+- 年份列用标题和竖线区分。年份较多时可横向滚动，月份标签固定在左侧。
+- 文章主体在页面中央。写作日历独立放在右侧。宽度不足时，日历移到主体上方。左侧预留空间。
+- Fluid 文章底部的版权信息框已在 `_config.fluid.yml` 中关闭。迁移文章末尾仍保留原文和许可链接。
 - 首次运行 `./tools/setup.ps1`。缺少 Node.js 或 npm 时，脚本会安装便携版到 `.tools/node`。
 - 使用 `./tools/blog.ps1 dev` 预览。使用 `./tools/blog.ps1 build` 生成 `public/`。
 - Windows 下可双击项目根目录的 `启动博客.cmd` 打开预览。双击 `.ps1` 可能会打开文本编辑器。
@@ -38,7 +52,9 @@
 - Fluid 默认使用外部 CDN。上线前检查目标网络的资源访问情况。
 - 上线前将 `_config.yml` 中的 `url` 改为正式域名。
 
-- 关于页放在 source/about/index.md。使用 layout: about。启用主题配置后仍需创建页面。
+- 关于页使用 Fluid 的 `about` 布局。在 `_config.fluid.yml` 的 `about` 下设置浏览器标题 `title`、横幅标题 `subtitle`、头像和昵称。导航名称单独设置。
+- 欢迎语和 GitHub 链接在 `source/about/index.md`。保留 `lazyload: false` 让首屏头像直接加载。骑士和单字共用 `source/css/about.css` 的 `--step` 宽度。`source/js/about.js` 根据字数计算落点。
+- 开启“减少动态效果”时，小骑士降低跳跃高度和速度，文字只变色。点击欢迎语可暂停或继续。验收时检查两种模式下的实际移动。
 
 ## 文章目录和阅读进度
 
@@ -58,6 +74,10 @@
 
 ## 首页封面
 
+- 首页第一页横幅占约八成屏高。首屏下方露出部分内容。横幅高度样式在 `source/css/theme-pink-ink.css`，生成配置在 `_config.fluid.yml` 的 `index` 下。
+
+- 首页第一页由 `scripts/home.js` 渲染。最近更新只显示前三篇文章。调整布局时修改 `source/css/theme-pink-ink.css` 中的 `.home-digest` 和 `.digest-post`。其他分页仍使用 Fluid 的 `.index-card`。
+- 首页拍立得由 `scripts/game-gallery.js` 中的 `gallery_postcard` 选图。它取首个有图片的游戏目录中的第一张图。优先使用同名缩略图。
 - 文章首页封面由文章的 index_img 字段控制。未设置时使用 _config.fluid.yml 中的 post.default_index_img。
 - 分类图标保存在 source/images/covers/。可以修改文章头部的 index_img 来指定封面。
 - 归档和分类的文章预览由 `scripts/post-preview.js` 在生成时写入列表。简介依次取 `description`、`excerpt` 和正文开头。交互和样式在 `source/js/post-preview.js` 和 `source/css/post-preview.css`。升级 Fluid 后检查文章链接是否仍能匹配。

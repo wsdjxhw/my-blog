@@ -61,6 +61,7 @@ custom_css:
 custom_js:
   - /js/navbar-scroll.js
   - /js/theme-wave.js
+  - /js/banner-slides.js
   - /js/banner-typewriter.js
   - /js/brand-hover-sound.js
   - /js/bilibili-embed.js
@@ -72,41 +73,48 @@ fun_features:
   progressbar:
     color: '#ef4878'
 index:
-  banner_img: /images/theme-hero.svg
-  banner_img_height: 58
+  banner_img: /images/theme-hero.webp
+  banner_img_height: 80
   banner_mask_alpha: 0.001
   slogan:
     enable: true
     text: wsdjxhw
 about:
-  banner_img: /images/theme-banner.svg
+  title: 关于我
+  subtitle: 关于我
+  banner_img: /images/theme-banner.webp
   banner_img_height: 38
   banner_mask_alpha: 0.001
-  name: 个人博客
+  avatar: /images/about-avatar.jpg
+  name: 陈陈的彬
   intro: ''
   icons: []
 links:
   enable: false
+page404:
+  banner_img: /images/theme-banner.webp
 post:
+  copyright:
+    enable: false
   toc:
     enable: false
-  banner_img: /images/theme-banner.svg
+  banner_img: /images/theme-banner.webp
   banner_img_height: 42
   default_index_img: /images/covers/default.svg
 page:
-  banner_img: /images/theme-banner.svg
+  banner_img: /images/theme-banner.webp
   banner_img_height: 38
   banner_mask_alpha: 0.001
 archive:
-  banner_img: /images/theme-banner.svg
+  banner_img: /images/theme-banner.webp
   banner_img_height: 38
   banner_mask_alpha: 0.001
 category:
-  banner_img: /images/theme-banner.svg
+  banner_img: /images/theme-banner.webp
   banner_img_height: 38
   banner_mask_alpha: 0.001
 tag:
-  banner_img: /images/theme-banner.svg
+  banner_img: /images/theme-banner.webp
   banner_img_height: 38
   banner_mask_alpha: 0.001
   tagcloud:

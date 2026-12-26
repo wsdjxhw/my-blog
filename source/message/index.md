@@ -1,7 +1,6 @@
 ---
 title: 留言板
-layout: page
+layout: message-board
 comments: false
 ---
 
-{% message_board %}

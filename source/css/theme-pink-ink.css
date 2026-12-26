@@ -85,7 +85,7 @@ body {
     background-color 160ms ease, box-shadow 160ms ease;
 }
 
-:where(header:has(#banner[style*='theme-hero.svg'])) #navbar {
+:where(header:has(#banner[style*='theme-hero.'])) #navbar {
   --navbar-text-color: var(--ink);
 }
 
@@ -123,7 +123,7 @@ body:not(.mobile-menu-open) #navbar.nav-hidden:not(:has(.show, :focus-visible)) 
 }
 
 #navbar .navbar-brand::after,
-header:has(#banner[style*='theme-hero.svg']) #subtitle.is-brand-typing::after {
+header:has(#banner[style*='theme-hero.']) #subtitle.is-brand-typing::after {
   content: '';
   position: absolute;
   z-index: 2;
@@ -139,7 +139,7 @@ header:has(#banner[style*='theme-hero.svg']) #subtitle.is-brand-typing::after {
   transition: opacity 150ms ease-out, transform 180ms ease-out;
 }
 
-header:has(#banner[style*='theme-hero.svg']) #subtitle.is-brand-typing::after {
+header:has(#banner[style*='theme-hero.']) #subtitle.is-brand-typing::after {
   width: 38px;
   height: 36px;
   top: -10px;
@@ -148,7 +148,7 @@ header:has(#banner[style*='theme-hero.svg']) #subtitle.is-brand-typing::after {
 
 @media (hover: hover) {
   #navbar .navbar-brand:hover::after,
-  header:has(#banner[style*='theme-hero.svg']) #subtitle.is-brand-typing:hover::after {
+  header:has(#banner[style*='theme-hero.']) #subtitle.is-brand-typing:hover::after {
     opacity: 1;
     transform: none;
   }
@@ -170,7 +170,7 @@ header:has(#banner[style*='theme-hero.svg']) #subtitle.is-brand-typing::after {
   transition: color 150ms ease, background-color 150ms ease;
 }
 
-:where(header:has(#banner[style*='theme-hero.svg'])) #navbar .nav-link {
+:where(header:has(#banner[style*='theme-hero.'])) #navbar .nav-link {
   text-shadow: 0 0 3px #ffe8dd, 0 0 6px #ffe8dd;
 }
 
@@ -217,24 +217,107 @@ header:has(#banner[style*='theme-hero.svg']) #subtitle.is-brand-typing::after {
 }
 
 /* 首页插画和内页横幅 */
-.header-inner:has(#banner[style*='theme-hero.svg']) {
+.banner-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* 本机预览图稍微缩小。两侧用同一张图的模糊背景衔接。 */
+.banner-slide-preview {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.banner-slide-preview::before {
+  content: '';
+  position: absolute;
+  inset: -18px;
+  background: var(--slide-image) center / cover;
+  filter: blur(18px);
+}
+
+.banner-preview-image {
+  position: relative;
+  width: 94%;
+  height: 100%;
+  object-fit: cover;
+  mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
+}
+
+@media (max-width: 767px) {
+  .banner-preview-image {
+    width: 100%;
+    height: 92%;
+    mask-image: linear-gradient(to bottom, transparent, black 3%, black 97%, transparent);
+  }
+}
+
+.banner-toggle {
+  position: absolute;
+  right: clamp(12px, 2vw, 32px);
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid #ffffff66;
+  border-radius: 50%;
+  color: white;
+  background: #261d3099;
+  transition: background-color 150ms ease;
+}
+
+.banner-toggle:is(:hover, :focus-visible) {
+  background: #261d30db;
+}
+
+.banner-toggle::before {
+  content: '';
+  width: 10px;
+  height: 12px;
+  border-inline: 3px solid;
+}
+
+.banner-toggle.is-paused::before {
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border: 7px solid transparent;
+  border-right: 0;
+  border-left: 11px solid;
+}
+
+.header-inner:has(#banner[style*='theme-hero.']) {
   height: clamp(330px, 48svh, 530px) !important;
   max-height: none;
 }
 
-header:has(#banner[style*='theme-hero.svg']) .mask {
+/* 首页保留部分首屏空间，露出下方内容。 */
+body:has(.home-digest) > header .header-inner:has(#banner) {
+  height: 80vh !important;
+  height: 80svh !important;
+}
+
+header:has(#banner[style*='theme-hero.']) .mask {
   justify-content: center;
   box-sizing: border-box;
   padding: 64px 12px 12px;
+  background-image: linear-gradient(#fff3efcf, #fff3ef70 64px, transparent 130px);
 }
 
-header:has(#banner[style*='theme-hero.svg']) .banner-text {
+header:has(#banner[style*='theme-hero.']) .banner-text {
   width: auto;
   max-width: 85%;
   text-align: center !important;
 }
 
-header:has(#banner[style*='theme-hero.svg']) #subtitle {
+header:has(#banner[style*='theme-hero.']) #subtitle {
   color: #ffb7cf;
   font-size: clamp(40px, 6vw, 76px);
   font-weight: 900;
@@ -243,7 +326,7 @@ header:has(#banner[style*='theme-hero.svg']) #subtitle {
   text-shadow: 2px 4px 0 #a73559, 3px 6px 0 #261d30;
 }
 
-header:has(#banner[style*='theme-hero.svg']) #subtitle.is-brand-typing {
+header:has(#banner[style*='theme-hero.']) #subtitle.is-brand-typing {
   position: relative;
   display: block;
   width: clamp(220px, 32vw, 480px);
@@ -261,6 +344,16 @@ header:has(#banner[style*='theme-hero.svg']) #subtitle.is-brand-typing {
   inset: 0;
   background: url('../images/brand-wsdjxhw.svg') left center / contain no-repeat;
   clip-path: inset(0 calc(100% - var(--title-progress, 0%)) 0 0);
+}
+
+/* 人物画面把字标放到下方，避开脸部。 */
+#banner.has-portrait .mask:has(.is-brand-typing) {
+  align-items: flex-end;
+  padding-bottom: clamp(18px, 3svh, 32px);
+}
+
+header #banner.has-portrait #subtitle.is-brand-typing {
+  width: clamp(190px, 25vw, 370px);
 }
 
 .banner-typing-cursor {
@@ -289,7 +382,7 @@ header:has(#banner[style*='theme-hero.svg']) #subtitle.is-brand-typing {
 }
 
 @media (forced-colors: active) {
-  header:has(#banner[style*='theme-hero.svg']) #subtitle.is-brand-typing {
+  header:has(#banner[style*='theme-hero.']) #subtitle.is-brand-typing {
     width: auto;
     aspect-ratio: auto;
     font-size: 40px;
@@ -311,22 +404,28 @@ header:has(#banner[style*='theme-hero.svg']) #subtitle.is-brand-typing {
   }
 }
 
-.header-inner:has(#banner[style*='theme-banner.svg']) {
+/* 游戏页继续使用原 SVG 和独立的换图层。 */
+#banner[style*='theme-banner.webp'] .mask {
+  background-image: linear-gradient(#23152da8, #29152e59 48%, #29152e42);
+  text-shadow: 0 1px 4px #261d30;
+}
+
+.header-inner:has(#banner[style*='theme-banner.']) {
   height: clamp(290px, 36svh, 390px) !important;
   max-height: none;
 }
 
-header:has(#banner[style*='theme-banner.svg']) .mask {
+header:has(#banner[style*='theme-banner.']) .mask {
   box-sizing: border-box;
   padding: 64px 12px 12px;
 }
 
-header:has(#banner[style*='theme-banner.svg']) .banner-text {
+header:has(#banner[style*='theme-banner.']) .banner-text {
   width: min(850px, 82%);
   max-width: none;
 }
 
-header:has(#banner[style*='theme-banner.svg']) #subtitle {
+header:has(#banner[style*='theme-banner.']) #subtitle {
   color: #fff0f5;
   font-size: clamp(24px, 3vw, 40px);
   font-weight: 800;
@@ -873,21 +972,20 @@ footer .footer-inner {
 }
 
 @media (max-width: 767px) {
-  .header-inner:has(#banner[style*='theme-hero.svg']) {
+  .header-inner:has(#banner[style*='theme-hero.']) {
     height: clamp(310px, 46svh, 420px) !important;
   }
 
-  #banner[style*='theme-hero.svg'] {
-    background-position: 72% center !important;
+  #banner[style*='theme-hero.'] {
+    background-position: 38% center !important;
   }
 
-  header:has(#banner[style*='theme-hero.svg']) .mask {
+  header:has(#banner[style*='theme-hero.']) .mask {
     align-items: center;
     padding: 64px 12px 12px;
-    background-image: radial-gradient(ellipse at center, rgba(255, 232, 216, .8), transparent 65%);
   }
 
-  header:has(#banner[style*='theme-hero.svg']) .banner-text {
+  header:has(#banner[style*='theme-hero.']) .banner-text {
     max-width: 100%;
   }
 

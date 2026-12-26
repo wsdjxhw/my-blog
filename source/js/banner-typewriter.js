@@ -5,7 +5,7 @@
   if (!title || !text) return;
 
   const characters = Array.from(text);
-  const brand = text === 'wsdjxhw' && !!title.closest('#banner[style*="theme-hero.svg"]');
+  const brand = text === 'wsdjxhw' && !!title.closest('#banner[style*="theme-hero."]');
   // 字标 SVG 中各字母的右边界。
   const brandStops = [0, 42, 71, 104, 128, 161, 194, 228];
   const accessible = document.createElement('span');

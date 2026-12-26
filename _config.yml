@@ -7,3 +7,11 @@ permalink: posts/:title/
 source_dir: source
 public_dir: public
 new_post_name: :title.md
+
+archive_generator:
+  per_page: 0
+  order_by: -date
+
+message_board:
+  repository: wsdjxhw/my-blog
+  issue_number: 1
