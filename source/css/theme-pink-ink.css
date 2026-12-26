@@ -216,6 +216,31 @@ header:has(#banner[style*='theme-hero.']) #subtitle.is-brand-typing::after {
   background: #382a43;
 }
 
+@media (max-width: 991.98px) {
+  .nav-theme-inline #navbar .navbar-brand {
+    margin-right: auto;
+  }
+
+  .nav-theme-inline #navbar #color-toggle-btn .nav-link {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 50%;
+    color: var(--navbar-text-color);
+  }
+
+  .nav-theme-inline #navbar #color-toggle-btn .nav-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  .nav-theme-inline #mobile-color-toggle-btn {
+    display: none;
+  }
+}
+
 /* 首页插画和内页横幅 */
 .banner-slide {
   position: absolute;

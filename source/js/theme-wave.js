@@ -4,6 +4,24 @@
   const icon = document.getElementById('color-toggle-icon');
   if (!icon) return;
 
+  const themeButton = document.getElementById('color-toggle-btn');
+  const menuButton = document.getElementById('navbar-toggler-btn');
+  if (themeButton && menuButton) {
+    const home = document.createComment('主题按钮原位置');
+    themeButton.before(home);
+    const compact = window.matchMedia('(max-width: 991.98px)');
+    function placeThemeButton() {
+      if (compact.matches) {
+        menuButton.before(themeButton);
+      } else {
+        home.after(themeButton);
+      }
+      root.classList.toggle('nav-theme-inline', compact.matches);
+    }
+    compact.addEventListener('change', placeThemeButton);
+    placeThemeButton();
+  }
+
   function syncLabels() {
     const dark = icon.getAttribute('data') === 'dark';
     for (const button of buttons) {
