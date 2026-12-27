@@ -47,45 +47,30 @@ hexo.extend.tag.register('message_utterances_embed', () => {
   </section>`;
 });
 
-hexo.extend.helper.register('component_recommendations', () => {
-  const items = hexo.locals.get('data').recommendations || [];
-  const projects = items.filter(item => {
-    try { return new URL(item.url).protocol === 'https:'; } catch { return false; }
-  });
-  const categories = [...new Set(projects.map(item => item.category || '开源项目'))];
-  const filters = ['全部', ...categories].map((category, index) =>
-    `<button type="button" data-category="${escapeHtml(category)}" aria-pressed="${index === 0}">${escapeHtml(category)}</button>`
-  ).join('');
-  const cards = projects.map(item => {
-    const tone = ['violet', 'teal', 'rose', 'blue'].includes(item.tone) ? item.tone : 'violet';
-    const tags = Array.isArray(item.tags) ? item.tags.slice(0, 4) : [];
-    return `
-    <a class="recommendation-card recommendation-card--${tone}" data-category="${escapeHtml(item.category || '开源项目')}" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
-      <div class="recommendation-card__meta">
-        <span class="recommendation-card__mark" aria-hidden="true">${escapeHtml(item.mark || item.name.slice(0, 1))}</span>
-        <span>${escapeHtml(item.category || '开源项目')}</span>
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>
-      </div>
-      <h2>${escapeHtml(item.name)}</h2>
-      <p>${escapeHtml(item.description)}</p>
-      ${tags.length ? `<div class="recommendation-card__tags">${tags.map(tag => `<span>${escapeHtml(tag)}</span>`).join('')}</div>` : ''}
-      <span class="recommendation-card__link">查看项目 <span aria-hidden="true">↗</span></span>
-    </a>`;
-  }).join('');
-  return `<div class="recommendation-browser">
-    <div class="recommendation-filters" role="group" aria-label="项目分类" hidden>${filters}</div>
-    <section class="recommendation-grid" aria-label="推荐项目">${cards}</section>
-  </div>`;
+// 已登记的项目直接使用快照。新增条目只查一次，断网时照常生成漫画卡面。
+let artwork = {};
+hexo.extend.filter.register('before_generate', async () => {
+  const data = hexo.locals.get('data');
+  artwork = { ...data.recommendation_images };
+  const missing = (data.recommendations || []).filter(item => !Object.hasOwn(artwork, item.url));
+  if (!missing.length) return;
+  const { discoverImages } = require('../tools/sync-recommendation-images.mjs');
+  const updates = await discoverImages(missing, { signal: AbortSignal.timeout(5000) });
+  Object.assign(artwork, updates);
 });
 
-hexo.theme.setView('recommendations.ejs', `
-<%
-  page.subtitle = page.subtitle || page.title
-  page.banner_img = page.banner_img || theme.page.banner_img
-  page.banner_img_height = page.banner_img_height || theme.page.banner_img_height
-  page.banner_mask_alpha = theme.page.banner_mask_alpha
-%>
-<link rel="stylesheet" href="<%= url_for('/css/recommendations.css') %>">
-<script defer src="<%= url_for('/js/recommendations.js') %>"></script>
-<article class="page-content"><%- component_recommendations() %></article>
-`);
+hexo.extend.helper.register('recommendation_items', () => {
+  const items = hexo.locals.get('data').recommendations || [];
+  return items.filter(item => URL.canParse(item.url) && new URL(item.url).protocol === 'https:')
+    .map(item => ({
+      ...item,
+      category: item.category || '开源项目',
+      tone: ['violet', 'teal', 'rose', 'blue'].includes(item.tone) ? item.tone : 'violet',
+      image: /^https:\/\//i.test(artwork[item.url]) ? artwork[item.url] : ''
+    }));
+});
+
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
+hexo.theme.setView('recommendations.ejs',
+  readFileSync(join(hexo.source_dir, '_partials/recommendations.ejs'), 'utf8'));

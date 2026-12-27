@@ -7,51 +7,81 @@
   const games = url_for('/world/games/')
   const icons = {
     star: 'M10 3Q11 11 19 13Q11 14 10 22Q9 14 1 13Q9 11 10 3ZM19 1l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z',
-    pin: 'M14 3l7 7-3 1-4 4v4l-9-9h4l4-4ZM9.5 14.5 3 21',
     book: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
     code: 'm7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
     game: 'M8 6h8q4 0 5 5l1 5q0 5-4 2l-3-3H9l-3 3q-4 3-4-2l1-5q1-5 5-5ZM6 11h4m-2-2v4m7-3h.1m2 2h.1',
     music: 'M9 17V6l11-3v12M9 10l11-3M9 17a3.5 3 0 1 1-7 1 3.5 3 0 1 1 7-1Zm11-2a3.5 3 0 1 1-7 1 3.5 3 0 1 1 7-1Z',
     arrow: 'M3 12h18m-7-7 7 7-7 7',
     external: 'M5 19 19 5H6m13 0v13',
-    calendar: 'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16',
-    folder: 'M2 5h7l3 3h10v12H2Z',
     heart: 'M12 21C10 19 2 14 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 6-8 11-10 13Z'
   }
   function icon(name) {
     return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + icons[name] + '"/></svg>'
   }
 %>
+<link rel="stylesheet" href="<%= url_for('/css/home.css') %>">
+<script defer src="<%= url_for('/js/card-images.js') %>"></script>
 <h1 class="sr-only"><%= config.title %></h1>
 <div class="home-digest">
+  <svg width="0" height="0" aria-hidden="true" class="digest-symbols">
+    <symbol id="postmark" viewBox="0 0 80 80">
+      <circle cx="40" cy="40" r="37"/>
+      <circle cx="40" cy="40" r="32" stroke-width="1" stroke-dasharray="1 3"/>
+      <path d="M18 47q5-3 11 0t11 0 11 0 11 0M21 53q4-3 10 0t10 0 10 0 8 0M21 41h37l-4 5H25ZM38 37V17L24 37ZM43 20v17h11Z"/>
+      <path d="m25 19 1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5ZM55 21l1 3 3 1-3 1-1 3-1-3-3-1 3-1ZM33 61h14"/>
+    </symbol>
+  </svg>
   <section class="digest-recent">
-    <h2 class="digest-heading"><%- icon('star') %>最近更新</h2>
+    <div class="digest-heading">
+      <h2>
+        <svg class="journal-boat" aria-hidden="true" viewBox="0 0 44 40">
+          <path d="M21 30V3"/><path fill="#ffcb55" d="M21 3Q18 1 11 3l3 2-3 3q5-3 10-1Z"/>
+          <path fill="#fff9eb" d="M18 9Q13 20 5 27L18 26Z"/>
+          <path fill="#ff86aa" d="M24 6Q34 14 38 28Q31 25 24 26Z"/>
+          <path fill="#fff4de" stroke="none" d="M25 14Q30 16 32 19l2 3-9-4Z"/>
+          <path fill="#ed527e" d="M5 30Q21 32 40 29Q36 38 31 38H14Q9 37 5 30Z"/>
+          <path stroke="#fff4de" d="M15 34h2m3 0h2m3 0h2"/>
+        </svg>最近更新
+      </h2>
+      <i aria-hidden="true">Journal</i>
+      <a class="digest-all" href="<%= url_for(config.archive_dir + '/') %>">全部文章 <%- icon('arrow') %></a>
+    </div>
     <div class="digest-list">
-      <% page.posts.slice(0, 3).each(function(post) {
+      <% page.posts.slice(0, 3).each(function(post, index) {
         const url = url_for(post.path)
         const category = post.categories.first()
+        const image = post_card_image(post)
       %>
         <article class="digest-post">
-          <a href="<%= url %>" tabindex="-1" aria-hidden="true">
-            <img src="<%= url_for(post.index_img || theme.post.default_index_img) %>" data-no-lazyload alt="">
+          <a class="digest-picture" href="<%= url %>" tabindex="-1" aria-hidden="true">
+            <% if (image) { %>
+              <img src="<%= url_for(image) %>" data-card-image data-no-lazyload loading="lazy" decoding="async" alt="">
+            <% } %>
+            <% if (index === 0) { %><svg class="digest-seal"><use href="#postmark"/></svg><% } %>
           </a>
-          <div>
+          <div class="digest-copy">
+            <div class="digest-meta">
+              <% if (category) { %><a href="<%= url_for(category.path) %>"><%= category.name %></a><% } %>
+              <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY.MM.DD') %></time>
+            </div>
             <h3><a href="<%= url %>"><%= post.title %></a></h3>
             <p><%= post_summary(post) %></p>
-            <div class="digest-meta">
-              <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%- icon('calendar') %><%= date(post.date, 'YYYY.MM.DD') %></time>
-              <% if (category) { %><a href="<%= url_for(category.path) %>"><%- icon('folder') %><%= category.name %></a><% } %>
-            </div>
+            <% if (index === 0) { %><a class="digest-read" href="<%= url %>">阅读全文 <%- icon('arrow') %></a><% } %>
           </div>
         </article>
       <% }) %>
     </div>
-    <a class="digest-all" href="<%= url_for(config.archive_dir + '/') %>">查看全部文章 <%- icon('arrow') %></a>
   </section>
 
   <div class="digest-side">
     <section class="digest-now">
-      <h2 class="digest-heading"><%- icon('pin') %>我的近况</h2>
+      <h2 class="digest-heading">我的近况
+        <svg class="digest-waves" viewBox="0 0 80 26" aria-hidden="true">
+          <path d="M1 8q6-8 13 0t13 0 13 0 13 0 13 0 13 0M1 20q6-8 13 0t13 0 13 0 13 0 13 0 13 0"/>
+        </svg>
+      </h2>
+      <span class="digest-stamp" aria-hidden="true"></span>
+      <svg class="digest-seal" aria-hidden="true"><use href="#postmark"/></svg>
       <dl>
         <% for (const item of site.data.home.now) { %>
           <div>
@@ -63,7 +93,7 @@
     </section>
     <% if (photo) { %>
       <section class="digest-world">
-        <h2 class="digest-heading"><a href="<%= games %>"><%- icon('game') %>精神世界 <%- icon('external') %></a></h2>
+        <h2 class="digest-heading"><a href="<%= games %>"><%- icon('star') %>精神世界 <i aria-hidden="true">Memory</i> <%- icon('external') %></a></h2>
         <a class="game-print photo-tape" href="<%= games %>">
           <img src="<%= photo.src %>" data-no-lazyload loading="lazy" alt="<%= photo.title %>">
           <span><%= photo.game %><%- icon('heart') %></span>

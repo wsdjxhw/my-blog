@@ -6,6 +6,7 @@ import { unescapeHTML } from 'hexo-util';
 
 const files = [
   'index.html', 'about/index.html', 'archives/index.html',
+  'origin/index.html', 'images/origin-icon.svg', 'js/origin/marked.min.js', 'js/origin/purify.min.js',
   'images/theme-hero.webp', 'images/theme-banner.webp', 'js/banner-slides.js',
   ...['mai.jpg', 'cats-ink.jpg', 'kosaki.jpg', 'lunch.jpg', 'duo.jpg', 'cats-dinner.jpg']
     .map(name => `images/banner/${name}`),
@@ -71,6 +72,9 @@ if (sections.join(',') !== 'recent,now,world,works,note' || !home.includes('clas
   throw new Error('首页分区、文章、作品或订阅入口异常。');
 }
 const [desktopNav, mobileNav] = home.split('id="mobile-grid-menu"');
+if (!desktopNav.includes('href="/origin/"') || !mobileNav?.split('</header>')[0].includes('href="/origin/"')) {
+  throw new Error('起源之地导航入口缺失。');
+}
 for (const section of ['games', 'music', 'anime', 'books']) {
   const link = `href="/world/${section}/"`;
   if (!desktopNav.includes(link) || !mobileNav?.split('</header>')[0].includes(link)) {
@@ -124,4 +128,5 @@ if (!recommendations.includes('recommendation-card__tags') || !recommendations.i
 execFileSync(process.execPath, ['--test', 'tools/test-game-bilibili.cjs'], { stdio: 'inherit' });
 execFileSync(process.execPath, ['--test', 'tools/test-banner-slides.cjs'], { stdio: 'inherit' });
 execFileSync(process.execPath, ['--test', 'tools/test-motion-settings.cjs'], { stdio: 'inherit' });
+execFileSync(process.execPath, ['--test', 'tools/test-origin.cjs'], { stdio: 'inherit' });
 console.log('Static output checks passed.');

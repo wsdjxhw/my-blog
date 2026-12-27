@@ -1,0 +1,91 @@
+<%
+  page.subtitle = page.title
+  page.banner_img = theme.page.banner_img
+  page.banner_img_height = theme.page.banner_img_height
+  page.banner_mask_alpha = theme.page.banner_mask_alpha
+  const formats = [
+    ['heading', '二级标题', 'M3 5v14M13 5v14M3 12h10M17 14a2 2 0 1 1 4 1l-4 4h5'],
+    ['bold', '粗体 (Ctrl+B)', 'M6 4h7a4 4 0 0 1 0 8H6zm0 8h8a4 4 0 0 1 0 8H6z'],
+    ['italic', '斜体 (Ctrl+I)', 'M11 4h8M5 20h8M15 4 9 20'],
+    ['quote', '引用', 'M4 12h5V6H3v6q0 4 5 6m7-6h5V6h-6v6q0 4 5 6'],
+    ['list', '无序列表', 'M4 6h1m4 0h12M4 12h1m4 0h12M4 18h1m4 0h12'],
+    ['code', '代码块', 'm7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16'],
+    ['link', '链接 (Ctrl+K)', 'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 6a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2']
+  ]
+%>
+<link rel="stylesheet" href="<%= url_for('/css/origin.css') %>">
+<script defer src="<%= url_for('/js/origin/marked.min.js') %>"></script>
+<script defer src="<%= url_for('/js/origin/purify.min.js') %>"></script>
+<script defer src="<%= url_for('/js/origin.js') %>"></script>
+<section class="origin" aria-label="Markdown 编辑器" data-view="split">
+  <div class="origin-head">
+    <div class="origin-name">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <g stroke="#30243c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+          <path fill="#fffaf1" d="M6 5h20l6 7v24H6z"/>
+          <path fill="#fab1cb" d="M26 5v8h6M6 5h5v31H6z"/>
+          <path d="M15 13h5m-5 5h7m-7 5h3"/>
+          <path fill="#ffd77d" d="M20 26 33 9q3-2 6 4L26 30l-8 4z"/>
+          <path fill="#fa789f" d="m30 13 3-4q3-2 6 4l-3 4z"/>
+          <path fill="#fff5ef" d="m20 26 6 4-8 4z"/>
+        </g>
+      </svg>
+      <input id="origin-title" aria-label="文档名" placeholder="未命名文档" maxlength="120" autocomplete="off">
+    </div>
+    <div class="origin-actions">
+      <label class="origin-picker">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19V5q0-1 1-1h7l3 3h8q1 0 1 1v11q0 1-1 1H3q-1 0-1-1ZM2 10h20"/></svg>
+        草稿箱
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        <select id="origin-drafts" aria-label="切换草稿"></select>
+      </label>
+      <button id="origin-new" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>新建</button>
+      <button id="origin-import" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M3 15v5h18v-5"/></svg>导入</button>
+      <input id="origin-file" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden>
+      <button id="origin-export" type="button" title="下载 Markdown 文件 (Ctrl+S)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>下载 .md</button>
+      <button id="origin-delete" type="button" title="删除当前草稿" aria-label="删除当前草稿"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18m-13 0V3h8v3M5 6l1 15h12l1-15m-9-1v8m4-8v8"/></svg></button>
+    </div>
+  </div>
+  <div class="origin-paper">
+    <div class="origin-bar">
+      <div class="origin-formats" role="group" aria-label="插入 Markdown">
+        <% for (const [format, label, path] of formats) { %>
+          <button type="button" data-format="<%= format %>" aria-label="<%= label %>" title="<%= label %>">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="<%= path %>"/></svg>
+          </button>
+        <% } %>
+      </div>
+      <div class="origin-views" role="group" aria-label="显示方式">
+        <button type="button" data-mode="edit">编辑</button>
+        <button type="button" data-mode="split">分屏</button>
+        <button type="button" data-mode="preview">预览</button>
+      </div>
+    </div>
+    <div class="origin-panes">
+      <textarea id="origin-text" aria-label="Markdown 正文" placeholder="# 在这里写下标题&#10;&#10;用 Markdown 记下你的想法…" spellcheck="false"></textarea>
+      <div class="origin-preview" tabindex="0" role="region" aria-label="实时预览">
+        <div class="origin-empty">
+          <svg viewBox="0 0 180 130" aria-hidden="true">
+            <ellipse cx="90" cy="111" rx="69" ry="7" fill="var(--surface-soft)"/>
+            <g stroke="#493249" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path fill="#ff98b6" d="m28 63 62 12 62-12 8 43q-38-5-64 8H84q-26-13-64-8Z"/>
+              <path fill="#fff1d9" d="m32 60 58 13 58-13 6 40q-38-4-64 11-26-15-64-11Z"/>
+              <path fill="#fffbef" d="M90 105Q66 89 30 94l6-42q33-2 54 15 21-17 54-15l6 42q-36-5-60 11V67"/>
+              <path fill="#ffcc72" d="m116 82 13-3 2 30-7-6-6 7Z"/>
+              <path fill="none" stroke="#dcaeb0" d="M46 66q11 0 23 5M44 77q17 0 30 7m36-12q10-6 22-6"/>
+              <path fill="#90daba" d="M91 54Q88 21 58 25q1 26 33 29ZM91 44q0-31 35-32-1 29-35 32Z"/>
+              <path fill="none" d="M72 35q20 14 18 38m22-50Q87 40 90 61"/>
+              <path fill="#ffd775" d="m40 15 3 9 8 3-8 3-3 9-3-9-8-3 8-3Zm107 11 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/>
+            </g>
+          </svg>
+          <span>开始写作，预览会在这里出现</span>
+        </div>
+        <article id="origin-render"></article>
+      </div>
+    </div>
+    <div class="origin-foot">
+      <span id="origin-status" role="status">草稿仅保存在当前浏览器</span>
+      <span id="origin-count"></span>
+    </div>
+  </div>
+</section>

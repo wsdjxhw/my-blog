@@ -11,6 +11,8 @@
 - 使用 Hexo 和 Fluid 生成静态博客。
 - 主题配置放在 `_config.fluid.yml`。
 - 顶部导航也在 `_config.fluid.yml` 的 `navbar.menu` 中配置。归档、标签和分类放在“文章”的 `submenu` 下。各页面地址保持不变。
+- 「起源之地」位于 `source/origin/`。布局由 `scripts/origin.js` 注册，模板为 `source/_partials/origin.ejs`，脚本和样式使用 `origin` 同名文件。构建时从本地依赖输出 Marked 和 DOMPurify，预览内容经过过滤后再插入页面。
+- 编辑时按篇保存到当前站点的 `localStorage`。本机预览和正式域名的草稿各自独立。清理站点数据前可下载 `.md` 备份，导入会新建草稿。文档名用于草稿箱和下载文件名，正文按原文导出。构建后运行 `node --test tools/test-origin.cjs` 检查草稿和预览。
 - 留言板位于 `source/message/`。`scripts/community.js` 使用 utterances 将留言保存到 GitHub Issues。仓库需启用 Issues 并安装 utterances GitHub App。访客需登录 GitHub 留言。
 - 顶部「项目」指向 `source/projects/`。个人作品按 `source/_data/projects.yml` 的顺序展示，按 `group` 筛选。卡片的 `link` 填站内路径，`doc` 填 GitHub 仓库中的分支名和文件路径。模板在 `source/_partials/projects.ejs`，样式在 `source/css/projects.css`，筛选与开源推荐页共用 `source/js/recommendations.js`。
 - 开源项目推荐位于 `source/recommendations/`。在 `source/_data/recommendations.yml` 中维护名称、作用和项目网址。

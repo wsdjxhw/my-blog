@@ -9,6 +9,7 @@ navbar:
         - { key: archive, name: 归档, link: /archives/, icon: 'iconfont icon-archive-fill' }
         - { key: tag, name: 标签, link: /tags/, icon: 'iconfont icon-tags-fill' }
         - { key: category, name: 分类, link: /categories/, icon: 'iconfont icon-category-fill' }
+    - { key: origin, name: 起源之地, link: /origin/, icon: 'nav-community-icon nav-origin-icon' }
     - { key: projects, name: 项目, link: /projects/, icon: 'nav-community-icon nav-projects-icon' }
     - key: world
       name: 精神世界

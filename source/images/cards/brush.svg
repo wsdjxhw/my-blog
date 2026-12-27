@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 250" preserveAspectRatio="none">
+  <filter id="deckle" x="-20%" y="-15%" width="140%" height="130%">
+    <feTurbulence type="fractalNoise" baseFrequency=".047 .12" numOctaves="4" seed="9" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="46" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <path fill="white" filter="url(#deckle)" d="M400 -40H104Q89 0 65 39T64 97Q83 127 65 155T56 197L48 298H400Z"/>
+</svg>
