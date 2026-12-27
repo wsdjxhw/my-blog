@@ -121,24 +121,29 @@ main:has(.comic-catalog) {
 
 .recommendation-card--violet {
   --tint: #d3acff;
+  --screen: repeating-conic-gradient(from 10deg at 56% 56%, #af6fe8 0deg 9deg, #dcb7ff 9deg 17deg);
   --tag: light-dark(#6d3796, var(--tint));
   --panel: .25% .25%;
 }
 
 .recommendation-card--teal {
   --tint: #86e7d8;
+  --screen: repeating-linear-gradient(131deg, transparent 0 23px, #aaffec 24px 25px),
+    repeating-linear-gradient(17deg, #1dbfac 0 30px, #afffe9 31px 32px);
   --tag: light-dark(#086953, var(--tint));
   --panel: 99.75% .25%;
 }
 
 .recommendation-card--rose {
   --tint: #ffabbd;
+  --screen: repeating-linear-gradient(-39deg, #ff91b2 0 27px, #ff6175 28px 47px, #ffd8c2 48px 56px);
   --tag: light-dark(#aa2050, var(--tint));
   --panel: .25% 99.75%;
 }
 
 .recommendation-card--blue {
   --tint: #86ceff;
+  --screen: repeating-conic-gradient(at 9% 94%, #309bfc 0deg 4deg, #72d5ff 4deg 16deg, #b0edff 16deg 18deg);
   --tag: light-dark(#11488e, var(--tint));
   --panel: 99.75% 99.75%;
 }
@@ -197,9 +202,16 @@ main:has(.comic-catalog) {
 /* README 横标、截图和方形图标使用同一分镜，保留完整内容。 */
 .recommendation-card__art:has(.is-ready)::before {
   background:
-    radial-gradient(#2515383d 1px, transparent 1.5px) 0 0 / 6px 6px,
-    repeating-conic-gradient(from 10deg at 55% 50%, transparent 0deg 9deg, #fff7e867 9deg 15deg),
-    var(--tint);
+    radial-gradient(#25153847 1px, transparent 1.5px) 0 0 / 5px 5px,
+    var(--screen);
+}
+
+.recommendation-card__art:has(.is-ready)::after {
+  content: "";
+  position: absolute;
+  inset: 5% 5% 6% 16%;
+  background: url("../images/cards/spark.svg") left top / 17% auto no-repeat,
+    url("../images/cards/spark.svg") right bottom / 12% auto no-repeat;
 }
 
 .recommendation-card__art img {
@@ -207,9 +219,10 @@ main:has(.comic-catalog) {
   visibility: hidden;
   top: 50%;
   left: 55%;
-  width: 76%;
-  height: 67%;
-  padding: 5%;
+  width: 77%;
+  height: auto;
+  max-height: 63%;
+  padding: 3%;
   object-fit: contain;
   transform: translate(-50%, -50%) rotate(-4deg);
   border: 2px solid var(--ink);
@@ -219,7 +232,7 @@ main:has(.comic-catalog) {
 }
 
 .recommendation-card__art img.is-ready { visibility: visible; }
-.recommendation-card__art img.is-wide { height: 46%; }
+.recommendation-card__art img.is-wide { min-height: 35%; padding: 5%; }
 
 .recommendation-card svg {
   width: 20px;
@@ -273,7 +286,7 @@ main:has(.comic-catalog) {
   margin: 0;
   font-size: 15px;
   line-height: 1.6;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .recommendation-card__tags {

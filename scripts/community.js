@@ -48,10 +48,10 @@ hexo.extend.tag.register('message_utterances_embed', () => {
 });
 
 // 已登记的项目直接使用快照。新增条目只查一次，断网时照常生成漫画卡面。
-let artwork = {};
+const artwork = {};
 hexo.extend.filter.register('before_generate', async () => {
   const data = hexo.locals.get('data');
-  artwork = { ...data.recommendation_images };
+  Object.assign(artwork, data.recommendation_images);
   const missing = (data.recommendations || []).filter(item => !Object.hasOwn(artwork, item.url));
   if (!missing.length) return;
   const { discoverImages } = require('../tools/sync-recommendation-images.mjs');

@@ -18,9 +18,10 @@
 - 开源项目推荐位于 `source/recommendations/`。在 `source/_data/recommendations.yml` 中维护名称、作用和项目网址。
 - 推荐页按 `category` 提供分类筛选。筛选逻辑在 `source/js/recommendations.js`。禁用 JavaScript 时仍显示全部项目。
 - 推荐卡片在桌面端每行两张。窄屏每行一张。点击卡片可打开项目网址。
-- 推荐页使用 `scripts/community.js` 中的页面模板。模板在生成时读取数据，避免 Markdown 缓存保留旧卡片。
+- 推荐页采用漫画特刊，模板为 `source/_partials/recommendations.ejs`，由 `scripts/community.js` 注册。构建时读取 `source/_data/recommendation_images.json` 中的 README 配图地址。新增的 GitHub 仓库如果没有快照，生成时会尝试查询，最多等待 5 秒。
+- 运行 `npm run sync:recommendations` 可刷新并保存 README 配图地址。脚本优先选项目截图、横幅或标志，跳过徽章和赞助商广告。快照用项目 URL 作键，`null` 表示没有合适的图片。查询失败会保留上次的记录。
 - 推荐卡片样式在 `source/css/recommendations.css`。预览脚本监听 CSS 和数据目录，变化后重启 Hexo，避免静态资源缓存过期。
-- 推荐卡片支持 `category`、`tone`、`mark` 和 `tags`。色系可用 `violet`、`teal`、`rose`、`blue`。卡片支持深浅色模式。
+- 推荐卡片使用 `category`、`tone` 和 `tags`。色系可用 `violet`、`teal`、`rose`、`blue`，同时决定漫画底纹和缺图时使用的插画。卡片支持深浅色模式。
 - 个人项目和社区导航图标使用本地 SVG。样式在 `source/css/community-nav.css`。
 - 留言列表从公开 GitHub Issue 读取。仓库和编号在 `_config.yml` 的 `message_board` 下配置。列表脚本在 `source/js/message-board.js`，样式在 `source/css/message-board.css`。
 - 从发表页返回或切回留言页时，脚本会重新读取第一页留言。
@@ -103,11 +104,11 @@
 
 - 首页第一页横幅占约八成屏高。首屏下方露出部分内容。横幅高度样式在 `source/css/theme-pink-ink.css`，生成配置在 `_config.fluid.yml` 的 `index` 下。
 
-- 首页第一页由 `scripts/home.js` 和 `source/_partials/home.ejs` 渲染。手机端按最近更新、我的近况、精神世界、我的作品、最近的碎碎念排列。首页仅展示这五个区域。调整布局时修改 `source/css/theme-pink-ink.css` 中的 `.home-digest` 和 `.digest-post`。其他分页仍使用 Fluid 的 `.index-card`。
+- 首页第一页由 `scripts/home.js` 和 `source/_partials/home.ejs` 渲染。手机端按最近更新、我的近况、精神世界、我的作品、最近的碎碎念排列。海风画册样式位于 `source/css/home.css`。其他分页仍使用 Fluid 的 `.index-card`。
 - 在 `source/_data/home.yml` 中编辑横幅标语、四条近况和一条碎碎念。最近更新取前三篇文章，摘要复用 `scripts/post-preview.js` 的 `post_summary`。我的作品取 `source/_data/projects.yml` 的前三项，点击直达对应 GitHub 仓库。
 - 首页拍立得由 `scripts/game-gallery.js` 中的 `gallery_postcard` 选图。它取首个有图片的游戏目录中的第一张图。优先使用同名缩略图。
-- 文章首页封面由文章的 index_img 字段控制。未设置时使用 _config.fluid.yml 中的 post.default_index_img。
-- 分类图标保存在 source/images/covers/。可以修改文章头部的 index_img 来指定封面。
+- 首页最近更新优先使用文章的 `index_img`、`cover`、`image` 或 `photos` 首图，然后查找正文首张配图。`source/images/covers/` 下的分类 SVG 仍用于归档等列表，不占用首页的配图位置。
+- 首页和开源推荐分别使用 `source/images/cards/coast.webp` 和 `comics.webp` 作为默认插画。`source/js/card-images.js` 仅在原图成功加载后显示它。图片缺失或加载失败时保留本地插画。
 - 归档和分类的文章预览由 `scripts/post-preview.js` 在生成时写入列表。简介依次取 `description`、`excerpt` 和正文开头。交互和样式在 `source/js/post-preview.js` 和 `source/css/post-preview.css`。升级 Fluid 后检查文章链接是否仍能匹配。
 - 预览在文章链接内部展开，整行都能打开文章。字数和阅读时间使用 Fluid 的 `wordcount` 和 `min2read`。不要在预览里嵌套链接。
 

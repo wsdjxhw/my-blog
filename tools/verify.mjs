@@ -13,6 +13,8 @@ const files = [
   'world/games/index.html', 'world/music/index.html',
   'world/anime/index.html', 'world/books/index.html',
   'message/index.html', 'recommendations/index.html', 'projects/index.html',
+  'css/home.css', 'css/recommendations.css', 'js/card-images.js',
+  'images/cards/coast.webp', 'images/cards/comics.webp', 'images/cards/brush.svg', 'images/cards/spark.svg',
   'images/projects-icon.svg', 'images/project-ledger.svg', 'images/project-blog.svg',
   'message/write/index.html', 'message/comments.json', 'css/message-board.css', 'js/message-board.js',
   'categories/index.html', 'tags/index.html', 'css/custom.css',
@@ -129,4 +131,5 @@ execFileSync(process.execPath, ['--test', 'tools/test-game-bilibili.cjs'], { std
 execFileSync(process.execPath, ['--test', 'tools/test-banner-slides.cjs'], { stdio: 'inherit' });
 execFileSync(process.execPath, ['--test', 'tools/test-motion-settings.cjs'], { stdio: 'inherit' });
 execFileSync(process.execPath, ['--test', 'tools/test-origin.cjs'], { stdio: 'inherit' });
+execFileSync(process.execPath, ['--test', 'tools/test-home-images.cjs', 'tools/test-recommendation-images.mjs'], { stdio: 'inherit' });
 console.log('Static output checks passed.');
