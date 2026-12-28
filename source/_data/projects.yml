@@ -1,3 +1,4 @@
+
 - name: QingLedger
   group: 应用
   category: AI 记账系统
@@ -12,8 +13,11 @@
 - name: 橘子饼的小站
   group: 应用
   category: 个人博客
-  description: 我写技术笔记的地方。水滴标记阅读进度，翻到下一页，音乐接着播。
-  tags: [Hexo, Fluid, JavaScript]
+  description: 基于Hexo的个人开源网站，记录我的思考与精神世界
+  tags:
+    - Hexo
+    - Fluid
+    - JavaScript
   icon: /images/project-blog.svg
   github: wsdjxhw/my-blog
   link: /world/music/
