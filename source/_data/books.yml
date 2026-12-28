@@ -1,4 +1,10 @@
 # 按书架顺序排列。可选 progress: 读到第十回、note: 读书笔记
+- title: 哑舍
+  author: 玄色
+  category: 古风幻想
+  cover: /images/books/yashe.svg
+  intro: 闹市里有一家古董店，名叫哑舍。店里的古物不会说话，却各自藏着跨越千年的故事。
+
 - title: 神雕侠侣
   author: 金庸
   category: 武侠

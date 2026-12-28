@@ -1,20 +1,87 @@
-- title: 落日放送
+- id: dusk
+  title: 落日放送
   artist: Sound
   album: 城市漫游
   genre: Funk
   cover: /media/music/dusk.webp
   audio: /media/music/dusk.mp3
 
-- title: 海岸线列车
+- id: tide
+  title: 海岸线列车
   artist: Sound
   album: 城市漫游
   genre: Chillhop
   cover: /media/music/tide.webp
   audio: /media/music/tide.mp3
 
-- title: 失重星球
+- id: orbit
+  title: 失重星球
   artist: Sound
   album: 城市漫游
   genre: Synth Pop
   cover: /media/music/orbit.webp
   audio: /media/music/orbit.mp3
+
+- id: lantingxu
+  title: 兰亭序
+  artist: 周杰伦
+  playlist: library
+  album: 魔杰座
+  cover: /media/music/lantingxu.jpg
+  audio: /media/music/lantingxu.mp3
+
+- id: qinghuaci
+  title: 青花瓷
+  artist: 周杰伦
+  playlist: library
+  album: 我很忙
+  cover: /media/music/qinghuaci.jpg
+  audio: /media/music/qinghuaci.mp3
+
+- id: wobupei
+  title: 我不配
+  artist: 周杰伦
+  playlist: library
+  album: 我很忙
+  cover: /media/music/qinghuaci.jpg
+  audio: /media/music/wobupei.m4a
+
+- id: faruxue
+  title: 发如雪
+  artist: 周杰伦
+  playlist: library
+  album: 十一月的萧邦
+  cover: /media/music/faruxue.jpg
+  audio: /media/music/faruxue.mp3
+
+- id: tuihou
+  title: 退后
+  artist: 周杰伦
+  playlist: library
+  album: 依然范特西
+  cover: /media/music/tuihou.jpg
+  audio: /media/music/tuihou.mp3
+
+- id: yiluxiangbei
+  title: 一路向北
+  artist: 周杰伦
+  playlist: library
+  album: J III MP3 Player
+  cover: /media/music/yiluxiangbei.jpg
+  audio: /media/music/yiluxiangbei.mp3
+
+- id: feng
+  title: 枫
+  artist: 周杰伦
+  playlist: library
+  album: 十一月的萧邦
+  cover: /media/music/faruxue.jpg
+  audio: /media/music/feng.mp3
+
+- id: hongchenkezhan
+  title: 红尘客栈
+  artist: 周杰伦
+  playlist: library
+  album: 十二新作
+  cover: /media/music/hongchenkezhan.jpg
+  audio: /media/music/hongchenkezhan.mp3

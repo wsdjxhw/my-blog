@@ -7,6 +7,7 @@ hexo.theme.setView('music.ejs', `
   page.banner_img_height = theme.page.banner_img_height
   page.banner_mask_alpha = theme.page.banner_mask_alpha
   const tracks = site.data.music || []
+  const playlists = site.data['music-playlists'] || []
   const first = tracks[0]
 %>
 <% if (first) { %>
@@ -17,19 +18,28 @@ hexo.theme.setView('music.ejs', `
   <section class="music-list" aria-label="歌单">
     <h2>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h13M2 10h10M2 15h6m10 2V6l4 1.5"/><ellipse cx="14.5" cy="18" rx="3.5" ry="2.5"/></svg>
-      全部歌曲 <span><%= tracks.length %></span>
+      歌单
     </h2>
+    <div class="music-playlists" aria-label="选择歌单">
+      <% playlists.forEach((playlist, i) => { %>
+        <button type="button" data-playlist="<%= playlist.id %>" aria-pressed="<%= i === 0 %>"><%= playlist.title %></button>
+      <% }) %>
+    </div>
     <div class="music-tracks">
       <% tracks.forEach((track, i) => { %>
         <button type="button" class="music-track" aria-current="<%= i === 0 %>"
-          data-audio="<%= url_for(track.audio) %>" data-album="<%= track.album || '' %>"
+          data-playlist="<%= track.playlist || 'test' %>"
+          data-link="<%= track.link || '' %>"
+          data-audio="<%= track.audio ? url_for(track.audio) : '' %>" data-album="<%= track.album || '' %>"
+          <%- i === 0 || (track.playlist || 'test') === (playlists[0] || {}).id ? '' : 'hidden' %>
           data-artist="<%= track.artist %>">
-          <img src="<%= url_for(track.cover) %>" alt="" loading="lazy" width="48" height="48">
-          <span><strong><%= track.title %></strong><small><%= track.genre || track.artist %></small></span>
+          <img src="<%= url_for(track.cover || '/media/music/catalog.svg') %>" alt="" loading="lazy" width="48" height="48">
+          <span><strong><%= track.title %></strong><small><%= track.artist %></small></span>
           <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         </button>
       <% }) %>
     </div>
+    <p class="music-empty" hidden>这个歌单还没有歌曲。</p>
   </section>
   <section class="music-player" aria-label="当前歌曲">
     <div class="music-stage">
@@ -61,6 +71,7 @@ hexo.theme.setView('music.ejs', `
       </button>
     </div>
     <audio preload="metadata" src="<%= url_for(first.audio) %>"></audio>
+    <a class="music-external" hidden target="_blank" rel="noopener noreferrer">在 Apple Music 收听</a>
     <div class="music-error" role="status"></div>
   </section>
 </article>

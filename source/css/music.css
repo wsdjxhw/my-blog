@@ -56,6 +56,43 @@
   font-size: 13px;
 }
 
+.music-playlists {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px 5px;
+}
+
+.music .music-playlists button {
+  padding: 5px 10px;
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  font-size: 13px;
+}
+
+.music .music-playlists button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--surface-soft);
+  border-color: var(--accent);
+}
+
+.music .music-track[hidden],
+.music .music-player[hidden],
+.music .music-empty[hidden] {
+  display: none;
+}
+
+.music-empty {
+  padding: 8px;
+  color: var(--sec-text-color);
+  font-size: 13px;
+}
+
+.music button:disabled {
+  cursor: default;
+  opacity: .55;
+}
+
 .music-tracks {
   display: grid;
   gap: 8px;
@@ -367,6 +404,14 @@
   margin-top: 14px;
   text-align: center;
   color: var(--accent);
+}
+
+.music-external:not([hidden]) {
+  display: block;
+  width: fit-content;
+  margin: 14px auto 0;
+  color: var(--accent);
+  font-size: 14px;
 }
 
 @media (hover: hover) {

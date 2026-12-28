@@ -1,4 +1,46 @@
 # 按海报顺序排列。可选 progress: 追到第 8 集、note: 观后感
+- title: 伪恋
+  category: 日漫
+  year: 2014
+  cover: /images/anime/nisekoi.jpg
+  intro: 一条乐和桐崎千棘为了让两个黑帮和平相处，开始假扮情侣。乐却始终惦记着儿时的约定和那把钥匙。
+  link: https://bgm.tv/subject/74628
+
+- title: 埃罗芒阿老师
+  category: 日漫
+  year: 2017
+  cover: /images/anime/eromanga.jpg
+  intro: 轻小说作家和泉正宗发现，合作已久的神秘插画师竟然是自己的妹妹纱雾。他想办法让足不出户的妹妹走出房间。
+  link: https://bgm.tv/subject/172498
+
+- title: 擅长捉弄的高木同学
+  category: 日漫
+  year: 2018
+  cover: /images/anime/takagi.jpg
+  intro: 西片总想着捉弄回坐在身边的高木同学。每次精心准备的反击，最后都变成了高木的又一次胜利。
+  link: https://bgm.tv/subject/219200
+
+- title: 一人之下
+  category: 国漫
+  year: 2016
+  cover: /images/anime/outcast.jpg
+  intro: 张楚岚原本只想过普通人的生活。神秘少女冯宝宝的出现，让他卷入异人世界，也开始追查祖父留下的秘密。
+  link: https://bgm.tv/subject/175457
+
+- title: 围棋少年
+  category: 国漫
+  year: 2005
+  cover: /images/anime/weiqi.jpg
+  intro: 明朝末年，围棋少年江流儿离开凌云寺，踏上寻访棋手的路。他要用自己的棋艺查明父亲遇害的真相。
+  link: https://bgm.tv/subject/29399
+
+- title: 果宝特攻
+  category: 国漫
+  year: 2010
+  cover: /images/anime/guobao.jpg
+  intro: 橙留香、菠萝吹雪和陆小果为了救回师父，驾驶果宝战甲，向大魔头占据的水果加工厂进发。
+  link: https://bgm.tv/subject/81179
+
 - title: 京剧猫
   category: 国漫
   year: 2015

@@ -34,7 +34,11 @@
 - 动漫海报和详情图单独存放在 `source/images/anime/`，避免与站内横幅等图片重复。可用 `position` 调整横图的水平取景，`detail` 指定详情图。发布前确认图片使用许可。
 - 图片来源有《京剧猫》的[海报](https://www.themoviedb.org/tv/89104/images/posters?language=zh-CN)和[插画](https://i2.hdslb.com/bfs/archive/7fcda8cd802acb624ac67e6fcfa19579fda7c315.jpg)、《恋人不行》的[海报](https://www.watanare-anime.com/news/post-21)和[第一集剧照](https://www.watanare-anime.com/story/post-1)，以及[辉夜大小姐想让我告白](https://bangumi.tv/subject/248175)、[喜欢本大爷的竟然只有你一个？](https://gnn.gamer.com.tw/detail.php?sn=187012)和[纳米神兵](https://baike.so.com/gallery/list?eid=7471545&ghid=first&pic_idx=1&sid=24850281)的海报。
 - 书架的 `jianghu.webp` 是 imagegen 生成的双联画，`panel` 选 `left` 或 `right`。新增书目可直接使用独立的 2:3 竖版底图，省略 `panel`，右上角给书名留白。
-- 音乐页使用 `scripts/music.js` 中的 `music` 布局。按 `source/_data/music.yml` 的顺序播放。每首填写 `title`、`artist`、`cover` 和 `audio`。可选填 `album` 和 `genre`。当前三首是 Sound 生成的试听曲，封面由 imagegen 生成。
+- 《哑舍》的底图为 `source/images/books/yashe.svg`，使用铜镜图案。动漫新增海报来自各条目的 Bangumi 作品页。发布前确认海报使用许可。
+- 音乐页使用 `scripts/music.js` 中的 `music` 布局。歌单在 `source/_data/music-playlists.yml`。歌曲在 `source/_data/music.yml`。用 `playlist` 填歌单 ID，省略时归入测试歌单。按文件顺序播放。
+- 每首填写 `title` 和 `artist`。可选填 `cover`、`audio`、`album` 和 `genre`。没有音频的曲目只显示信息。没有封面时使用曲库默认图。添加音频前确认使用许可。
+- 曲库使用 `playlist: library`。寒冰之声使用 `playlist: ice`。歌单为空时保留入口。
+- 导入 `.aac` 前先检查文件头。如果是 M4A 容器，复制时用 `.m4a` 后缀，无需转码。裸 AAC 不能直接改后缀。
 - 首次播放后，`source/js/music-navigation.js` 保留原播放器。站内链接用同源 iframe 显示目标页，外层维护地址和历史记录。左下角可暂停，点封面回音乐页。刷新或离开站点会结束播放。部署时需允许同源页面嵌入。
 - 音频和方形封面放在 `source/media/music/`。本机预览通过 `scripts/dev-fresh-assets.js` 处理这个目录的分段请求。Hexo 默认动态路由会使拖动进度条后跳回开头。上线后也要检查音频的 Range 请求能否返回 206。
 - 唱片旋转表示正在播放。正常模式每圈 5 秒，减弱时每圈 10 秒。关闭时唱片静止。暂停时保留角度。检查各档位的实际转角。
