@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <path fill="#71432f" d="M1 8 16 1l15 7v16l-15 7-15-7Z"/>
+  <g transform="matrix(1 .46667 0 1 1 8)">
+    <path fill="#ab7048" d="M0 0h15v16H0z"/>
+    <path fill="#885138" d="M0 8h3v3H0zm6-2h3v3H6zm6 4h3v3h-3zm-6 3h3v3H6z"/>
+    <path fill="#d39761" d="M3 10h3v3H3zm6-3h3v3H9zm3 7h3v2h-3z"/>
+    <path fill="#6bac39" d="M0 0h15v5h-3V3H9v2H6v2H3V4H0z"/>
+    <path fill="#8ac748" d="M0 0h3v3H0zm6 0h6v2H6z"/>
+  </g>
+  <g transform="matrix(1 -.46667 0 1 16 15)">
+    <path fill="#8b563a" d="M0 0h15v16H0z"/>
+    <path fill="#613c30" d="M0 7h3v3H0zm6 2h3v3H6zm6-3h3v3h-3zm-3 7h6v3H9z"/>
+    <path fill="#b27a53" d="M3 12h3v3H3zm6-5h3v3H9z"/>
+    <path fill="#477d30" d="M0 0h15v4h-3v2H9V4H6v3H3V5H0z"/>
+    <path fill="#5e9c30" d="M3 0h3v4H3zm6 0h6v2H9z"/>
+  </g>
+  <g transform="matrix(1 .46667 -1 .46667 16 1)">
+    <path fill="#8bcd48" d="M0 0h15v15H0z"/>
+    <path fill="#70b335" d="M3 0h3v3H3zm6 3h3v3H9zM0 9h6v3H0zm9 3h3v3H9z"/>
+    <path fill="#b4e663" d="M0 3h3v3H0zm6 3h3v3H6zm6 3h3v3h-3z"/>
+  </g>
+  <path fill="none" stroke="#392d2b" stroke-linejoin="round" stroke-width="1.5" d="M1 8 16 1l15 7v16l-15 7-15-7Z"/>
+</svg>

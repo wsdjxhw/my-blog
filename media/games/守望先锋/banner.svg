@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 450">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#284788"/><stop offset=".55" stop-color="#69cceb"/><stop offset=".9" stop-color="#ffe2b1"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".15" y2="1">
+      <stop stop-color="#3c5c97"/><stop offset=".68" stop-color="#20315a"/><stop offset="1" stop-color="#50678a"/>
+    </linearGradient>
+    <pattern id="windows" width="18" height="12" patternUnits="userSpaceOnUse">
+      <path fill="#8fe3ff" d="M0 0H12V3H0Z"/>
+    </pattern>
+    <g id="tower">
+      <path fill="#304a76" d="M0 320V61L21 6 82 0 110 22V320Z"/>
+      <path fill="url(#glass)" d="M9 320V65L28 15 75 10V320Z"/>
+      <path fill="url(#windows)" opacity=".6" d="M20 95H62V294H20Z"/>
+      <path fill="#eff4ff" d="M82 0 110 22V320H82ZM0 61 21 6 32 5 9 66V320H0Z"/>
+      <path fill="#ffac3d" d="M82 57 110 79V125L82 103ZM12 86 28 45H74V60H34L24 86Z"/>
+      <path fill="#b7cde0" d="M93 94 110 107V320H93Z"/>
+    </g>
+    <g id="block">
+      <path d="M0 250V79H21V57H46V17L73 0V128H81V66H116V85H134V29H156V18H175V128H192V103H227V141H247V250Z"/>
+      <path d="M58 35V-23M145 49V2" fill="none" stroke="currentColor" stroke-width="3"/>
+    </g>
+    <g id="jet">
+      <path fill="#ffdb97" d="M-20-3-704 3-20 3ZM-2 11-606 16-2 15Z"/>
+      <path fill="#26365a" d="M0 0-31-10-30-14 8-9 43-31 62-31 45-10 86-7 113 2 80 9 43 10 65 35 48 35 9 13-31 19-18 6Z"/>
+      <path fill="#f8fbff" d="M-13-8 11-6 51-28 30-4 84-5 105 1 16 5ZM18 9H36L56 32Z"/>
+      <path fill="#ffac32" d="M2-5H33L19 2H0ZM63-4H83L91 0H65Z"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H1600V450H0Z"/>
+  <g fill="#f2faff">
+    <path opacity=".8" d="M0 110H112Q163 53 227 118Q268 109 296 139L577 149H0ZM1042 238 1160 225Q1191 188 1239 197Q1280 112 1363 150Q1437 61 1541 119L1600 104V238Z"/>
+    <path opacity=".55" d="M226 245 367 233Q384 207 421 214Q463 158 515 213Q552 206 574 229L718 246ZM899 126 1065 119 1264 122Z"/>
+  </g>
+  <g fill="#739dbe" color="#739dbe">
+    <use href="#block" x="448" y="246"/><use href="#block" x="688" y="272"/>
+    <use href="#block" x="914" y="252"/><use href="#block" x="1150" y="193"/>
+  </g>
+  <use href="#jet" transform="translate(1018 181) rotate(-13) scale(.63)"/>
+  <use href="#jet" transform="translate(951 227) rotate(-13) scale(.34)"/>
+  <use href="#jet" transform="translate(914 169) rotate(-13) scale(.3)"/>
+  <g fill="#43628d" color="#43628d">
+    <use href="#block" x="245" y="196"/><use href="#block" x="472" y="306"/>
+    <use href="#block" x="875" y="324"/><use href="#block" x="1100" y="262"/>
+  </g>
+  <g transform="translate(380 230)">
+    <path fill="#294576" d="M-26 244-9-12H9L32 244Z"/>
+    <path fill="#e7faff" d="M5 0H11L36 244H18Z"/>
+    <ellipse rx="108" ry="83" transform="rotate(-18)" fill="none" stroke="#294576" stroke-width="28"/>
+    <ellipse rx="108" ry="83" transform="translate(0 -9) rotate(-18)" fill="none" stroke="#fff9ee" stroke-width="17"/>
+    <ellipse rx="108" ry="83" transform="rotate(-18)" fill="none" stroke="#ffa52a" stroke-width="8" stroke-dasharray="65 9"/>
+    <path d="M0-128V-18" stroke="#283b65" stroke-width="6"/>
+    <path fill="#f5f9ff" d="M-25-4-9-27 9-27 25-4 14 14H-14Z"/>
+  </g>
+  <use href="#tower" transform="translate(1064 260) scale(.65)"/>
+  <use href="#tower" transform="translate(1178 117) scale(1.15)"/>
+  <use href="#tower" transform="translate(1386 183) scale(-1 1)"/>
+  <use href="#tower" transform="translate(241 95) scale(-1.4 1.4)"/>
+  <use href="#tower" transform="translate(516 274) scale(.8)"/>
+  <path d="M-20 226Q792 591 1630 224" fill="none" stroke="#283458" stroke-width="40"/>
+  <path d="M-20 205Q792 570 1630 203" fill="none" stroke="#d4e8f8" stroke-width="18"/>
+  <path d="M-20 219Q792 584 1630 217" fill="none" stroke="#ffab38" stroke-width="6"/>
+  <g fill="#1d2a4c" color="#1d2a4c">
+    <use href="#block" x="114" y="333"/><use href="#block" x="1210" y="345"/>
+    <path d="M0 0H85L132 218V273L213 375V450H0ZM1600 0H1549L1451 118V251L1374 340V450H1600Z"/>
+  </g>
+  <path fill="#ffaf41" d="M70 0H85L132 218V273L116 254V217ZM1451 118 1549 0H1571L1472 121V233L1451 251Z"/>
+  <path fill="url(#windows)" d="M0 100H50V330H0ZM1522 143H1600V321H1522Z"/>
+</svg>

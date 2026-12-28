@@ -1,0 +1,1411 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/my-blog/images/brand-icon.svg">
+  <link rel="icon" href="/my-blog/images/brand-icon.svg">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#30243c">
+  <meta name="author" content="John Doe">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="基于QingLedger项目三级锁并发控制机制详解 目录  一.项目背景 二.为什么是”三级锁”,而不是一把锁 三.核心概念 四. 第 1 级Session Lock(会话级锁)  1 锁放在哪 2 抢锁:一个原子 UPDATE 搞定”三种场景” 3 续租与释放   五.第 2 级:Request Lock(请求级锁)  1 锁放在哪 2 幂等锚点:唯一索引兜底 3 状态迁移:每个动作都带令牌校验">
+<meta property="og:type" content="article">
+<meta property="og:title" content="基于QingLedger项目三级锁并发控制机制详解">
+<meta property="og:url" content="https://wsdjxhw.github.io/my-blog/posts/csdn-163913569/index.html">
+<meta property="og:site_name" content="橘子饼的小站">
+<meta property="og:description" content="基于QingLedger项目三级锁并发控制机制详解 目录  一.项目背景 二.为什么是”三级锁”,而不是一把锁 三.核心概念 四. 第 1 级Session Lock(会话级锁)  1 锁放在哪 2 抢锁:一个原子 UPDATE 搞定”三种场景” 3 续租与释放   五.第 2 级:Request Lock(请求级锁)  1 锁放在哪 2 幂等锚点:唯一索引兜底 3 状态迁移:每个动作都带令牌校验">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wsdjxhw.github.io/my-blog/images/covers/java.svg">
+<meta property="article:published_time" content="2026-08-21T16:12:49.000Z">
+<meta property="article:modified_time" content="2026-12-28T01:40:00.826Z">
+<meta property="article:author" content="John Doe">
+<meta property="article:tag" content="github">
+<meta property="article:tag" content="java">
+<meta property="article:tag" content="分布式">
+<meta property="article:tag" content="后端">
+<meta property="article:tag" content="开源">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wsdjxhw.github.io/my-blog/images/covers/java.svg">
+  
+  
+  
+  <title>基于QingLedger项目三级锁并发控制机制详解 - 橘子饼的小站</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/my-blog/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/my-blog/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/my-blog/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/my-blog/css/community-nav.css">
+<link rel="stylesheet" href="/my-blog/css/custom.css">
+<link rel="stylesheet" href="/my-blog/css/theme-pink-ink.css?v=992f0067f04e">
+<link rel="stylesheet" href="/my-blog/css/bilibili-embed.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"wsdjxhw.github.io","root":"/my-blog/","version":"1.9.9","typing":{"enable":false,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#ef4878","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":false,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/my-blog/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/my-blog/js/utils.js" ></script>
+  <script  src="/my-blog/js/color-schema.js" ></script>
+  
+
+
+  
+    <script src="/my-blog/js/motion-settings.js"></script>
+    
+<link rel="stylesheet" href="/my-blog/css/motion-settings.css">
+
+  
+    
+      
+<link rel="stylesheet" href="/my-blog/css/post-reading.css">
+
+      <script defer src="/my-blog/js/post-reading.js"></script>
+    
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 42vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/my-blog/">
+      <strong>wsdjxhw</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/my-blog/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" target="_self" href="javascript:;" role="button"
+                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <i class="iconfont icon-category-fill"></i>
+                <span>文章</span>
+              </a>
+              <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/my-blog/archives/" target="_self">
+                    <i class="iconfont icon-archive-fill"></i>
+                    <span>归档</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/my-blog/tags/" target="_self">
+                    <i class="iconfont icon-tags-fill"></i>
+                    <span>标签</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/my-blog/categories/" target="_self">
+                    <i class="iconfont icon-category-fill"></i>
+                    <span>分类</span>
+                  </a>
+                
+              </div>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/my-blog/origin/" target="_self">
+                <i class="nav-community-icon nav-origin-icon"></i>
+                <span>起源之地</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/my-blog/projects/" target="_self">
+                <i class="nav-community-icon nav-projects-icon"></i>
+                <span>项目</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" target="_self" href="javascript:;" role="button"
+                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <i class="iconfont icon-love"></i>
+                <span>精神世界</span>
+              </a>
+              <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/my-blog/world/games/" target="_self">
+                    
+                    <span>游戏</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/my-blog/world/music/" target="_self">
+                    
+                    <span>音乐</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/my-blog/world/anime/" target="_self">
+                    
+                    <span>动漫</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/my-blog/world/books/" target="_self">
+                    
+                    <span>书架</span>
+                  </a>
+                
+              </div>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/my-blog/message/" target="_self">
+                <i class="nav-community-icon nav-message-icon"></i>
+                <span>留言板</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/my-blog/recommendations/" target="_self">
+                <i class="nav-community-icon nav-recommendations-icon"></i>
+                <span>开源项目推荐</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/my-blog/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/my-blog/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            
+            <div class="col-12 mobile-grid-group-header">
+              <i class="iconfont icon-category-fill"></i>
+              <span>文章</span>
+            </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/my-blog/archives/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-archive-fill"></i>
+                    <span>归档</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/my-blog/tags/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-tags-fill"></i>
+                    <span>标签</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/my-blog/categories/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-category-fill"></i>
+                    <span>分类</span>
+                  </div>
+                </a>
+              </div>
+            
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/my-blog/origin/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="nav-community-icon nav-origin-icon"></i>
+                  <span>起源之地</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/my-blog/projects/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="nav-community-icon nav-projects-icon"></i>
+                  <span>项目</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            
+            <div class="col-12 mobile-grid-group-header">
+              <i class="iconfont icon-love"></i>
+              <span>精神世界</span>
+            </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/my-blog/world/games/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>游戏</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/my-blog/world/music/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>音乐</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/my-blog/world/anime/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>动漫</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/my-blog/world/books/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>书架</span>
+                  </div>
+                </a>
+              </div>
+            
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/my-blog/message/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="nav-community-icon nav-message-icon"></i>
+                  <span>留言板</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/my-blog/recommendations/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="nav-community-icon nav-recommendations-icon"></i>
+                  <span>开源项目推荐</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/my-blog/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner"
+     style="background: url('/my-blog/images/theme-banner.webp') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle">基于QingLedger项目三级锁并发控制机制详解</span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-08-22 00:12" pubdate>
+          2026年8月22日 凌晨
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          13k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          105 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+<div class="banner-sea" aria-hidden="true" hidden>
+  
+    <svg class="sea-wave sea-wave-far" viewBox="0 0 400 40" preserveAspectRatio="none">
+      <path d="M0 0 c20 0 30 24 50 24 s30-24 50-24 30 24 50 24 30-24 50-24 30 24 50 24 30-24 50-24 30 24 50 24 30-24 50-24 V40 H0Z"/>
+    </svg>
+  
+    <svg class="sea-wave sea-wave-middle" viewBox="0 0 400 40" preserveAspectRatio="none">
+      <path d="M0 0 c20 0 30 24 50 24 s30-24 50-24 30 24 50 24 30-24 50-24 30 24 50 24 30-24 50-24 30 24 50 24 30-24 50-24 V40 H0Z"/>
+    </svg>
+  
+    <svg class="sea-wave sea-wave-near" viewBox="0 0 400 40" preserveAspectRatio="none">
+      <path d="M0 0 c20 0 30 24 50 24 s30-24 50-24 30 24 50 24 30-24 50-24 30 24 50 24 30-24 50-24 30 24 50 24 30-24 50-24 V40 H0Z"/>
+    </svg>
+  
+  <svg class="sea-boat" viewBox="0 0 88 80" fill="none" stroke="#302039" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M42 63V6"/>
+    <path fill="#ffcb55" d="M42 6Q34 1 22 6L28 10 22 15Q33 10 42 14Z"/>
+    <path fill="#fff9eb" d="M37 18Q27 39 10 55L37 52Z"/>
+    <path fill="#ff86aa" d="M47 12Q68 27 76 55Q62 50 47 53Z"/>
+    <path fill="#ffeddf" stroke="none" d="M48.4 27Q58 30 64 35L69 43Q58 37 48.4 38Z"/>
+    <path fill="#fff4de" d="M9 59Q42 63 80 57L75 65H14Z"/>
+    <path fill="#ed527e" d="M13 64Q44 67 76 63Q70 74 61 77H27Q18 74 13 64Z"/>
+    <path d="M29 70h4m7 0h4m7 0h4" stroke="#fff4de"/>
+  </svg>
+</div>
+
+    
+  
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+<aside class="reading" aria-label="阅读进度和目录" hidden>
+  
+    <button class="reading-toggle" type="button" aria-label="文章目录" aria-controls="reading-nav" aria-expanded="false" hidden>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h8"/>
+      </svg>
+    </button>
+  
+  <div class="reading-bath" role="progressbar" aria-label="阅读进度" aria-valuenow="0">
+    <svg class="bath-tap" viewBox="0 0 96 56" fill="#bfeaf5" stroke="#332538" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <path d="M35 14h10v13H35z"/>
+      <path fill="#ff83a8" d="M36 7q4-6 9 0l9-2c8-1 9 13 0 12l-9-2q-5 5-9 0l-10 2c-8 1-8-13 0-12Z"/>
+      <path stroke="#ffe1e8" d="m27 9 5 1m18 0 4-1"/>
+      <path d="M9 24h22q9-7 18 0 11 3 8 21H39v-5q-6 1-10-3H9Z"/>
+      <path d="M11 33h19q6 5 13 1v8h13v3H39v-5q-6 1-10-3H11" fill="#79bbd3" stroke="none"/>
+      <path stroke="white" d="M16 28h15q9-7 17 0"/>
+      <rect x="5" y="18" width="9" height="26" rx="4"/>
+      <rect x="36" y="42" width="24" height="9" rx="4" fill="#e0f8ff"/>
+      <g stroke="#399ed7" stroke-width="2" fill="#d7f7ff">
+        <circle cx="71" cy="29" r="5"/><circle cx="80" cy="18" r="3"/>
+      </g>
+    </svg>
+    <div class="bath-pipe"><div class="bath-water"></div></div>
+    <svg class="bath-dog" viewBox="0 0 96 94" stroke="#332538" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#fff2d6" aria-hidden="true">
+      <ellipse cx="48" cy="88" rx="41" ry="5" stroke="none" fill="#37b2ec" opacity=".25"/>
+      <g class="bath-splash" fill="#72ddff" stroke="#168ccd" stroke-width="2">
+        <path d="M41 12Q13-22 10-9T41 12M55 12Q77-20 85-10T55 12"/>
+        <circle cx="3" cy="5" r="4"/><circle cx="94" cy="-2" r="3"/>
+        <circle cx="25" cy="-21" r="3"/><circle cx="68" cy="-22" r="4"/>
+      </g>
+      <path fill="#ffba65" d="M20 78v8q4 7 9 0l3-8m32 0 3 8q5 7 9 0v-8"/>
+      <g class="bath-pup">
+        <path fill="#d58a53" d="M28 22C17 14 6 29 8 40q2 12 18 3m42-21c11-8 22 7 20 18q-2 12-18 3"/>
+        <path d="M18 41C18 22 29 14 43 14l-2-5q7 0 11 5l5-4v5c12 2 21 13 21 26 0 16-11 20-30 20S18 57 18 41Z"/>
+        <path fill="#ffc172" stroke="none" d="M23 29q4-10 18-12 5 7-2 15-10 10-15 5-2-2-1-8"/>
+        <g class="bath-mud" fill="#805036" stroke="none">
+          <path d="M20 33Q22 17 41 15q11 3 7 9t-9 0q-5-3-7 5t-12 4M60 28q-5-6 2-10 12 5 13 19-6 4-8-5-1-5-7-4M21 43q9-2 11 4t6 3q8 2 3 8-18 0-20-15"/>
+          <circle cx="54" cy="24" r="3"/><circle cx="37" cy="29" r="2"/><circle cx="69" cy="47" r="3"/>
+          <path fill="none" stroke="#95654a" d="M11 14q-5-4 0-8m71 10q5-4 1-9"/>
+        </g>
+        <g class="bath-before" fill="#332538">
+          <circle cx="34" cy="37" r="2"/><circle cx="62" cy="37" r="2"/>
+          <path d="m29 31 5-2m33 2-5-2M44 49q4-4 8 0" fill="none"/>
+        </g>
+        <g class="bath-after">
+          <path fill="none" d="M30 37q4-7 8 0m20 0q4-7 8 0"/>
+          <path stroke="#ff96a0" stroke-width="5" d="M28 43h5m30 0h5"/>
+          <path fill="#ff83a8" d="M43 46q0 12 5 12t5-12"/>
+          <path d="M39 45q5 5 9-1 4 6 9 1"/>
+        </g>
+        <path fill="#332538" d="M45 40q3-2 6 0l-3 3Z"/>
+      </g>
+      <path fill="#71d3f9" d="M10 59h76q-2 25-22 25H32Q12 84 10 59Z"/>
+      <path stroke="#d7faff" stroke-width="4" d="M20 69q3 8 13 8h7"/>
+      <rect x="5" y="54" width="86" height="10" rx="5" fill="#d8f6ff"/>
+      <path d="M21 58q-1-9 8-9t8 9q-1 5-8 5t-8-5Zm38 0q-1-9 8-9t8 9q-1 5-8 5t-8-5Z"/>
+      <g class="bath-after">
+        <path fill="#e5faff" d="M29 19q-4-9 6-10 4-12 15-5 10-4 13 6 7 2 4 9-6 4-13 0-8 6-15 0-6 4-10 0ZM6 58q-5-8 3-11 5-8 12 0 6 1 4 8-7 9-19 3Zm63 1q-2-7 5-8 5-10 13-3 9 5 2 12-10 5-20-1Z"/>
+        <g class="bath-stars" fill="#ffdf65" stroke-width="2">
+          <path d="m15 3 3 8 7 3-7 3-3 8-3-8-7-3 7-3Zm65 0 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/>
+          <circle cx="90" cy="27" r="3" fill="#e5faff"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+  
+    <nav id="reading-nav" aria-label="文章目录" hidden>
+      <div class="reading-scroll">
+        <div class="reading-tree">
+          <svg class="reading-route" aria-hidden="true">
+            <path id="water-course"/>
+            <use href="#water-course" class="reading-flow"/>
+            <use href="#water-course" class="reading-glint"/>
+            <mask id="water-filled" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
+              <use href="#water-course" stroke="white" stroke-width="5"/>
+            </mask>
+            <use href="#water-course" class="reading-ripples" mask="url(#water-filled)"/>
+          </svg>
+          <svg class="reading-drop" viewBox="0 0 20 25" aria-hidden="true">
+            <path d="M10 1C8 8 2 10 2 16a8 8 0 0 0 16 0c0-6-6-8-8-15Z" fill="#41c7ff" stroke="#0985d3" stroke-width="1.5"/>
+            <path d="M5 18q-1-3 2-6" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M6 21q7 1 10-6-1 10-10 6" fill="#039af0"/>
+          </svg>
+          <div class="reading-head">
+            <a class="reading-name" href="#board" title="回到文章开头">基于QingLedger项目三级锁并发控制机制详解</a>
+            <button class="reading-level" type="button" aria-label="定位当前章节" title="定位当前章节">
+              <svg viewBox="0 0 48 56" aria-hidden="true">
+                <path d="M0 5Q6-1 16 4T32 4T48 4V56H0Z"/>
+              </svg>
+              <span>0%</span>
+            </button>
+          </div>
+          <ol></ol>
+        </div>
+      </div>
+    </nav>
+  
+</aside>
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">基于QingLedger项目三级锁并发控制机制详解</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h4 id="基于QingLedger项目三级锁并发控制机制详解"><a href="#基于QingLedger项目三级锁并发控制机制详解" class="headerlink" title="基于QingLedger项目三级锁并发控制机制详解"></a>基于QingLedger项目三级锁并发控制机制详解</h4><ul>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/163913569#_2">目录</a></li>
+<li><ul>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/163913569#_4">一.项目背景</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/163913569#_16">二.为什么是”三级锁”,而不是一把锁</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/163913569#_51">三.核心概念</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/163913569#__1_Session_Lock_77">四. 第 1 级Session Lock(会话级锁)</a></li>
+<li><ul>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/163913569#1__78">1 锁放在哪</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/163913569#2__UPDATE__91">2 抢锁:一个原子 UPDATE 搞定”三种场景”</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/163913569#3__121">3 续租与释放</a></li>
+</ul>
+</li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/163913569#_2_Request_Lock_144">五.第 2 级:Request Lock(请求级锁)</a></li>
+<li><ul>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/163913569#1__145">1 锁放在哪</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/163913569#2__159">2 幂等锚点:唯一索引兜底</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/163913569#3__175">3 状态迁移:每个动作都带令牌校验</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/163913569#4__199">4 请求级”抢锁”的三种路径</a></li>
+</ul>
+</li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/163913569#_3_ToolExecution_Lock_227">六.第 3 级:ToolExecution Lock(工具执行级锁)</a></li>
+<li><ul>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/163913569#1__228">1 锁放在哪</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/163913569#2__247">2 幂等获取执行记录</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/163913569#3__255">3 认领已存在记录的四分支</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/163913569#4__266">4 工具执行的状态迁移</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/163913569#5__278">5 数据库层的幂等双保险</a></li>
+</ul>
+</li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/163913569#sendMessage__290">七、三级锁的完整编排:sendMessage 全流程</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/163913569#_328">八、心跳与所有权校验:防止”长时间任务被误抢”</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/163913569#_355">九、为什么不会死锁</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/163913569#___370">十、数据库层的最终兜底:唯一索引 + 事务</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/163913569#_Redis___Redisson_390">十一、为什么不用 Redis 分布式锁 &#x2F; Redisson</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/163913569#409__402">十二、409 冲突处理策略:为什么不阻塞等待</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/163913569#_420">十三、总结:一套锁的三层分工</a></li>
+</ul>
+</li>
+</ul>
+<h2 id="目录"><a href="#目录" class="headerlink" title="目录"></a>目录</h2><h3 id="一-项目背景"><a href="#一-项目背景" class="headerlink" title="一.项目背景"></a>一.项目背景</h3><p>QingLedger 是一个”AI 记账”应用:用户用自然语言跟 AI 聊天(“中午吃粉花了 35”),AI 通过大语言模型(LLM)理解意图,调用记账工具,自动把账记到用户的账本里。地址:<a target="_blank" rel="noopener" href="https://github.com/wsdjxhw/QingLedger">https://github.com/wsdjxhw/QingLedger</a></p>
+<p>这个场景天然带有几个棘手的并发问题:</p>
+<ol>
+<li><strong>LLM 调用很慢</strong>(通常 2~10 秒),用户在多设备上同时发消息,很容易出现”同一时刻两条消息打到同一个会话”。</li>
+<li><strong>LLM 会多次调用工具</strong>(一轮 <code>list_categories</code> 查分类、一轮 <code>create_transaction</code> 记账),这些工具调用是<strong>有副作用的写操作</strong>(往账本里插交易),必须保证只执行一次,否则会记出两笔账。</li>
+<li>用户可能<strong>重复提交</strong>(前端网络重试、双击发送),同一个请求不能重复执行。</li>
+</ol>
+<p>一句话:<strong>要在多设备并发 + LLM 慢调用 + 有副作用的工具调用这三重约束下,保证一个会话同一时刻只有一个请求在处理,且每个工具副作用只落地一次。</strong></p>
+<p>这套机制最终被设计成了<strong>三级锁</strong>。</p>
+<h3 id="二-为什么是”三级锁”-而不是一把锁"><a href="#二-为什么是”三级锁”-而不是一把锁" class="headerlink" title="二.为什么是”三级锁”,而不是一把锁"></a>二.为什么是”三级锁”,而不是一把锁</h3><p>先看一个最朴素的方案:给会话加一把”全局锁”,同一时刻只允许一个请求处理。</p>
+<p>问题在哪?</p>
+<ul>
+<li><strong>锁太粗</strong>:如果 Session 级锁把整个 LLM 调用(含多轮工具调用)都抱住,那一次请求可能要 10 秒,期间同一个会话的其他请求全部被挡在外面。用户想同时发起两条消息?没门。</li>
+<li><strong>锁太细</strong>:如果只在”单次工具执行”上加锁,那同一会话的两条消息可能交错执行,LLM 上下文就乱了,账也会记串。</li>
+</ul>
+<p>所以需要<strong>分粒度管理</strong>:让锁的粒度匹配”需要保护的资源边界”。</p>
+<ul>
+<li>会话是一次对话的<strong>完整上下文</strong>,必须串行 → 会话级锁</li>
+<li>一次请求是一次完整的 LLM 处理流程,它有自己的状态(处理中&#x2F;成功&#x2F;失败)→ 请求级锁</li>
+<li>一次工具调用是一个<strong>幂等副作用</strong>,粒度最细,甚至同一请求内的多个工具调用可以并发 → 工具执行级锁</li>
+</ul>
+<p>这就是三级锁的来源:</p>
+<blockquote>
+<p>App请求<br> │<br> ▼<br> ┌──────────────┐<br> │ Session Lock │ ← 会话级:确保同一时刻只有一个请求在处理<br> │ (行级UPDATE) │ 粒度最粗,保护整个会话<br> └──────┬───────┘<br> │<br> ┌──────▼───────┐<br> │ Request Lock │ ← 请求级:状态机 processing→success&#x2F;error<br> │ (状态机+lease)│ 支持重试失败、认领超时<br> └──────┬───────┘<br> │<br> ┌──────▼──────────┐<br> │ ToolExec Lock │ ← 工具级:单次工具执行的幂等<br> │ (幂等键+lease) │ 粒度最细<br> └─────────────────┘</p>
+</blockquote>
+<p>简单来说,会话级锁保证一次只能运行一条请求,请求级锁保证了同一个请求只运行一次,工具级锁保证工具的执行结果不会重复落库</p>
+<h3 id="三-核心概念"><a href="#三-核心概念" class="headerlink" title="三.核心概念"></a>三.核心概念</h3><p><strong>传统意义的”等待锁”(如 synchronized、Redis SETNX 自旋),但是这三把锁是”租约”(Lease)式的抢锁——抢不到就直接返回 HTTP 409,让客户端别等了。</strong></p>
+<p>每个锁都建立在两个核心概念上:</p>
+<ol>
+<li><strong>租约令牌(lease token)</strong>:一把随机 UUID,谁持有令牌谁就拥有锁的所有权。后续所有操作(心跳、释放、状态迁移)都要带上令牌做校验,防止别人把你手里的锁抢走后你的操作还生效(这就是经典的”误删别人锁”问题)。</li>
+<li><strong>心跳(heartbeat)</strong>:持有者需要定期刷新心跳时间戳。超过阈值(项目里统一是 <strong>5 分钟</strong>)没有心跳,就认为持有者已死,允许其他人抢锁。</li>
+</ol>
+<p>这其实是在<strong>数据库行上实现的一个分布式锁</strong>:用一行 <code>UPDATE ... WHERE ...</code> 的<strong>原子 CAS</strong> 完成”检查 + 抢占”,用 lease token 做所有权校验,用心跳时间戳做过期检测。</p>
+<blockquote>
+<p>原子 CAS（Compare-And-Swap，比较并交换） 是并发编程中最核心的底层原语（Primitive）。你可以把它理解为“无锁编程”的基石——它是一条CPU级别的原子指令，能在多线程环境下，在不使用互斥锁（Synchronized&#x2F;Lock）的情况下，保证数据修改的线程安全性。<br> 它的工作机制（“读-改-写”三步合一步）<br> CAS 涉及三个操作数：<br> 内存地址 V（你要改的变量在哪）<br> 期望值 A（你认为这个变量现在应该是什么值）<br> 新值 B（你想把它改成什么值）<br> 执行逻辑（极其简单）：<br> CPU 执行时，瞬间判断：如果 V 当前的值等于 A，就把 B 写入 V；如果不等于，则什么都不做。无论是否修改，都返回 V 原来的值。<br> 为什么叫“原子”？（它是如何保证安全的）<br> 这是理解的关键。在普通的编程中，先比较后交换是两步操作，多线程下必然出现“竞态条件”。而 CAS 是硬件层面支持的：<br> 在 x86 架构下，它对应 CMPXCHG 指令。<br> CPU 在执行这条指令时，会锁住总线（或缓存行），使得在执行比较和交换的极短时间内，其他线程&#x2F;核心无法访问该内存地址。<br> 因此，“比较”和“交换”在物理上是一气呵成的，中间不可能被线程切换打断，这就是“原子”的本质。</p>
+</blockquote>
+<p>下面逐级展开。</p>
+<h3 id="四-第-1-级Session-Lock-会话级锁"><a href="#四-第-1-级Session-Lock-会话级锁" class="headerlink" title="四. 第 1 级Session Lock(会话级锁)"></a>四. 第 1 级Session Lock(会话级锁)</h3><h4 id="1-锁放在哪"><a href="#1-锁放在哪" class="headerlink" title="1 锁放在哪"></a>1 锁放在哪</h4><p>会话锁的三个字段直接挂在 <code>chat_session</code> 表上(<code>ChatSession.java:32-39</code>,注释明确写着”分布式锁”):</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-comment">/** 当前正在执行的请求 ID(分布式锁) */</span><br><span class="hljs-keyword">private</span> Long currentRequestId;<br><br><span class="hljs-comment">/** 当前请求的租约令牌(分布式锁) */</span><br><span class="hljs-keyword">private</span> String currentRequestLeaseToken;<br><br><span class="hljs-comment">/** 当前请求的心跳时间(用于检测过期锁) */</span><br><span class="hljs-keyword">private</span> LocalDateTime currentRequestHeartbeatAt;<br></code></pre></td></tr></table></figure>
+
+<p>一次”会话级锁”就是:把 <code>current_request_id</code>、<code>current_request_lease_token</code>、<code>current_request_heartbeat_at</code> 三个字段填成当前请求的值。</p>
+<h4 id="2-抢锁-一个原子-UPDATE-搞定”三种场景”"><a href="#2-抢锁-一个原子-UPDATE-搞定”三种场景”" class="headerlink" title="2 抢锁:一个原子 UPDATE 搞定”三种场景”"></a>2 抢锁:一个原子 UPDATE 搞定”三种场景”</h4><p>抢锁的核心 SQL 在 <code>ChatSessionMapper.java:13-27</code>:</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs java">UPDATE chat_session<br><span class="hljs-type">SET</span> <span class="hljs-variable">current_request_id</span> <span class="hljs-operator">=</span> #&#123;requestId&#125;,<br>    current_request_lease_token = #&#123;leaseToken&#125;,<br>    current_request_heartbeat_at = CURRENT_TIMESTAMP,<br>    updated_at = CURRENT_TIMESTAMP<br><span class="hljs-type">WHERE</span> <span class="hljs-variable">id</span> <span class="hljs-operator">=</span> #&#123;sessionId&#125;<br>  AND (<br>        current_request_id IS NULL                                   -- ① 无锁,直接抢<br>        OR (current_request_id = #&#123;requestId&#125;<br>            <span class="hljs-type">AND</span> <span class="hljs-variable">current_request_lease_token</span> <span class="hljs-operator">=</span> #&#123;leaseToken&#125;)         -- ② 重入(同一个请求)<br>        OR current_request_heartbeat_at IS NULL                      -- ③ 心跳为空,可抢<br>        OR current_request_heartbeat_at &lt; DATE_SUB(CURRENT_TIMESTAMP, INTERVAL <span class="hljs-number">5</span> MINUTE)  -- ③ 心跳超时,可抢<br>      )<br></code></pre></td></tr></table></figure>
+
+<p><strong>这行 UPDATE 就是一把分布式锁的完整实现</strong>,它利用 MySQL 行锁的原子性,把”判断能否抢 + 抢到并写入”合成了一个不可分割的操作。并发时只有一个人能抢到(影响行数 &#x3D; 1),其他人 <code>WHERE</code> 不匹配,影响行数 &#x3D; 0,抢锁失败。</p>
+<p><code>WHERE</code> 里的四个条件覆盖了三种场景:</p>
+<table>
+<thead>
+<tr>
+<th>条件</th>
+<th>场景</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>current_request_id IS NULL</td>
+<td>无锁</td>
+<td>会话空闲,直接抢</td>
+</tr>
+<tr>
+<td>current_request_id &#x3D; requestId AND lease_token &#x3D; leaseToken</td>
+<td>重入</td>
+<td>同一个请求再次进入(比如重试自己),幂等放行</td>
+</tr>
+<tr>
+<td>心跳为空 &#x2F; 心跳超过 5 分钟</td>
+<td>超时抢锁</td>
+<td>持有者疑似宕机,其他人可以接管</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>注意:调用方根据 SQL <strong>返回的影响行数</strong>判断是否抢到:<code>int</code> 返回值 &gt; 0 表示成功(<code>ChatServiceImpl.java:549-551</code>)。</p>
+</blockquote>
+<h4 id="3-续租与释放"><a href="#3-续租与释放" class="headerlink" title="3 续租与释放"></a>3 续租与释放</h4><p><strong>续租(心跳)</strong> <code>ChatSessionMapper.java:33-43</code>:刷新心跳时间,但必须校验 <code>current_request_id</code> 和 <code>lease_token</code> 都匹配,否则说明锁已经易主,不能续:</p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs sql"><span class="hljs-keyword">UPDATE</span> chat_session<br><span class="hljs-keyword">SET</span> current_request_heartbeat_at <span class="hljs-operator">=</span> <span class="hljs-built_in">CURRENT_TIMESTAMP</span><br><span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> #&#123;sessionId&#125;<br>  <span class="hljs-keyword">AND</span> current_request_id <span class="hljs-operator">=</span> #&#123;requestId&#125;<br>  <span class="hljs-keyword">AND</span> current_request_lease_token <span class="hljs-operator">=</span> #&#123;leaseToken&#125;<br></code></pre></td></tr></table></figure>
+
+<p><strong>释放</strong> <code>ChatSessionMapper.java:46-58</code>:同样校验令牌,把三个锁字段清空。只有锁的当前持有者能释放,防止”抢了别人锁还帮别人释放”。</p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs sql"><span class="hljs-keyword">UPDATE</span> chat_session<br><span class="hljs-keyword">SET</span> current_request_id <span class="hljs-operator">=</span> <span class="hljs-keyword">NULL</span>,<br>    current_request_lease_token <span class="hljs-operator">=</span> <span class="hljs-keyword">NULL</span>,<br>    current_request_heartbeat_at <span class="hljs-operator">=</span> <span class="hljs-keyword">NULL</span><br><span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> #&#123;sessionId&#125;<br>  <span class="hljs-keyword">AND</span> current_request_id <span class="hljs-operator">=</span> #&#123;requestId&#125;<br>  <span class="hljs-keyword">AND</span> current_request_lease_token <span class="hljs-operator">=</span> #&#123;leaseToken&#125;<br></code></pre></td></tr></table></figure>
+
+<h3 id="五-第-2-级-Request-Lock-请求级锁"><a href="#五-第-2-级-Request-Lock-请求级锁" class="headerlink" title="五.第 2 级:Request Lock(请求级锁)"></a>五.第 2 级:Request Lock(请求级锁)</h3><h4 id="1-锁放在哪-1"><a href="#1-锁放在哪-1" class="headerlink" title="1 锁放在哪"></a>1 锁放在哪</h4><p>请求记录存在 <code>chat_request</code> 表,它的两个字段构成请求级锁(<code>ChatRequest.java:23-27</code>):</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-comment">/** 客户端请求幂等 ID(session 内唯一) */</span><br><span class="hljs-keyword">private</span> String clientRequestId;<br><br><span class="hljs-comment">/** 处理租约令牌(分布式锁) */</span><br><span class="hljs-keyword">private</span> String leaseToken;<br></code></pre></td></tr></table></figure>
+
+<p>请求级锁的精髓是<strong>状态机</strong>:每条请求有 <code>processing / success / error</code> 三种状态,所有状态迁移都是带令牌校验的原子 UPDATE。</p>
+<h4 id="2-幂等锚点-唯一索引兜底"><a href="#2-幂等锚点-唯一索引兜底" class="headerlink" title="2 幂等锚点:唯一索引兜底"></a>2 幂等锚点:唯一索引兜底</h4><p><code>client_request_id</code> 是客户端每次发消息时生成的一个幂等 ID。同一会话内它必须唯一,这是由数据库唯一索引强约束的(<code>V1.0.6__upgrade_chat_agent_schema.sql:27</code>):</p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs sql"><span class="hljs-keyword">UNIQUE</span> KEY uk_session_request (session_id, client_request_id)<br></code></pre></td></tr></table></figure>
+
+<p>应用层逻辑在 <code>ChatServiceImpl.findOrCreateChatRequest</code>(<code>ChatServiceImpl.java:332-364</code>):</p>
+<ol>
+<li>先按 <code>session_id + client_request_id</code> 查,存在直接复用(返回 <code>claimed=false</code>,走抢锁逻辑);</li>
+<li>不存在则插入新记录,并返回 <code>claimed=true</code>;</li>
+<li><strong>如果插入撞了唯一键</strong>(并发下两个请求同时插),捕获异常后回落查询,把别人先插入的那条拿出来用。</li>
+</ol>
+<p>这就是”应用层幂等键 + 数据库唯一索引”的双保险。</p>
+<h4 id="3-状态迁移-每个动作都带令牌校验"><a href="#3-状态迁移-每个动作都带令牌校验" class="headerlink" title="3 状态迁移:每个动作都带令牌校验"></a>3 状态迁移:每个动作都带令牌校验</h4><p>请求级锁的核心操作都在 <code>ChatRequestMapper.java</code>:</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>方法</th>
+<th>行号</th>
+<th>语义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>按幂等键查</td>
+<td>selectBySessionAndClientRequest</td>
+<td>16-18</td>
+<td>查询已有请求</td>
+</tr>
+<tr>
+<td>认领超时请求</td>
+<td>claimProcessingRequest</td>
+<td>21-30</td>
+<td>status&#x3D;’processing’ 且 updated_at &lt; 5分钟前 → 换新令牌</td>
+</tr>
+<tr>
+<td>重试失败请求</td>
+<td>retryErroredRequest</td>
+<td>33-46</td>
+<td>status&#x3D;’error’ → 重置为 processing,换新令牌,清空旧结果</td>
+</tr>
+<tr>
+<td>回退误认领</td>
+<td>restoreClaimedProcessingRequest</td>
+<td>49-60</td>
+<td>更新了请求锁修改了数据但是抢会话锁失败后,把误认领的令牌还原,并且还原数据</td>
+</tr>
+<tr>
+<td>刷新心跳</td>
+<td>touchProcessingRequest</td>
+<td>63-71</td>
+<td>校验 lease_token 后刷新 updated_at</td>
+</tr>
+<tr>
+<td>标记成功</td>
+<td>markSuccess</td>
+<td>74-89</td>
+<td>processing + 令牌匹配 → success,写入回复</td>
+</tr>
+<tr>
+<td>标记失败</td>
+<td>markError</td>
+<td>92-102</td>
+<td>processing + 令牌匹配 → error,写入错误信息</td>
+</tr>
+</tbody></table>
+<p>以 <code>markSuccess</code> 为例(<code>ChatRequestMapper.java:74-89</code>),状态迁移必须同时满足”状态正确 + 令牌匹配”,否则影响行数为 0,调用方会抛 409”请求已被其他执行流接管”:</p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs sql"><span class="hljs-keyword">UPDATE</span> chat_request<br><span class="hljs-keyword">SET</span> status <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;success&#x27;</span>, reply <span class="hljs-operator">=</span> #&#123;reply&#125;, ...<br><span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> #&#123;id&#125;<br>  <span class="hljs-keyword">AND</span> status <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;processing&#x27;</span><br>  <span class="hljs-keyword">AND</span> lease_token <span class="hljs-operator">=</span> #&#123;leaseToken&#125;<br></code></pre></td></tr></table></figure>
+
+<h4 id="4-请求级”抢锁”的三种路径"><a href="#4-请求级”抢锁”的三种路径" class="headerlink" title="4 请求级”抢锁”的三种路径"></a>4 请求级”抢锁”的三种路径</h4><p>请求级锁的抢锁逻辑在 <code>sendMessage</code> 里(<code>ChatServiceImpl.java:122-152</code>),根据请求当前状态分三条路径:</p>
+<figure class="highlight css"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs css">路径 <span class="hljs-number">1</span>:status = success  → 不走任何锁,直接返回缓存结果<br>路径 <span class="hljs-number">2</span>:status = error    → 先抢会话锁,成功则把请求重置为 processing 重试<br>路径 <span class="hljs-number">3</span>:status = <span class="hljs-built_in">processing</span>(处理中)<br>        ├─ 未超时(updated_at 在 <span class="hljs-number">5</span> 分钟内)→ 抛 <span class="hljs-number">409</span><span class="hljs-string">&quot;请求处理中,请勿重复提交&quot;</span><br>        └─ 已超时 → 抢锁(claimProcessingRequest)+ 抢会话锁<br></code></pre></td></tr></table></figure>
+
+<p>超时判断在 <code>tryClaimStaleProcessing</code>(<code>ChatServiceImpl.java:429-435</code>):</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">private</span> <span class="hljs-type">boolean</span> <span class="hljs-title function_">tryClaimStaleProcessing</span><span class="hljs-params">(ChatRequest request, String newLeaseToken)</span> &#123;<br>    <span class="hljs-type">LocalDateTime</span> <span class="hljs-variable">updatedAt</span> <span class="hljs-operator">=</span> request.getUpdatedAt();<br>    <span class="hljs-keyword">if</span> (updatedAt != <span class="hljs-literal">null</span> &amp;&amp; updatedAt.isAfter(LocalDateTime.now().minusSeconds(REQUEST_STALE_SECONDS))) &#123;<br>        <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;  <span class="hljs-comment">// 300 秒内没超时,不能抢</span><br>    &#125;<br>    <span class="hljs-keyword">return</span> chatRequestMapper.claimProcessingRequest(request.getId(), newLeaseToken) &gt; <span class="hljs-number">0</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>其中 <code>REQUEST_STALE_SECONDS = 300</code>(<code>ChatServiceImpl.java:36</code>),即 5 分钟。</p>
+<p><strong>细节</strong>:路径 3 抢到请求锁之后,如果抢<strong>会话锁失败</strong>,要把请求的令牌和 <code>updated_at</code> 回退到原来的值——因为你的抢锁动作只是”临时借用”,既然会话锁没抢到,就必须把请求还原,不能让别人的请求以为被抢了。这段逻辑在 <code>restoreClaimedProcessingRequest</code>(<code>ChatServiceImpl.java:443-453</code>)。</p>
+<h3 id="六-第-3-级-ToolExecution-Lock-工具执行级锁"><a href="#六-第-3-级-ToolExecution-Lock-工具执行级锁" class="headerlink" title="六.第 3 级:ToolExecution Lock(工具执行级锁)"></a>六.第 3 级:ToolExecution Lock(工具执行级锁)</h3><h4 id="1-锁放在哪-2"><a href="#1-锁放在哪-2" class="headerlink" title="1 锁放在哪"></a>1 锁放在哪</h4><p>工具执行记录存在 <code>chat_tool_execution</code> 表,核心字段(<code>ChatToolExecution.java:23-30</code>):</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-comment">/** 参数 SHA-256 哈希(用于幂等判断) */</span><br><span class="hljs-keyword">private</span> String argumentsHash;<br><br><span class="hljs-comment">/** 幂等键:requestId + toolName + argumentsHash */</span><br><span class="hljs-keyword">private</span> String idempotentKey;<br><br><span class="hljs-comment">/** 处理租约令牌(分布式锁) */</span><br><span class="hljs-keyword">private</span> String leaseToken;<br></code></pre></td></tr></table></figure>
+
+<p><strong>工具级锁的核心是”幂等键”</strong>:<code>requestId + 工具名 + 参数哈希</code>。同一个请求、调用同一个工具、参数也一模一样,就认为是同一次工具执行,绝不能执行两次。</p>
+<p>这里有个巧妙的点——参数要<strong>先规范化再哈希</strong>(<code>normalizeJson</code>,<code>BookingAgent.java:737-747</code>):把 JSON 的 key 按字典序排序(<code>TreeMap</code>)再序列化。这样 LLM 返回 <code>{&quot;amount&quot;:&quot;35&quot;,&quot;type&quot;:&quot;expense&quot;}</code> 和 <code>{&quot;type&quot;:&quot;expense&quot;,&quot;amount&quot;:&quot;35&quot;}</code> 会算出<strong>同一个哈希</strong>,从而正确识别为同一次调用。</p>
+<h4 id="2-幂等获取执行记录"><a href="#2-幂等获取执行记录" class="headerlink" title="2 幂等获取执行记录"></a>2 幂等获取执行记录</h4><p><code>acquireExecution</code>(<code>BookingAgent.java:316-343</code>)是工具级锁的入口:</p>
+<ol>
+<li>先按 <code>idempotentKey</code> 查(<code>selectByIdempotentKey</code>);</li>
+<li>不存在就插一条新记录(状态 <code>processing</code>,生成新令牌);</li>
+<li><strong>插入撞唯一键</strong>(并发下两个人同时插,<code>uk_idempotent_key</code> &#x2F; <code>uk_request_tool_args</code> 兜底)→ 回落查询,拿到别人那条,再走认领逻辑。</li>
+</ol>
+<h4 id="3-认领已存在记录的四分支"><a href="#3-认领已存在记录的四分支" class="headerlink" title="3 认领已存在记录的四分支"></a>3 认领已存在记录的四分支</h4><p><code>claimExistingExecution</code>(<code>BookingAgent.java:355-380</code>)对已存在的记录分四支处理:</p>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>success</td>
+<td>直接复用,返回缓存结果(工具已执行过,不重复执行)</td>
+</tr>
+<tr>
+<td>error</td>
+<td>retryErroredExecution 重置为 processing,重新执行</td>
+</tr>
+<tr>
+<td>processing 且已超时(5 分钟无心跳)</td>
+<td>claimStaleExecution 抢锁,换新令牌</td>
+</tr>
+<tr>
+<td>processing 且未超时</td>
+<td>返回 null,调用方视为”操作冲突”,放弃本轮</td>
+</tr>
+</tbody></table>
+<h4 id="4-工具执行的状态迁移"><a href="#4-工具执行的状态迁移" class="headerlink" title="4 工具执行的状态迁移"></a>4 工具执行的状态迁移</h4><p>工具级状态迁移与请求级几乎一样,只是多存了 <code>result_json</code> 和 <code>transaction_id</code>(<code>ChatToolExecutionMapper.java</code>):</p>
+<ul>
+<li><code>retryErroredExecution</code>(18-29):error → processing</li>
+<li><code>touchProcessingExecution</code>(32-40):心跳续租</li>
+<li><code>claimStaleExecution</code>(43-52):超时抢锁</li>
+<li><code>markSuccess</code>(55-68):processing → success,写入结果和交易 ID</li>
+<li><code>markError</code>(71-82):processing → error,写入错误结果</li>
+</ul>
+<p><strong>注意这里有个硬约束</strong>:<code>create_transaction</code> 工具在 <code>transactionTemplate.execute(...)</code> 事务内完成”创建交易 + 标记工具成功”,二者要么都成功要么都回滚(<code>BookingAgent.java:256-293</code>)。这就保证了:<strong>不会出现”交易建了,但工具记录没标记成功”的中间状态。</strong></p>
+<h4 id="5-数据库层的幂等双保险"><a href="#5-数据库层的幂等双保险" class="headerlink" title="5 数据库层的幂等双保险"></a>5 数据库层的幂等双保险</h4><p>工具级幂等在数据库层有两条唯一索引(<code>V1.0.6__upgrade_chat_agent_schema.sql:66-67</code>)做最终兜底:</p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs sql"><span class="hljs-keyword">UNIQUE</span> KEY uk_request_tool_args (request_id, tool_name, arguments_hash),<br><span class="hljs-keyword">UNIQUE</span> KEY uk_idempotent_key (idempotent_key)<br></code></pre></td></tr></table></figure>
+
+<blockquote>
+<p>Redis 仅作为热点缓存,加速命中;<strong>数据库记录才是资金写操作的最终防重依据。</strong></p>
+</blockquote>
+<h3 id="七、三级锁的完整编排-sendMessage-全流程"><a href="#七、三级锁的完整编排-sendMessage-全流程" class="headerlink" title="七、三级锁的完整编排:sendMessage 全流程"></a>七、三级锁的完整编排:sendMessage 全流程</h3><p>把三级锁串起来的是 <code>sendMessage</code>(<code>ChatServiceImpl.java:109-225</code>)。完整时序如下:</p>
+<figure class="highlight gml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><code class="hljs gml">客户端发消息 (sessionId, content, clientRequestId)<br>  │<br>  ├─ <span class="hljs-number">1.</span> findOrCreateChatRequest  查/建请求记录(唯一索引兜底幂等)<br>  │<br>  ├─ <span class="hljs-number">2.</span> status == success ? ──是──→ 直接返回缓存结果,不碰锁<br>  │<br>  ├─ <span class="hljs-number">3.</span> status == error ? ──是──→ 抢 Session Lock → retryErroredRequest<br>  │<br>  ├─ <span class="hljs-number">4.</span> status == processing ? ──┬─ 超时(<span class="hljs-number">5</span>分钟)? → 抢 Request Lock → 抢 Session Lock<br>  │                               └─ 未超时      → 抛 <span class="hljs-number">409</span><span class="hljs-string">&quot;请求处理中,请勿重复提交&quot;</span><br>  │<br>  ├─ <span class="hljs-number">5.</span> 抢到 Session Lock 后:<br>  │       tryRecoverCompletedRequest  → 结果已落库?直接返回(防重复执行 LLM)<br>  │       tryRecoverToolSideEffect    → 交易已建但回复没生成?恢复交易结果<br>  │<br>  ├─ <span class="hljs-number">6.</span> 调用 bookingAgent.<span class="hljs-title function_ invoke__">run</span>(...)   ← 进入 Agent 执行(第 <span class="hljs-number">2</span>、<span class="hljs-number">3</span> 级锁在此展开)<br>  │       ├─ LLM 多轮循环(最多 <span class="hljs-number">3</span> 轮)<br>  │       │    每轮:assertRequestOwnership → LLM 调用(心跳保活) → assertRequestOwnership<br>  │       │    有 tool_calls 就进入 <span class="hljs-title function_ invoke__">executeTool</span>(工具级幂等)<br>  │       └─ 生成最终回复<br>  │<br>  ├─ <span class="hljs-number">7.</span> markRequestSuccess  请求状态机 → success,带令牌校验<br>  │<br>  └─ <span class="hljs-number">8.</span> <span class="hljs-keyword">finally</span>: releaseSessionExecution  释放会话锁<br></code></pre></td></tr></table></figure>
+
+<p>关键点回顾:</p>
+<ul>
+<li><strong>第 5 步的”恢复”是防重复执行的关键</strong>:如果 LLM 已经跑完、结果已落库,但客户端因为网络重发了一次,<code>tryRecoverCompletedRequest</code> 会通过消息的 <code>dedupe_key</code> 直接找到已持久化的回复并返回,<strong>不再重新调用 LLM</strong>。这一步避免了”白白花一次 LLM 费用 + 重复建账”。</li>
+<li><strong>第 8 步用 finally 释放会话锁</strong>,保证无论成功、失败还是抛异常,会话锁最终都会被释放,不会把会话锁死。</li>
+</ul>
+<hr>
+<h3 id="八、心跳与所有权校验-防止”长时间任务被误抢”"><a href="#八、心跳与所有权校验-防止”长时间任务被误抢”" class="headerlink" title="八、心跳与所有权校验:防止”长时间任务被误抢”"></a>八、心跳与所有权校验:防止”长时间任务被误抢”</h3><p>LLM 调用 + 工具执行是<strong>长时间任务</strong>(一次可能几秒到十几秒,多轮可能更长)。如果只是”抢锁时不看心跳、持有后也不续租”,那别的请求就会在 5 分钟超时后把它抢走,导致两个执行流并发操作同一个会话。</p>
+<p>所以项目做了一个<strong>定时心跳守护</strong> <code>executeWithLeaseHeartbeat</code>(<code>BookingAgent.java:853-889</code>):</p>
+<ol>
+<li>用 <code>ScheduledExecutorService</code> 启动一个<strong>每 60 秒</strong>(<code>LEASE_HEARTBEAT_SECONDS = 60</code>,<code>BookingAgent.java:71</code>)运行一次的心跳线程;</li>
+<li>每次心跳调用 <code>assertRequestOwnership</code>(校验请求 + 会话两层所有权)和 <code>touchProcessingExecution</code>(刷新工具执行心跳);</li>
+<li>心跳失败(说明所有权丢了)会记录 <code>heartbeatFailure</code>,任务结束后抛 409;</li>
+<li>任务完成后 <code>future.cancel(true)</code> + <code>shutdownNow()</code> 关掉线程。</li>
+</ol>
+<p>所有权校验 <code>assertRequestOwnership</code>(<code>BookingAgent.java:892-898</code>)同时校验两层锁,任一失败即抛 409:</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-keyword">private</span> <span class="hljs-type">void</span> <span class="hljs-title function_">assertRequestOwnership</span><span class="hljs-params">(Long sessionId, Long requestId, String leaseToken)</span> &#123;<br>    <span class="hljs-type">int</span> <span class="hljs-variable">requestRows</span> <span class="hljs-operator">=</span> chatRequestMapper.touchProcessingRequest(requestId, leaseToken);<br>    <span class="hljs-type">int</span> <span class="hljs-variable">sessionRows</span> <span class="hljs-operator">=</span> chatSessionMapper.touchSessionExecution(sessionId, requestId, leaseToken);<br>    <span class="hljs-keyword">if</span> (requestRows &lt;= <span class="hljs-number">0</span> || sessionRows &lt;= <span class="hljs-number">0</span>) &#123;<br>        <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">BusinessException</span>(<span class="hljs-number">409</span>, <span class="hljs-string">&quot;请求已被其他执行流接管&quot;</span>);<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<p>这等于给”长时间执行”加了一层主动保护:<strong>只要我在跑,就一直续租;一旦续不上,立刻停下来报错,绝不跟别人并行改数据。</strong></p>
+<hr>
+<h3 id="九、为什么不会死锁"><a href="#九、为什么不会死锁" class="headerlink" title="九、为什么不会死锁"></a>九、为什么不会死锁</h3><p>三个锁的<strong>获取顺序固定</strong>:Session → Request → ToolExecution。</p>
+<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs dart">获取顺序(必须一致):<br><span class="hljs-title class_">Session</span> <span class="hljs-title class_">Lock</span> → <span class="hljs-title class_">Request</span> <span class="hljs-title class_">Lock</span> → <span class="hljs-title class_">ToolExecution</span> <span class="hljs-title class_">Lock</span><br></code></pre></td></tr></table></figure>
+
+<p>为什么这个顺序不会死锁?因为死锁的必要条件是”多个线程以不同顺序获取多把锁,互相等对方持有的锁”。只要所有线程都<strong>按同一个方向、同一个顺序</strong>拿锁,就不会出现循环等待。释放顺序相反(先释放最内层,最后释放会话锁)。</p>
+<p>而且注意:<strong>这把锁不是阻塞等待式的,抢不到直接 409 返回</strong>,天然杜绝了”无限期等锁”导致的死锁——冲突的一方直接放弃,根本不会停在锁上等。</p>
+<hr>
+<h3 id="十、数据库层的最终兜底-唯一索引-事务"><a href="#十、数据库层的最终兜底-唯一索引-事务" class="headerlink" title="十、数据库层的最终兜底:唯一索引 + 事务"></a>十、数据库层的最终兜底:唯一索引 + 事务</h3><p>三级锁再完善,也扛不住”极端并发下的竞态窗口”(比如抢锁逻辑里”先查后插”的两步间隙)。所以项目在数据库层做了<strong>最终兜底</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>表</th>
+<th>唯一索引</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>chat_request</td>
+<td>uk_session_request (session_id, client_request_id)</td>
+<td>请求级幂等强约束</td>
+</tr>
+<tr>
+<td>chat_tool_execution</td>
+<td>uk_request_tool_args (request_id, tool_name, arguments_hash)</td>
+<td>工具级幂等强约束</td>
+</tr>
+<tr>
+<td>chat_tool_execution</td>
+<td>uk_idempotent_key (idempotent_key)</td>
+<td>幂等键唯一</td>
+</tr>
+<tr>
+<td>chat_message</td>
+<td>uk_message_dedupe_key (dedupe_key)</td>
+<td>消息去重,防重复插入</td>
+</tr>
+</tbody></table>
+<p>应用层对这些冲突的处理方式非常统一:<strong>捕获 <code>DuplicateKeyException</code> &#x2F; <code>DataIntegrityViolationException</code>,当成”别人已经做过了”,回落查询拿到既有数据</strong>,而不是当作系统错误。例如:</p>
+<ul>
+<li>消息插入:<code>insertMessageIgnoreDuplicate</code> 捕获 <code>DuplicateKeyException</code> 后直接忽略(<code>ChatServiceImpl.java:617-623</code>、<code>BookingAgent.java:839-845</code>)</li>
+<li>账本并发重复添加成员:<code>addMemberToLedger</code> 捕获 <code>DataIntegrityViolationException</code>(<code>LedgerServiceImpl.java:491-502</code>)</li>
+</ul>
+<p>这种”<strong>先乐观插入,撞了唯一键就回落查询</strong>“的模式,是这套系统的并发安全底座。</p>
+<hr>
+<h3 id="十一、为什么不用-Redis-分布式锁-Redisson"><a href="#十一、为什么不用-Redis-分布式锁-Redisson" class="headerlink" title="十一、为什么不用 Redis 分布式锁 &#x2F; Redisson"></a>十一、为什么不用 Redis 分布式锁 &#x2F; Redisson</h3><p>项目里<strong>没有引入 Redisson,也没有用 <code>SET NX</code> 自旋锁</strong>,原因有三:</p>
+<ol>
+<li><strong>幂等兜底必须落在数据库</strong>:这是记账场景,最终要防的是”同一笔交易建两次”。这个约束只能靠 <code>chat_tool_execution</code> 的唯一索引 + 事务来强保证,Redis 做不到持久化级别的兜底。</li>
+<li><strong>MySQL 行级原子 UPDATE 天然够用</strong>:会话锁是”一行一个锁”,<code>UPDATE ... WHERE ...</code> 本身就是原子的 CAS,不需要额外引入分布式锁中间件。</li>
+<li><strong>成本与复杂度</strong>:三级锁的粒度设计让并发冲突率极低(同一会话同一时刻基本只有一个请求),MySQL 方案在数据一致性上是更稳的锚点。Redis 在这里只承担了<strong>热点读缓存、验证码限流</strong>等轻量职责。</li>
+</ol>
+<p>一句话:<strong>这个项目选择了”数据库作为唯一事实来源”,而不是用 Redis 做锁再想方设法跟数据库保持一致。</strong></p>
+<hr>
+<h3 id="十二、409-冲突处理策略-为什么不阻塞等待"><a href="#十二、409-冲突处理策略-为什么不阻塞等待" class="headerlink" title="十二、409 冲突处理策略:为什么不阻塞等待"></a>十二、409 冲突处理策略:为什么不阻塞等待</h3><p>三级锁在”抢不到”时统一返回 <strong>HTTP 409 Conflict</strong>,而不是让请求排队等待。这是有意为之的设计:</p>
+<ul>
+<li>LLM 调用动辄 2~10 秒,<strong>让客户端阻塞等待的体验很差</strong>;</li>
+<li>返回 409 后,前端可以展示”上一消息正在处理中”,然后通过轮询消息列表来感知处理完成,再决定是否允许用户发新消息;</li>
+<li>实现简单,不需要队列、回调、长轮询。</li>
+</ul>
+<p>冲突时的报错信息很明确(<code>ChatServiceImpl.java:127</code>、<code>143</code>):</p>
+<figure class="highlight 1c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs 1c"><span class="hljs-string">&quot;当前会话仍有消息处理中,请稍后再试&quot;</span><br><span class="hljs-string">&quot;请求处理中,请勿重复提交&quot;</span><br><span class="hljs-string">&quot;请求已被其他执行流接管&quot;</span><br></code></pre></td></tr></table></figure>
+
+<hr>
+<h3 id="十三、总结-一套锁的三层分工"><a href="#十三、总结-一套锁的三层分工" class="headerlink" title="十三、总结:一套锁的三层分工"></a>十三、总结:一套锁的三层分工</h3><p>把三级锁用一句话概括:<strong>同一个会话不能并行,同一个请求不能重跑,同一个工具不能重复记账。</strong></p>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>表</th>
+<th>锁字段</th>
+<th>粒度</th>
+<th>保护对象</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第 1 级 Session</td>
+<td>chat_session</td>
+<td>current_request_id &#x2F; _lease_token &#x2F; _heartbeat_at</td>
+<td>粗</td>
+<td>同一会话串行</td>
+</tr>
+<tr>
+<td>第 2 级 Request</td>
+<td>chat_request</td>
+<td>client_request_id(幂等键) + lease_token</td>
+<td>中</td>
+<td>同一请求不重跑(状态机)</td>
+</tr>
+<tr>
+<td>第 3 级 ToolExec</td>
+<td>chat_tool_execution</td>
+<td>idempotent_key(幂等键) + lease_token</td>
+<td>细</td>
+<td>同一工具副作用只落地一次</td>
+</tr>
+</tbody></table>
+<p>底层是同一套”分布式锁三件套”在不同粒度上的复用:</p>
+<ol>
+<li><strong>行级原子 <code>UPDATE ... WHERE ...</code></strong>(CAS)实现抢锁;</li>
+<li><strong>lease token 校验所有权</strong>,防止误释放、误迁移;</li>
+<li><strong>心跳 + 5 分钟超时</strong>实现崩溃自动接管。</li>
+</ol>
+<p>再加上两个不可忽视的底座:</p>
+<ul>
+<li><strong>数据库唯一索引</strong>做并发竞态窗口的最终兜底;</li>
+<li><strong><code>@Transactional</code> 事务</strong>保证”工具执行记录 + 交易创建”的原子性。</li>
+</ul>
+<p>这套设计把分布式系统里的”并发控制”问题,下沉到了<strong>数据库这一层原子能力</strong>上,用最朴素的 SQL 解决了最麻烦的并发一致性问题。</p>
+<hr>
+<p>原文：<a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/163913569">CSDN 作者 wsdjxhw</a></p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/my-blog/categories/java/" class="category-chain-item">java</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/my-blog/tags/java/" class="print-no-link">#java</a>
+      
+        <a href="/my-blog/tags/%E5%88%86%E5%B8%83%E5%BC%8F/" class="print-no-link">#分布式</a>
+      
+        <a href="/my-blog/tags/%E5%90%8E%E7%AB%AF/" class="print-no-link">#后端</a>
+      
+        <a href="/my-blog/tags/github/" class="print-no-link">#github</a>
+      
+        <a href="/my-blog/tags/%E5%BC%80%E6%BA%90/" class="print-no-link">#开源</a>
+      
+    </div>
+  
+</div>
+
+
+              
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/my-blog/posts/csdn-164053641/" title="提示词工程入门">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">提示词工程入门</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/my-blog/posts/csdn-161743186/" title="一文带你入门Redis--从基础到面试">
+                        <span class="hidden-mobile">一文带你入门Redis--从基础到面试</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+      <a href="/about/">橘子饼的小站</a> ·
+<a href="/atom.xml" type="application/atom+xml">RSS</a> ·
+<a href="https://github.com/wsdjxhw" target="_blank" rel="noopener noreferrer">GitHub</a>
+
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/my-blog/js/events.js" ></script>
+<script  src="/my-blog/js/plugins.js" ></script>
+
+
+
+
+
+  
+    <script  src="/my-blog/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/my-blog/js/local-search.js" ></script>
+
+
+
+
+  
+<script src="/my-blog/js/navbar-scroll.js"></script>
+<script src="/my-blog/js/theme-wave.js"></script>
+<script src="/my-blog/js/banner-slides.js"></script>
+<script src="/my-blog/js/banner-typewriter.js"></script>
+<script src="/my-blog/js/brand-hover-sound.js"></script>
+<script src="/my-blog/js/bilibili-embed.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/my-blog/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

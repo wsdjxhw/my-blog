@@ -1,0 +1,1809 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/my-blog/images/brand-icon.svg">
+  <link rel="icon" href="/my-blog/images/brand-icon.svg">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#30243c">
+  <meta name="author" content="John Doe">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="Redis 入门到上手：它为什么这么快？又该在什么场景下用？很多人第一次接触 Redis，脑子里只有一句话：  Redis 是一个“很快的缓存”。  这句话不能算错，但太粗糙了。 如果只把 Redis 理解成“缓存工具”，后面一遇到持久化、排行榜、分布式锁、主从复制、集群分片，就会开始混乱：它到底是数据库，还是中间件？它和 MySQL 是替代关系，还是搭档关系？为什么它能快到离谱？ 这篇文章就按“">
+<meta property="og:type" content="article">
+<meta property="og:title" content="一文带你入门Redis--从基础到面试">
+<meta property="og:url" content="https://wsdjxhw.github.io/my-blog/posts/csdn-161743186/index.html">
+<meta property="og:site_name" content="橘子饼的小站">
+<meta property="og:description" content="Redis 入门到上手：它为什么这么快？又该在什么场景下用？很多人第一次接触 Redis，脑子里只有一句话：  Redis 是一个“很快的缓存”。  这句话不能算错，但太粗糙了。 如果只把 Redis 理解成“缓存工具”，后面一遇到持久化、排行榜、分布式锁、主从复制、集群分片，就会开始混乱：它到底是数据库，还是中间件？它和 MySQL 是替代关系，还是搭档关系？为什么它能快到离谱？ 这篇文章就按“">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wsdjxhw.github.io/my-blog/images/covers/redis.svg">
+<meta property="article:published_time" content="2026-07-13T11:49:49.000Z">
+<meta property="article:modified_time" content="2026-12-28T01:40:00.825Z">
+<meta property="article:author" content="John Doe">
+<meta property="article:tag" content="redis">
+<meta property="article:tag" content="数据库">
+<meta property="article:tag" content="面试">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wsdjxhw.github.io/my-blog/images/covers/redis.svg">
+  
+  
+  
+  <title>一文带你入门Redis--从基础到面试 - 橘子饼的小站</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/my-blog/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/my-blog/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/my-blog/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/my-blog/css/community-nav.css">
+<link rel="stylesheet" href="/my-blog/css/custom.css">
+<link rel="stylesheet" href="/my-blog/css/theme-pink-ink.css?v=992f0067f04e">
+<link rel="stylesheet" href="/my-blog/css/bilibili-embed.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"wsdjxhw.github.io","root":"/my-blog/","version":"1.9.9","typing":{"enable":false,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#ef4878","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":false,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/my-blog/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/my-blog/js/utils.js" ></script>
+  <script  src="/my-blog/js/color-schema.js" ></script>
+  
+
+
+  
+    <script src="/my-blog/js/motion-settings.js"></script>
+    
+<link rel="stylesheet" href="/my-blog/css/motion-settings.css">
+
+  
+    
+      
+<link rel="stylesheet" href="/my-blog/css/post-reading.css">
+
+      <script defer src="/my-blog/js/post-reading.js"></script>
+    
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 42vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/my-blog/">
+      <strong>wsdjxhw</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/my-blog/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" target="_self" href="javascript:;" role="button"
+                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <i class="iconfont icon-category-fill"></i>
+                <span>文章</span>
+              </a>
+              <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/my-blog/archives/" target="_self">
+                    <i class="iconfont icon-archive-fill"></i>
+                    <span>归档</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/my-blog/tags/" target="_self">
+                    <i class="iconfont icon-tags-fill"></i>
+                    <span>标签</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/my-blog/categories/" target="_self">
+                    <i class="iconfont icon-category-fill"></i>
+                    <span>分类</span>
+                  </a>
+                
+              </div>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/my-blog/origin/" target="_self">
+                <i class="nav-community-icon nav-origin-icon"></i>
+                <span>起源之地</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/my-blog/projects/" target="_self">
+                <i class="nav-community-icon nav-projects-icon"></i>
+                <span>项目</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" target="_self" href="javascript:;" role="button"
+                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <i class="iconfont icon-love"></i>
+                <span>精神世界</span>
+              </a>
+              <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/my-blog/world/games/" target="_self">
+                    
+                    <span>游戏</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/my-blog/world/music/" target="_self">
+                    
+                    <span>音乐</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/my-blog/world/anime/" target="_self">
+                    
+                    <span>动漫</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/my-blog/world/books/" target="_self">
+                    
+                    <span>书架</span>
+                  </a>
+                
+              </div>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/my-blog/message/" target="_self">
+                <i class="nav-community-icon nav-message-icon"></i>
+                <span>留言板</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/my-blog/recommendations/" target="_self">
+                <i class="nav-community-icon nav-recommendations-icon"></i>
+                <span>开源项目推荐</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/my-blog/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/my-blog/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            
+            <div class="col-12 mobile-grid-group-header">
+              <i class="iconfont icon-category-fill"></i>
+              <span>文章</span>
+            </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/my-blog/archives/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-archive-fill"></i>
+                    <span>归档</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/my-blog/tags/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-tags-fill"></i>
+                    <span>标签</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/my-blog/categories/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-category-fill"></i>
+                    <span>分类</span>
+                  </div>
+                </a>
+              </div>
+            
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/my-blog/origin/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="nav-community-icon nav-origin-icon"></i>
+                  <span>起源之地</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/my-blog/projects/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="nav-community-icon nav-projects-icon"></i>
+                  <span>项目</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            
+            <div class="col-12 mobile-grid-group-header">
+              <i class="iconfont icon-love"></i>
+              <span>精神世界</span>
+            </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/my-blog/world/games/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>游戏</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/my-blog/world/music/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>音乐</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/my-blog/world/anime/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>动漫</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/my-blog/world/books/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>书架</span>
+                  </div>
+                </a>
+              </div>
+            
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/my-blog/message/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="nav-community-icon nav-message-icon"></i>
+                  <span>留言板</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/my-blog/recommendations/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="nav-community-icon nav-recommendations-icon"></i>
+                  <span>开源项目推荐</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/my-blog/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner"
+     style="background: url('/my-blog/images/theme-banner.webp') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle">一文带你入门Redis--从基础到面试</span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-07-13 19:49" pubdate>
+          2026年7月13日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          14k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          115 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+<div class="banner-sea" aria-hidden="true" hidden>
+  
+    <svg class="sea-wave sea-wave-far" viewBox="0 0 400 40" preserveAspectRatio="none">
+      <path d="M0 0 c20 0 30 24 50 24 s30-24 50-24 30 24 50 24 30-24 50-24 30 24 50 24 30-24 50-24 30 24 50 24 30-24 50-24 V40 H0Z"/>
+    </svg>
+  
+    <svg class="sea-wave sea-wave-middle" viewBox="0 0 400 40" preserveAspectRatio="none">
+      <path d="M0 0 c20 0 30 24 50 24 s30-24 50-24 30 24 50 24 30-24 50-24 30 24 50 24 30-24 50-24 30 24 50 24 30-24 50-24 V40 H0Z"/>
+    </svg>
+  
+    <svg class="sea-wave sea-wave-near" viewBox="0 0 400 40" preserveAspectRatio="none">
+      <path d="M0 0 c20 0 30 24 50 24 s30-24 50-24 30 24 50 24 30-24 50-24 30 24 50 24 30-24 50-24 30 24 50 24 30-24 50-24 V40 H0Z"/>
+    </svg>
+  
+  <svg class="sea-boat" viewBox="0 0 88 80" fill="none" stroke="#302039" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M42 63V6"/>
+    <path fill="#ffcb55" d="M42 6Q34 1 22 6L28 10 22 15Q33 10 42 14Z"/>
+    <path fill="#fff9eb" d="M37 18Q27 39 10 55L37 52Z"/>
+    <path fill="#ff86aa" d="M47 12Q68 27 76 55Q62 50 47 53Z"/>
+    <path fill="#ffeddf" stroke="none" d="M48.4 27Q58 30 64 35L69 43Q58 37 48.4 38Z"/>
+    <path fill="#fff4de" d="M9 59Q42 63 80 57L75 65H14Z"/>
+    <path fill="#ed527e" d="M13 64Q44 67 76 63Q70 74 61 77H27Q18 74 13 64Z"/>
+    <path d="M29 70h4m7 0h4m7 0h4" stroke="#fff4de"/>
+  </svg>
+</div>
+
+    
+  
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+<aside class="reading" aria-label="阅读进度和目录" hidden>
+  
+    <button class="reading-toggle" type="button" aria-label="文章目录" aria-controls="reading-nav" aria-expanded="false" hidden>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h8"/>
+      </svg>
+    </button>
+  
+  <div class="reading-bath" role="progressbar" aria-label="阅读进度" aria-valuenow="0">
+    <svg class="bath-tap" viewBox="0 0 96 56" fill="#bfeaf5" stroke="#332538" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <path d="M35 14h10v13H35z"/>
+      <path fill="#ff83a8" d="M36 7q4-6 9 0l9-2c8-1 9 13 0 12l-9-2q-5 5-9 0l-10 2c-8 1-8-13 0-12Z"/>
+      <path stroke="#ffe1e8" d="m27 9 5 1m18 0 4-1"/>
+      <path d="M9 24h22q9-7 18 0 11 3 8 21H39v-5q-6 1-10-3H9Z"/>
+      <path d="M11 33h19q6 5 13 1v8h13v3H39v-5q-6 1-10-3H11" fill="#79bbd3" stroke="none"/>
+      <path stroke="white" d="M16 28h15q9-7 17 0"/>
+      <rect x="5" y="18" width="9" height="26" rx="4"/>
+      <rect x="36" y="42" width="24" height="9" rx="4" fill="#e0f8ff"/>
+      <g stroke="#399ed7" stroke-width="2" fill="#d7f7ff">
+        <circle cx="71" cy="29" r="5"/><circle cx="80" cy="18" r="3"/>
+      </g>
+    </svg>
+    <div class="bath-pipe"><div class="bath-water"></div></div>
+    <svg class="bath-dog" viewBox="0 0 96 94" stroke="#332538" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#fff2d6" aria-hidden="true">
+      <ellipse cx="48" cy="88" rx="41" ry="5" stroke="none" fill="#37b2ec" opacity=".25"/>
+      <g class="bath-splash" fill="#72ddff" stroke="#168ccd" stroke-width="2">
+        <path d="M41 12Q13-22 10-9T41 12M55 12Q77-20 85-10T55 12"/>
+        <circle cx="3" cy="5" r="4"/><circle cx="94" cy="-2" r="3"/>
+        <circle cx="25" cy="-21" r="3"/><circle cx="68" cy="-22" r="4"/>
+      </g>
+      <path fill="#ffba65" d="M20 78v8q4 7 9 0l3-8m32 0 3 8q5 7 9 0v-8"/>
+      <g class="bath-pup">
+        <path fill="#d58a53" d="M28 22C17 14 6 29 8 40q2 12 18 3m42-21c11-8 22 7 20 18q-2 12-18 3"/>
+        <path d="M18 41C18 22 29 14 43 14l-2-5q7 0 11 5l5-4v5c12 2 21 13 21 26 0 16-11 20-30 20S18 57 18 41Z"/>
+        <path fill="#ffc172" stroke="none" d="M23 29q4-10 18-12 5 7-2 15-10 10-15 5-2-2-1-8"/>
+        <g class="bath-mud" fill="#805036" stroke="none">
+          <path d="M20 33Q22 17 41 15q11 3 7 9t-9 0q-5-3-7 5t-12 4M60 28q-5-6 2-10 12 5 13 19-6 4-8-5-1-5-7-4M21 43q9-2 11 4t6 3q8 2 3 8-18 0-20-15"/>
+          <circle cx="54" cy="24" r="3"/><circle cx="37" cy="29" r="2"/><circle cx="69" cy="47" r="3"/>
+          <path fill="none" stroke="#95654a" d="M11 14q-5-4 0-8m71 10q5-4 1-9"/>
+        </g>
+        <g class="bath-before" fill="#332538">
+          <circle cx="34" cy="37" r="2"/><circle cx="62" cy="37" r="2"/>
+          <path d="m29 31 5-2m33 2-5-2M44 49q4-4 8 0" fill="none"/>
+        </g>
+        <g class="bath-after">
+          <path fill="none" d="M30 37q4-7 8 0m20 0q4-7 8 0"/>
+          <path stroke="#ff96a0" stroke-width="5" d="M28 43h5m30 0h5"/>
+          <path fill="#ff83a8" d="M43 46q0 12 5 12t5-12"/>
+          <path d="M39 45q5 5 9-1 4 6 9 1"/>
+        </g>
+        <path fill="#332538" d="M45 40q3-2 6 0l-3 3Z"/>
+      </g>
+      <path fill="#71d3f9" d="M10 59h76q-2 25-22 25H32Q12 84 10 59Z"/>
+      <path stroke="#d7faff" stroke-width="4" d="M20 69q3 8 13 8h7"/>
+      <rect x="5" y="54" width="86" height="10" rx="5" fill="#d8f6ff"/>
+      <path d="M21 58q-1-9 8-9t8 9q-1 5-8 5t-8-5Zm38 0q-1-9 8-9t8 9q-1 5-8 5t-8-5Z"/>
+      <g class="bath-after">
+        <path fill="#e5faff" d="M29 19q-4-9 6-10 4-12 15-5 10-4 13 6 7 2 4 9-6 4-13 0-8 6-15 0-6 4-10 0ZM6 58q-5-8 3-11 5-8 12 0 6 1 4 8-7 9-19 3Zm63 1q-2-7 5-8 5-10 13-3 9 5 2 12-10 5-20-1Z"/>
+        <g class="bath-stars" fill="#ffdf65" stroke-width="2">
+          <path d="m15 3 3 8 7 3-7 3-3 8-3-8-7-3 7-3Zm65 0 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/>
+          <circle cx="90" cy="27" r="3" fill="#e5faff"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+  
+    <nav id="reading-nav" aria-label="文章目录" hidden>
+      <div class="reading-scroll">
+        <div class="reading-tree">
+          <svg class="reading-route" aria-hidden="true">
+            <path id="water-course"/>
+            <use href="#water-course" class="reading-flow"/>
+            <use href="#water-course" class="reading-glint"/>
+            <mask id="water-filled" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
+              <use href="#water-course" stroke="white" stroke-width="5"/>
+            </mask>
+            <use href="#water-course" class="reading-ripples" mask="url(#water-filled)"/>
+          </svg>
+          <svg class="reading-drop" viewBox="0 0 20 25" aria-hidden="true">
+            <path d="M10 1C8 8 2 10 2 16a8 8 0 0 0 16 0c0-6-6-8-8-15Z" fill="#41c7ff" stroke="#0985d3" stroke-width="1.5"/>
+            <path d="M5 18q-1-3 2-6" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M6 21q7 1 10-6-1 10-10 6" fill="#039af0"/>
+          </svg>
+          <div class="reading-head">
+            <a class="reading-name" href="#board" title="回到文章开头">一文带你入门Redis--从基础到面试</a>
+            <button class="reading-level" type="button" aria-label="定位当前章节" title="定位当前章节">
+              <svg viewBox="0 0 48 56" aria-hidden="true">
+                <path d="M0 5Q6-1 16 4T32 4T48 4V56H0Z"/>
+              </svg>
+              <span>0%</span>
+            </button>
+          </div>
+          <ol></ol>
+        </div>
+      </div>
+    </nav>
+  
+</aside>
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">一文带你入门Redis--从基础到面试</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h2 id="Redis-入门到上手：它为什么这么快？又该在什么场景下用？"><a href="#Redis-入门到上手：它为什么这么快？又该在什么场景下用？" class="headerlink" title="Redis 入门到上手：它为什么这么快？又该在什么场景下用？"></a>Redis 入门到上手：它为什么这么快？又该在什么场景下用？</h2><p>很多人第一次接触 Redis，脑子里只有一句话：</p>
+<blockquote>
+<p>Redis 是一个“很快的缓存”。</p>
+</blockquote>
+<p>这句话不能算错，但太粗糙了。</p>
+<p>如果只把 Redis 理解成“缓存工具”，后面一遇到持久化、排行榜、分布式锁、主从复制、集群分片，就会开始混乱：它到底是数据库，还是中间件？它和 MySQL 是替代关系，还是搭档关系？为什么它能快到离谱？</p>
+<p>这篇文章就按“先建立直觉，再补核心知识”的方式，把 Redis 讲清楚。</p>
+<h3 id="目录"><a href="#目录" class="headerlink" title="目录"></a>目录</h3><ul>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/161743186#1-redis-%E5%88%B0%E5%BA%95%E6%98%AF%E4%BB%80%E4%B9%88">1. Redis 到底是什么？</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/161743186#2-redis-%E5%92%8C-mysql-%E5%88%B0%E5%BA%95%E6%98%AF%E4%BB%80%E4%B9%88%E5%85%B3%E7%B3%BB">2. Redis 和 MySQL 到底是什么关系？</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/161743186#3-%E4%B8%BA%E4%BB%80%E4%B9%88-redis-%E8%BF%99%E4%B9%88%E5%BF%AB">3. 为什么 Redis 这么快？</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/161743186#4-redis-%E5%B8%B8%E8%A7%81%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B%E6%80%8E%E4%B9%88%E7%90%86%E8%A7%A3%E6%9C%80%E7%9C%81%E5%8A%B2">4. Redis 常见数据类型，怎么理解最省劲？</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/161743186#5-redis-%E5%9C%A8%E7%9C%9F%E5%AE%9E%E9%A1%B9%E7%9B%AE%E9%87%8C%E6%9C%80%E5%B8%B8%E8%A7%81%E7%9A%84%E5%87%A0%E4%B8%AA%E7%94%A8%E9%80%94">5. Redis 在真实项目里最常见的几个用途</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/161743186#6-redis-%E6%94%AF%E6%8C%81%E4%BA%8B%E5%8A%A1%E5%90%97">6. Redis 支持事务吗？</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/161743186#7-redis-%E7%9A%84%E6%95%B0%E6%8D%AE%E4%BC%9A%E4%B8%8D%E4%BC%9A%E6%96%AD%E7%94%B5%E5%B0%B1%E6%B2%A1%E4%BA%86">7. Redis 的数据会不会断电就没了？</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/161743186#8-redis-%E7%9A%84%E9%AB%98%E5%8F%AF%E7%94%A8%E5%92%8C%E6%89%A9%E5%B1%95%E6%80%8E%E4%B9%88%E7%90%86%E8%A7%A3">8. Redis 的高可用和扩展，怎么理解？</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/161743186#9-%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E8%AF%A5%E7%94%A8-redis%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E4%B8%8D%E8%AF%A5%E7%94%A8">9. 什么时候该用 Redis，什么时候不该用？</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/161743186#10-%E4%B8%80%E5%BC%A0%E5%9B%BE%E7%9C%8B%E6%87%82-redis-%E5%9C%A8%E7%B3%BB%E7%BB%9F%E9%87%8C%E7%9A%84%E4%BD%8D%E7%BD%AE">10. 一张图看懂 Redis 在系统里的位置</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/161743186#11-%E9%9D%A2%E8%AF%95%E9%AB%98%E9%A2%91%E9%97%AE%E9%A2%98%E6%80%8E%E4%B9%88%E7%AD%94%E6%9B%B4%E7%A8%B3">11. 面试高频问题，怎么答更稳？</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/161743186#12-%E6%9C%80%E5%90%8E%E7%94%A8%E4%B8%80%E5%8F%A5%E4%BA%BA%E8%AF%9D%E6%80%BB%E7%BB%93-redis">12. 最后用一句人话总结 Redis</a></li>
+</ul>
+<p><img src="/my-blog/images/csdn/b589eb2271c83c5378104a7e.png" srcset="/my-blog/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<h3 id="1-Redis-到底是什么？"><a href="#1-Redis-到底是什么？" class="headerlink" title="1. Redis 到底是什么？"></a>1. Redis 到底是什么？</h3><p>Redis 本质上是一个<strong>基于内存的键值型数据库</strong>。Redis与传统的Mysql不同,他没有表也没有约束,所以他又有另一种称呼叫”NoSql”非关系型数据库</p>
+<p>你可以把它先想成一个超快的大字典：</p>
+<ul>
+<li><code>key</code>：键，类似名字</li>
+<li><code>value</code>：值，类似名字对应的内容</li>
+</ul>
+<p>最简单的形式像这样：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs text">name -&gt; &quot;zhangsan&quot;<br>age  -&gt; &quot;20&quot;<br></code></pre></td></tr></table></figure>
+
+<p>但 Redis 的厉害之处在于，它的 <code>value</code> 不只是一个普通字符串，还可以是：</p>
+<ul>
+<li><code>String</code>：字符串</li>
+<li><code>Hash</code>：哈希</li>
+<li><code>List</code>：列表</li>
+<li><code>Set</code>：集合</li>
+<li><code>ZSet</code>：有序集合</li>
+</ul>
+<p>所以 Redis 常被叫做“<strong>数据结构服务器</strong>”。你不是只能把值存进去，而是可以直接利用这些数据结构做业务。</p>
+<p>比如：</p>
+<ul>
+<li>点赞数，适合用 <code>String</code></li>
+<li>用户资料，适合用 <code>Hash</code></li>
+<li>消息队列或任务列表，适合用 <code>List</code></li>
+<li>标签去重，适合用 <code>Set</code></li>
+<li>排行榜，适合用 <code>ZSet</code></li>
+</ul>
+<h3 id="2-Redis-和-MySQL-到底是什么关系？"><a href="#2-Redis-和-MySQL-到底是什么关系？" class="headerlink" title="2. Redis 和 MySQL 到底是什么关系？"></a>2. Redis 和 MySQL 到底是什么关系？</h3><p>很多同学容易把它们理解成竞争关系，其实更常见的情况是：<strong>它们协同工作</strong>。<br> 传统的关系型数据库,有数据结构化,关联性强,通过SQL语句查询的特点,对表的字段会有高的要求,关联表之间的自主维护</p>
+<h4 id="MySQL-擅长什么？"><a href="#MySQL-擅长什么？" class="headerlink" title="MySQL 擅长什么？"></a>MySQL 擅长什么？</h4><p>MySQL 属于<strong>关系型数据库</strong>，特点是：</p>
+<ul>
+<li>数据结构明确，有表、字段、约束</li>
+<li>支持复杂查询、关联查询、事务</li>
+<li>更强调数据一致性和持久可靠</li>
+</ul>
+<p>适合存：</p>
+<ul>
+<li>订单</li>
+<li>支付记录</li>
+<li>用户账户</li>
+<li>库存</li>
+</ul>
+<p>这些数据的共同特点是：<strong>不能轻易错，不能随便丢。</strong></p>
+<h4 id="Redis-擅长什么？"><a href="#Redis-擅长什么？" class="headerlink" title="Redis 擅长什么？"></a>Redis 擅长什么？</h4><p>Redis 更擅长：</p>
+<ul>
+<li>高并发读写</li>
+<li>极低延迟访问</li>
+<li>简单数据结构操作</li>
+<li>做缓存、计数器、排行榜、热点数据存储</li>
+</ul>
+<p>适合存：</p>
+<ul>
+<li>热门商品详情缓存</li>
+<li>登录状态</li>
+<li>验证码</li>
+<li>秒杀库存的快速扣减</li>
+<li>排行榜</li>
+</ul>
+<p>另外,传统SQL有ACID四大特性<br> 原子性:每个事务都是最小单元,必须把内部的事情全部完成,否则宁可全不完成<br> 一致性:表示执行sql语句前后,数据规则不变,总量也不变,不能说因为一次转账就凭空多了100<br> 隔离性:如果多个事务同时跑,互相不会干扰到<br> 持久性:一旦提交成功,数据永远保存<br> 而nosql无事务,也只能保持基本一直,叫做BASE<br> 如果对数据安全性要求高,那么就需要选择关系型数据库<br> 一句话总结：</p>
+<blockquote>
+<p>MySQL 更像“正式账本”，Redis 更像“高速工作台”。</p>
+</blockquote>
+<p><img src="/my-blog/images/csdn/082c83a07c90eb47f9283fe9.png" srcset="/my-blog/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>很多线上系统里，二者的配合方式其实非常固定：</p>
+<ul>
+<li><strong>最终数据以 MySQL 为准</strong></li>
+<li><strong>热点访问优先走 Redis</strong></li>
+<li><strong>Redis 负责扛流量，MySQL 负责保底</strong></li>
+</ul>
+<p>比如一个电商商品详情页，请求量很大，但商品信息变更频率并不高。<br> 这时就很适合：</p>
+<ol>
+<li>商品基础信息存 MySQL</li>
+<li>热门商品详情缓存到 Redis</li>
+<li>用户访问时优先查 Redis</li>
+<li>缓存没有命中时，再回源查 MySQL</li>
+</ol>
+<p>这样做不是为了“省掉 MySQL”，而是为了避免所有请求都直接压到 MySQL 上。</p>
+<h3 id="3-为什么-Redis-这么快？"><a href="#3-为什么-Redis-这么快？" class="headerlink" title="3. 为什么 Redis 这么快？"></a>3. 为什么 Redis 这么快？</h3><p>Redis 快，不是因为“它神奇”，而是因为它把很多影响速度的复杂因素尽量拿掉了。</p>
+<h4 id="3-1-数据主要放在内存里"><a href="#3-1-数据主要放在内存里" class="headerlink" title="3.1 数据主要放在内存里"></a>3.1 数据主要放在内存里</h4><p>内存访问速度远快于磁盘。</p>
+<p>MySQL 的数据通常以磁盘存储为主，虽然也会使用缓存页，但本质上还是围绕磁盘组织数据；Redis 的核心数据直接放在内存中，所以读取会更快。</p>
+<h4 id="3-2-操作模型简单"><a href="#3-2-操作模型简单" class="headerlink" title="3.2 操作模型简单"></a>3.2 操作模型简单</h4><p>Redis 的很多操作都很直接，比如：</p>
+<ul>
+<li><code>GET key</code></li>
+<li><code>SET key value</code></li>
+<li><code>INCR counter</code></li>
+<li><code>HGET user:1 name</code></li>
+</ul>
+<p>它不需要像关系型数据库那样做复杂的 SQL 解析、优化器选择、关联执行计划等步骤。</p>
+<h4 id="3-3-核心命令执行模型简单"><a href="#3-3-核心命令执行模型简单" class="headerlink" title="3.3 核心命令执行模型简单"></a>3.3 核心命令执行模型简单</h4><p>Redis 的命令执行长期以来以<strong>单线程串行执行</strong>为核心</p>
+<blockquote>
+<p>Redis 处理很多核心命令时，同一时刻基本按顺序一条一条执行，而不是很多命令同时改内存数据。</p>
+</blockquote>
+<p>你可以把它想成一个窗口只有一个收银员：</p>
+<p>请求 1 来了，先处理完<br> 再处理请求 2<br> 再处理请求 3<br> 这就叫：</p>
+<p>单线程：核心命令处理主要由一个执行线程完成<br> 串行执行：这些命令不是并行改数据，而是排队依次执行]</p>
+<p>这带来一个重要结果：</p>
+<ul>
+<li>不容易出现复杂的线程竞争,多线程同时改同一份数据的竞争</li>
+<li>单条命令天然具备较好的原子性语义</li>
+<li>内部实现更轻、更直接</li>
+</ul>
+<p>要注意，这句话不能粗暴理解成“Redis 只有一个线程”。更准确地说：</p>
+<ul>
+<li>Redis 的<strong>核心命令执行</strong>通常是串行的</li>
+<li>后台持久化、部分 I&#x2F;O 能力可以借助额外线程</li>
+</ul>
+<p>这不等于所有业务逻辑都自动安全<br> 单条命令是顺序执行的，但如果你自己拆成多条命令：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs text">GET stock<br>DECR stock<br></code></pre></td></tr></table></figure>
+
+<p>中间还是可能被别的请求插进来。<br> 所以复杂逻辑还得靠事务、Lua 脚本或别的控制手段。</p>
+<h4 id="3-4-I-O-多路复用降低了网络开销"><a href="#3-4-I-O-多路复用降低了网络开销" class="headerlink" title="3.4 I&#x2F;O 多路复用降低了网络开销"></a>3.4 I&#x2F;O 多路复用降低了网络开销</h4><p>Redis 可以在较少线程下处理大量客户端连接，这也是它在高并发场景下表现很好的原因之一。</p>
+<h4 id="3-5-Redis-快，但不是“任何场景都无脑快”"><a href="#3-5-Redis-快，但不是“任何场景都无脑快”" class="headerlink" title="3.5 Redis 快，但不是“任何场景都无脑快”"></a>3.5 Redis 快，但不是“任何场景都无脑快”</h4><p>这是一个很值得补上的认知。</p>
+<p>Redis 的优势主要体现在：</p>
+<ul>
+<li>单次操作简单</li>
+<li>热点数据集中</li>
+<li>读写频繁</li>
+<li>延迟要求高</li>
+</ul>
+<p>但如果你的场景是：</p>
+<ul>
+<li>需要复杂关联查询</li>
+<li>需要大范围统计分析</li>
+<li>单个 value 特别大</li>
+<li>大量冷数据长期堆积</li>
+</ul>
+<p>那 Redis 就不一定合适，甚至可能浪费内存。</p>
+<p>所以 Redis 快的本质，不是它“能替代所有存储”，而是它在<strong>高频、简单、热点明确</strong>的场景里非常强。</p>
+<h3 id="4-Redis-常见数据类型，怎么理解最省劲？"><a href="#4-Redis-常见数据类型，怎么理解最省劲？" class="headerlink" title="4. Redis 常见数据类型，怎么理解最省劲？"></a>4. Redis 常见数据类型，怎么理解最省劲？</h3><p>这一部分别死背命令，重点是理解“<strong>什么业务对应什么结构</strong>”。</p>
+<h4 id="4-1-String：最常用，适合简单值"><a href="#4-1-String：最常用，适合简单值" class="headerlink" title="4.1 String：最常用，适合简单值"></a>4.1 String：最常用，适合简单值</h4><p><code>String</code> 是 Redis 最基础的数据类型。</p>
+<p>适合存：</p>
+<ul>
+<li>登录 token</li>
+<li>验证码</li>
+<li>文章阅读量</li>
+<li>点赞数</li>
+</ul>
+<p>示例：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs bash">SET user:token:1001 abc123<br>GET user:token:1001<br><br>SET article:<span class="hljs-built_in">read</span>:1 0<br>INCR article:<span class="hljs-built_in">read</span>:1<br>INCR article:<span class="hljs-built_in">read</span>:1<br>GET article:<span class="hljs-built_in">read</span>:1<br></code></pre></td></tr></table></figure>
+
+<p>这里 <code>INCR</code> 很适合做计数器，因为它天然就是递增操作。</p>
+<p>进一步说，<code>String</code> 虽然名字叫字符串，但它并不意味着只能存“文本”。<br> 很多业务里会把下面这些内容都放进 <code>String</code>：</p>
+<ul>
+<li>JSON 串</li>
+<li>数字计数器</li>
+<li>Token</li>
+<li>序列化后的对象</li>
+</ul>
+<p>所以判断要不要用 <code>String</code>，关键不在于“它是不是文字”，而在于：</p>
+<ul>
+<li>我是不是只需要按 key 整体读写这个值</li>
+<li>我需不需要对值内部字段做单独操作</li>
+</ul>
+<p>如果只是整体取出、整体更新，<code>String</code> 往往就够用了。</p>
+<h4 id="4-2-Hash：适合存对象"><a href="#4-2-Hash：适合存对象" class="headerlink" title="4.2 Hash：适合存对象"></a>4.2 Hash：适合存对象</h4><p>如果你想存一个“用户对象”，就可以用 <code>Hash</code>。</p>
+<p>示例：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash">HSET user:1001 name zhangsan age 20 city beijing<br>HGET user:1001 name<br>HGETALL user:1001<br></code></pre></td></tr></table></figure>
+
+<p>它很像：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs json"><span class="hljs-punctuation">&#123;</span><br>  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;zhangsan&quot;</span><span class="hljs-punctuation">,</span><br>  <span class="hljs-attr">&quot;age&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;20&quot;</span><span class="hljs-punctuation">,</span><br>  <span class="hljs-attr">&quot;city&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;beijing&quot;</span><br><span class="hljs-punctuation">&#125;</span><br></code></pre></td></tr></table></figure>
+
+<p>适合：</p>
+<ul>
+<li>用户资料</li>
+<li>商品基本信息</li>
+<li>配置项</li>
+</ul>
+<p><code>Hash</code> 和 <code>String(JSON)</code> 经常被拿来比较。</p>
+<p>简单理解：</p>
+<ul>
+<li><code>String(JSON)</code>：结构灵活，整体存取方便</li>
+<li><code>Hash</code>：字段级读写更方便，不用每次整段 JSON 全量反序列化</li>
+</ul>
+<p>举个例子。</p>
+<p>如果你把用户信息存成 JSON：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs json"><span class="hljs-punctuation">&#123;</span><span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;zhangsan&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;age&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-number">20</span><span class="hljs-punctuation">,</span><span class="hljs-attr">&quot;city&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;beijing&quot;</span><span class="hljs-punctuation">&#125;</span><br></code></pre></td></tr></table></figure>
+
+<p>那修改 <code>age</code> 时，通常要：</p>
+<ol>
+<li>先把整个 JSON 取出来</li>
+<li>在应用里改字段</li>
+<li>再整体写回 Redis</li>
+</ol>
+<p>而用 <code>Hash</code> 时，可以直接只改一个字段：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">HSET user:1001 age 21<br></code></pre></td></tr></table></figure>
+
+<p>所以，<strong>对象字段较稳定、并且常常只改一部分字段时，Hash 往往更顺手。</strong></p>
+<h4 id="4-3-List：适合“有顺序”的数据"><a href="#4-3-List：适合“有顺序”的数据" class="headerlink" title="4.3 List：适合“有顺序”的数据"></a>4.3 List：适合“有顺序”的数据</h4><p><code>List</code> 可以理解成一个双端链表。</p>
+<p>示例：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs bash">LPUSH tasks task1<br>LPUSH tasks task2<br>RPUSH tasks task3<br>LRANGE tasks 0 <span class="hljs-attr">-1</span><br>LPOP tasks<br></code></pre></td></tr></table></figure>
+
+<p>适合：</p>
+<ul>
+<li>简单消息队列</li>
+<li>待办任务列表</li>
+<li>最近浏览记录</li>
+</ul>
+<p>不过也要注意，<code>List</code> 适合的是“顺序消费”这类需求。<br> 如果你真正要做的是严格可靠的消息系统，生产环境里更常见的选择会是 Kafka、RabbitMQ 这类专门消息中间件。<br> Redis 的 <code>List</code> 更适合轻量、简单、能接受一定业务约束的场景。</p>
+<h4 id="4-4-Set：适合去重"><a href="#4-4-Set：适合去重" class="headerlink" title="4.4 Set：适合去重"></a>4.4 Set：适合去重</h4><p><code>Set</code> 的特点是：<strong>无序、元素唯一</strong>。</p>
+<p>示例：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash">SADD tags:article:1 redis mysql redis //添加元素,会自动去除重复元素<br>SMEMBERS tags:article:1 //查询元素<br>SISMEMBER tags:article:1 redis //查询元素是否存在<br></code></pre></td></tr></table></figure>
+
+<p>适合：</p>
+<ul>
+<li>标签集合</li>
+<li>用户关注列表</li>
+<li>抽奖去重</li>
+</ul>
+<p><code>Set</code> 的价值在于：你不用自己写“先查重，再插入”的逻辑。<br> 它本身就保证元素唯一，这在做：</p>
+<ul>
+<li>用户是否点过赞</li>
+<li>某人是否参加过活动</li>
+<li>某标签是否已经关联</li>
+</ul>
+<p>这类问题时非常自然。</p>
+<h4 id="4-5-ZSet：适合排行榜"><a href="#4-5-ZSet：适合排行榜" class="headerlink" title="4.5 ZSet：适合排行榜"></a>4.5 ZSet：适合排行榜</h4><p><code>ZSet</code> 是 Redis 非常有代表性的一个数据结构。</p>
+<p>它的特点是：</p>
+<ul>
+<li>元素不重复</li>
+<li>每个元素都带一个 <code>score</code></li>
+<li>可以按分数排序</li>
+</ul>
+<p>示例：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash">ZADD leaderboard 100 user1 88 user2 95 user3 //添加元素和对应分数<br>ZRANGE leaderboard 0 <span class="hljs-attr">-1</span> WITHSCORES //正序查询所有元素,从低到高<br>ZREVRANGE leaderboard 0 2 WITHSCORES //查分数前三个元素<br></code></pre></td></tr></table></figure>
+
+<p>适合：</p>
+<ul>
+<li>游戏积分榜</li>
+<li>热搜榜</li>
+<li>销量排行榜</li>
+</ul>
+<p>很多人第一次学 Redis，会觉得 <code>ZSet</code> 只是“带分数的 Set”。<br> 但它真正厉害的地方是：<strong>既能去重，又能排序，还能按区间取排名。</strong></p>
+<p>这意味着它特别适合这类需求：</p>
+<ul>
+<li>查前 10 名</li>
+<li>查某个用户当前排名</li>
+<li>查某个分数区间内的成员</li>
+</ul>
+<p>这也是为什么一提排行榜，几乎都会想到 <code>ZSet</code>。</p>
+<h4 id="4-6-数据类型怎么选？记一个够用的判断法"><a href="#4-6-数据类型怎么选？记一个够用的判断法" class="headerlink" title="4.6 数据类型怎么选？记一个够用的判断法"></a>4.6 数据类型怎么选？记一个够用的判断法</h4><p>如果你总是分不清该选哪种结构，可以先按下面这套顺序想：</p>
+<ol>
+<li>只是一个简单值，或者一个整体对象串<br>用 <code>String</code></li>
+<li>是一个对象，而且经常按字段读写<br>用 <code>Hash</code></li>
+<li>需要保留插入顺序，或者像队列一样进出<br>用 <code>List</code></li>
+<li>需要天然去重<br>用 <code>Set</code></li>
+<li>需要排序、排名、TopN<br>用 <code>ZSet</code></li>
+</ol>
+<p>这不是绝对规则，但已经够覆盖大多数入门和中型业务场景。</p>
+<h3 id="5-Redis-在真实项目里最常见的几个用途"><a href="#5-Redis-在真实项目里最常见的几个用途" class="headerlink" title="5. Redis 在真实项目里最常见的几个用途"></a>5. Redis 在真实项目里最常见的几个用途</h3><h4 id="5-1-缓存"><a href="#5-1-缓存" class="headerlink" title="5.1 缓存"></a>5.1 缓存</h4><p>这是 Redis 最典型的用法。</p>
+<p>流程通常是：</p>
+<ol>
+<li>先查 Redis</li>
+<li>Redis 有数据，直接返回</li>
+<li>Redis 没有数据，再查 MySQL</li>
+<li>查到后回写 Redis</li>
+</ol>
+<p>伪代码如下：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-type">String</span> <span class="hljs-variable">key</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;product:1001&quot;</span>;<br><span class="hljs-type">String</span> <span class="hljs-variable">json</span> <span class="hljs-operator">=</span> redis.get(key);<br><br><span class="hljs-keyword">if</span> (json != <span class="hljs-literal">null</span>) &#123;<br>    <span class="hljs-keyword">return</span> json;<br>&#125;<br><br>json = mysql.queryProduct(<span class="hljs-number">1001</span>);<br>redis.setex(key, <span class="hljs-number">1800</span>, json);<br><span class="hljs-keyword">return</span> json;<br></code></pre></td></tr></table></figure>
+
+<p>这样做的意义是：<strong>把热点读流量挡在 MySQL 前面。</strong></p>
+<p>但缓存不是“加上 Redis 就结束了”，真正的项目里还会遇到几个典型问题。</p>
+<h5 id="缓存穿透"><a href="#缓存穿透" class="headerlink" title="缓存穿透"></a>缓存穿透</h5><p>查询一个根本不存在的数据：</p>
+<ul>
+<li>Redis 里没有</li>
+<li>MySQL 里也没有</li>
+<li>每次请求都会一路打到数据库</li>
+</ul>
+<p>这样缓存永远都不会生效,这些请求都会打到数据库,就像redis被穿透了一样<br> 而此时呢数据库只能返回空值,返回了空值客户端得不到要的数据就会不断的请求,这样请求一多很容易把数据库搞垮 <img src="/my-blog/images/csdn/98943952985cbcc193244164.png" srcset="/my-blog/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>解决思路通常有两种：</p>
+<ul>
+<li>给不存在的结果也缓存一个短暂空值</li>
+</ul>
+<blockquote>
+<p>优点:实现简单,维护方便<br> 缺点:<br> 额外的内存消耗,存下了很多的无效的垃圾信息,如果恶意编制了数个无效id那内存也爆炸了(设置TTL,不过指标不治本)<br> 可能造成短期的不一致(如果这个垃圾id被我们设置成null,但是之后刚好有一个真的这个id被添加进来,那就不一致了)也可以控制ttl,或者新增数据时主动将数据加入缓存中将其覆盖</p>
+</blockquote>
+<ul>
+<li>用布隆过滤器等手段提前拦截明显无效的 key<br> <img src="/my-blog/images/csdn/bed45cc360943b2e261be8d0.png" srcset="/my-blog/img/loading.gif" lazyload alt="在这里插入图片描述"><br> 优点:内存占用少,没有多余的key<br> 缺点:<br> 实现复杂<br> 存在误判的可能<br> 布隆过滤器怎么知道数据存不存在?<br> 不存在一定不存在,存在不一定存在</li>
+</ul>
+<blockquote>
+<p>他的机制是怎样呢?为什么会存在”不存在一定不存在,存在不一定存在”这样的错漏呢?<br> 通俗的例子就是,像在redis前立起一个装满铜片的墙,铜片有亮有暗,每次有数据存入,就会翻亮几个铜片,在有访问请求时,就会看这个访问需要的数据在墙上对应的铜片是不是都亮着,如果有的没亮,那就是肯定没有,如果全亮了,可能有,也可能只是刚好重叠了<br> 布隆过滤器是一种数据结构<br> 是由一个bit位数组组成的,利用redis的setbit命令,将商品的编号存储进数组中,如果存储字符串,我们就可以通过hash运算,把他运算成一个数值,为了减轻哈希碰撞的情况,布隆过滤器对一个字符串进行多个哈希算法,再取模,分布在不同bit位上,这样会减少误判的几率<br> <img src="/my-blog/images/csdn/0e40846026a44f05e9022e50.png" srcset="/my-blog/img/loading.gif" lazyload alt="请添加图片描述"></p>
+</blockquote>
+<p>上述的方法都是被动的解决,我们也可以通过增加id复杂度的方式来解决<br> 做好数据的基础格式校验,加强用户权限校验,热点参数做限流</p>
+<h5 id="缓存击穿"><a href="#缓存击穿" class="headerlink" title="缓存击穿"></a>缓存击穿</h5><p>也被叫做热点key问题,某个<strong>非常热点</strong>的 key(一个被高并发访问并且缓存重建业务比较复杂的key) 失效瞬间,无数的请求访问会在瞬间给数据库带来巨大的冲击<br> <img src="/my-blog/images/csdn/61e528cdf89016d7c91673bc.png" srcset="/my-blog/img/loading.gif" lazyload alt="在这里插入图片描述"></p>
+<p>解决思路：</p>
+<ul>
+<li>热点 key 不设置过短过期时间</li>
+<li>对重建缓存的过程加互斥控制</li>
+<li>提前刷新热点缓存</li>
+</ul>
+<p>目前常见的解决方案有两种<br> 1.互斥锁<br> <img src="/my-blog/images/csdn/09da4be8d6d7225716d410ae.png" srcset="/my-blog/img/loading.gif" lazyload alt="在这里插入图片描述"><br> 互斥锁可以用setnx命令自定义,要设置有效期,释放锁就是del</p>
+<blockquote>
+<p>优点:没有额外的内存消耗<br> 保持一致性<br> 实现简单<br> 缺点:线程需要等待,影响性能<br> 可能有死锁的风险</p>
+</blockquote>
+<p>2.设置逻辑过期<br> 就是我们不真的设置过期时间,而是存一个过期字段,每次查数据进行检验,不真的删除这个key<br> <img src="/my-blog/images/csdn/075f2cf4cf403e21d3ceb294.png" srcset="/my-blog/img/loading.gif" lazyload alt="在这里插入图片描述"><br> 可以看到,即使发现过期了,我们也会放回旧数据,避免线程等待,并开启了一个新线程去更新缓存</p>
+<blockquote>
+<p>优点:线程无需等待,性能较好<br> 缺点:不保证一致性<br> 有额外的内存消耗<br> 实现复杂</p>
+</blockquote>
+<p>可用性和一致性不可兼得</p>
+<h5 id="缓存雪崩"><a href="#缓存雪崩" class="headerlink" title="缓存雪崩"></a>缓存雪崩</h5><p>大量 key 在同一时间集中过期，Redis服务宕机,导致请求潮水一样压向数据库。</p>
+<p>解决思路：</p>
+<ul>
+<li>给过期时间增加随机值，打散失效时间</li>
+<li>做多级缓存或限流降级(当发现Redis出现问题,拒绝服务来保护数据库)</li>
+<li>利用Redis集群提高服务可用性,redis宕机时,哨兵选择一个可用的来替代,避免数据丢失</li>
+<li>对核心数据做预热</li>
+</ul>
+<h4 id="5-2-计数器"><a href="#5-2-计数器" class="headerlink" title="5.2 计数器"></a>5.2 计数器</h4><p>比如：</p>
+<ul>
+<li>页面浏览量</li>
+<li>点赞数</li>
+<li>下单次数</li>
+</ul>
+<p>Redis 的 <code>INCR</code>、<code>DECR</code> 很适合这类场景。</p>
+<blockquote>
+<p>全局唯一ID<br> 当我们需要一个唯一的,安全的id时,使用<br> 他由符号位,时间戳,序列号组成<br> 具体实现:<img src="/my-blog/images/csdn/e6a2d6a10c000898b50c2640.png" srcset="/my-blog/img/loading.gif" lazyload alt="请添加图片描述"></p>
+</blockquote>
+<h4 id="5-3-排行榜"><a href="#5-3-排行榜" class="headerlink" title="5.3 排行榜"></a>5.3 排行榜</h4><p>只要题目里出现“排名”“TopN”“分数排序”，你就应该想到 <code>ZSet</code>。</p>
+<h4 id="5-4-会话和登录状态"><a href="#5-4-会话和登录状态" class="headerlink" title="5.4 会话和登录状态"></a>5.4 会话和登录状态</h4><p>比如：</p>
+<ul>
+<li>登录 token</li>
+<li>短期用户状态</li>
+<li>验证码</li>
+</ul>
+<p>这类数据有一个共同点：<strong>有效期明确，而且访问频繁</strong>。</p>
+<p>Redis 的过期机制非常适合处理它们。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash">SET login:token:1001 abc123 EX 1800<br>TTL login:token:1001<br></code></pre></td></tr></table></figure>
+
+<h4 id="5-5-超卖问题与乐观锁"><a href="#5-5-超卖问题与乐观锁" class="headerlink" title="5.5 超卖问题与乐观锁"></a>5.5 超卖问题与乐观锁</h4><p>什么是超卖问题?本质就是一个并发安全问题,多个线程操作一个对象<br> 比如,两个请求同时打到了下单,他们查询库存近乎同时,而此时只剩一单,他们查的都是有余量,就开始进行扣减,而这样的后果就是,我们的库存变成了-1<br> <img src="/my-blog/images/csdn/73ba68c16f09f85cfd77ad78.png" srcset="/my-blog/img/loading.gif" lazyload alt="在这里插入图片描述"><br> 那么想要解决这样的问题呢,常见的方案就是加锁,锁也是有区别的,常见的有悲观锁与乐观锁</p>
+<blockquote>
+<p>悲观锁:认为线程安全问题一定会发生,因此在操作数据之前先获取锁,确保线程串行执行<br> 做法就是:添加同步锁,让线程串行执行,简单粗暴,性能非常一般!<br> 乐观锁:认为线程问题不一定会发生,因此只是在更新数据时去判断有没有其他线程对数据做了修改<br> 本质没有加锁,性能会好很多,但是存在成功率低的问题</p>
+</blockquote>
+<p>这里我们主要讲乐观锁的两种实现<br> 第一种就是版本号法,在存库存时,额外添加一个版本号,每个库存值就会对应一个版本号,每次要去进行扣减时额外的更新版本号,并且要判断版本号是否对应才会更新成功<img src="/my-blog/images/csdn/ecf340be53b3bf0b12680220.png" srcset="/my-blog/img/loading.gif" lazyload alt="在这里插入图片描述"><br> 第二种:CAS法<br> 简单来说就是直接在每次更新时,判断库存是否与我查询到的一致,是对版本号法的一种简化<br> <img src="/my-blog/images/csdn/511f98da73394b13ec0a7887.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<blockquote>
+<p>实例代码:<img src="/my-blog/images/csdn/766005454b0ab5efceed7c2e.png" srcset="/my-blog/img/loading.gif" lazyload alt="请添加图片描述"></p>
+</blockquote>
+<p>诶嘿,这个时候我们就会发现,无论是CAS法或者版本号法,在高并发的情况下,同个时段多个线程会失败,无论库存剩余几个所以我们可以对其进行优化,不让他判断是否库存与查询到的一致,而是只要判断库存是否大于零<br> <img src="/my-blog/images/csdn/f36d7da26bfdb49e49c596f2.png" srcset="/my-blog/img/loading.gif" lazyload alt="请添加图片描述"><br> 这样,我们就用优化后的乐观锁,解决了超卖的问题</p>
+<h4 id="5-6-实现一人一单"><a href="#5-6-实现一人一单" class="headerlink" title="5.6 实现一人一单"></a>5.6 实现一人一单</h4><p>一人一单:在秒杀场景下,要求同一个秒杀券一个用户只能下一单<br> 秒杀流程如下:<br> <img src="/my-blog/images/csdn/2af80b82156b25bc521de75b.png" srcset="/my-blog/img/loading.gif" lazyload alt="请添加图片描述"><br> 具体代码:<img src="/my-blog/images/csdn/54c73772e84fcb1be928a7dd.png" srcset="/my-blog/img/loading.gif" lazyload alt="请添加图片描述"><br> 但是这样在高并发的情况下,依然会有用户抢到多单的情况<br> 发生这样的情况是因为查询与判断不是原子性的,假设有100个线程同时来操作,那么在数据库被修改前,他们查到的都是没有订单,那么后续判断就会出错<br> 那么这里我们只能采用悲观锁来解决,因为乐观锁可以处理数据判断是否修改,但是这里我们判断的是订单是否存在</p>
+<p>加锁:<br> <img src="/my-blog/images/csdn/c85aecff99521252499601f7.png" srcset="/my-blog/img/loading.gif" lazyload alt="请添加图片描述"><br> 那这样就可以吗?这里有一个点,我们希望的是每一个id对象代表一把锁,但是这个tostring方法的底层是new了一个字符串,所有这也就意味着,同一个用户的每一个线程都会获取一把新的锁,这样不行,所有我们需要再调用一个方法<img src="/my-blog/images/csdn/ea0f8f4fcd3173d72a5358a9.png" srcset="/my-blog/img/loading.gif" lazyload alt="请添加图片描述"><br> 这个方法叫做实习生方法,简单来讲就是就是去看我们toString方法的调用者是否已经存在,也就是让一个用户只有一个线程可以拿到锁</p>
+<p>还没有结束,此时我们是在方法内部加锁,我们在执行完减库存和创订单返回之后,释放锁再提交事务,锁先被释放了,可是事务还没有提交,那么就有问题了,锁已经释放了,意味着其他线程也能进来,如果这个新进来的线程查询数据库时,我们还没有提交,没有把新数据写入数据库,就完了,会出现并发安全问题<br> 于是,我们应该在调用这个函数的外面,先获取锁,开启事务,提交事务,再释放锁<br> <img src="/my-blog/images/csdn/608e6bad7c2cb7e36364e17d.png" srcset="/my-blog/img/loading.gif" lazyload alt="请添加图片描述"><br> 但是但是但是…<br> 我们这里事务注解是只在调用的这个函数里,外面这层判断和调用的函数并没有开启,而现在我们这个函数默认是<img src="/my-blog/images/csdn/d7cb7c63f3c33cf834646c39.png" srcset="/my-blog/img/loading.gif" lazyload alt="请添加图片描述"><br> 也就是当前类的对象,目标对象,没有事务功能,会导致spring事务失效</p>
+<p>所有我们需要去获取当前对象的代理对象<br> 事务生效是spring对当前对象进行了动态代理,用代理对象进行事务处理,如果不是代理对象就没有这个功能<img src="/my-blog/images/csdn/851381b065df7d87a743c042.png" srcset="/my-blog/img/loading.gif" lazyload alt="请添加图片描述"><br> 这样的解决方法还需要添加依赖<img src="/my-blog/images/csdn/cf5541849c83acb6b31edac4.png" srcset="/my-blog/img/loading.gif" lazyload alt="请添加图片描述"></p>
+<p>然后在启动类添加一个注解去暴露代理对象,不然无法获取<br> <img src="/my-blog/images/csdn/6bfc91837bb44974494f77b6.png" srcset="/my-blog/img/loading.gif" lazyload alt="请添加图片描述"><br> 但是呢,这样的解决方法,在集群部署的情况下就行不通了那么我们就需要用到…</p>
+<h4 id="5-7-分布式锁"><a href="#5-7-分布式锁" class="headerlink" title="5.7 分布式锁"></a>5.7 分布式锁</h4><p>当你的服务部署成多台机器时，“同一时刻只能有一个实例执行某件事”就成了常见需求。<br> 比如：</p>
+<ul>
+<li>定时任务只允许一个节点跑</li>
+<li>秒杀扣库存时避免重复执行</li>
+<li>防止同一订单被并发处理多次</li>
+</ul>
+<p>集群部署时,如果我们用同一个用户发送两次请求,会发现两台服务器上都获得了锁,然后他们都查到了订单不存在,然后都扣减了库存创建了订单,这下好了,用户成功买到了两张秒杀券<br> 这说明在集群模式下,这个锁根本拦不住疯狂的用户,如果一个用户一秒内点击购买2778次,那么假设我们刚好部署2778个服务器,那么在最凑巧的情况下,这个用户可以疯狂的啃食你的优惠券</p>
+<p>锁的原理:在我们当前的jvm内维护了一个锁的监视器对象,这个对象用的是用户id,useid在我们常量池中,jvm内部维护一个池子,在id相同时,他们获取的都是同一个锁,所以在同一个服务器内,无论哪个线程来获取锁,只要他们id一样就一定会获取同一把锁<br> 可是集群模式下,两个服务器就会有两个jvm,他们各自有各自的常量池,也就有各自的锁监视器</p>
+<p><img src="/my-blog/images/csdn/9332b18e89de3d3b6663b85b.png" srcset="/my-blog/img/loading.gif" lazyload alt="请添加图片描述"><br> 此时,一个英雄出现:<br> 分布式锁:满足分布式系统或集群模式下多进程可见并且互斥的锁<br> 经过前面的分析,我们知道了,集群模式下,并发安全问题是由于不同jvm不同锁监视器造成的,那么我们想避免这种情况呢,就不能用他们内部的监视器了,而是在外部自己定义一个锁监视器,并且每一个jvm都能看到,所有线程都来这个公共的监视器里获取锁,那么这个功能又要引出一个英雄了:redis</p>
+<p>Redis 常被用来做轻量分布式锁，典型命令是：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">SET lock:order:1001 abc NX EX 10<br></code></pre></td></tr></table></figure>
+
+<p>含义是：</p>
+<ul>
+<li><code>NX</code>：只有当 key 不存在时才设置成功</li>
+<li><code>EX 10</code>：10 秒后自动过期</li>
+</ul>
+<p><img src="/my-blog/images/csdn/547901ded56033812965747e.png" srcset="/my-blog/img/loading.gif" lazyload alt="请添加图片描述"></p>
+<p>它的思路并不复杂：谁先抢到这个 key，谁就拿到锁。<br> 当然，真正生产里还会涉及锁续期、误删、主从切换等问题</p>
+<h3 id="6-Redis-支持事务吗？"><a href="#6-Redis-支持事务吗？" class="headerlink" title="6. Redis 支持事务吗？"></a>6. Redis 支持事务吗？</h3><p>这个问题很容易被讲错。</p>
+<p>很多入门资料会直接写：</p>
+<blockquote>
+<p>Redis 没有事务。</p>
+</blockquote>
+<p>这并不准确。</p>
+<p>更准确的说法是：</p>
+<ul>
+<li>Redis <strong>支持事务命令</strong>，例如 <code>MULTI</code>、<code>EXEC</code>、<code>DISCARD</code>、<code>WATCH</code></li>
+<li>Redis 也可以通过 Lua 脚本，把多步逻辑作为一个原子过程执行</li>
+<li>但它的事务模型，<strong>不等同于 MySQL 那种典型的 ACID 事务体验</strong></li>
+</ul>
+<p>来看一个例子：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs bash">MULTI<br>INCR balance:user1<br>DECR balance:user2<br>EXEC<br></code></pre></td></tr></table></figure>
+
+<p>你可以把它理解成：这些命令会被打包后顺序执行，中间不会插入其他客户端的命令。</p>
+<p>但如果你的业务强依赖复杂回滚、跨多行记录的一致性、复杂约束，那通常还是应该交给 MySQL 这类关系型数据库来处理。</p>
+<p>所以这件事最好的记法是：</p>
+<blockquote>
+<p>Redis 有事务能力，但它不是为了替代 MySQL 事务而设计的。</p>
+</blockquote>
+<p>这里再补一个特别容易混淆的点：<strong>“命令原子性”不等于“完整业务原子性”。</strong></p>
+<p>比如：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">INCR stock:1001<br></code></pre></td></tr></table></figure>
+
+<p>这条命令本身是原子的，执行时不会被别的命令插进来。<br> 但如果你的业务是：</p>
+<ol>
+<li>判断库存是否大于 0</li>
+<li>大于 0 才扣减</li>
+<li>扣减后记录订单</li>
+</ol>
+<p>这已经不是一条命令能解决的事了。<br> 如果拆成多条命令发送，中间仍然可能被别的客户端插入操作。</p>
+<p>这时常见做法有两种：</p>
+<ul>
+<li>用 <code>WATCH + MULTI + EXEC</code> 做乐观控制</li>
+<li>用 Lua 脚本把“判断 + 扣减”封成一次原子执行</li>
+</ul>
+<p>所以在 Redis 里谈“原子性”，一定要分清：</p>
+<ul>
+<li>单条命令的原子性</li>
+<li>多步业务逻辑的原子性</li>
+</ul>
+<h3 id="7-Redis-的数据会不会断电就没了？"><a href="#7-Redis-的数据会不会断电就没了？" class="headerlink" title="7. Redis 的数据会不会断电就没了？"></a>7. Redis 的数据会不会断电就没了？</h3><p>如果 Redis 只放内存，那当然有丢失风险。</p>
+<p>所以 Redis 提供了<strong>持久化</strong>能力，把内存里的数据写回磁盘。</p>
+<p>主要有两种常见方式。</p>
+<h4 id="7-1-RDB：快照"><a href="#7-1-RDB：快照" class="headerlink" title="7.1 RDB：快照"></a>7.1 RDB：快照</h4><p>RDB 可以理解成“某个时间点的全量照片”。</p>
+<p>优点：</p>
+<ul>
+<li>文件紧凑</li>
+<li>恢复速度通常较快</li>
+<li>适合做备份</li>
+</ul>
+<p>缺点：</p>
+<ul>
+<li>两次快照之间，如果 Redis 宕机，最近一段数据可能来不及落盘</li>
+</ul>
+<p>所以 RDB 更像“偏恢复、偏备份”的方案。<br> 如果你只是把 Redis 当缓存，允许丢掉最近一小段热数据，那么 RDB 往往已经够用了。</p>
+<h4 id="7-2-AOF：追加日志"><a href="#7-2-AOF：追加日志" class="headerlink" title="7.2 AOF：追加日志"></a>7.2 AOF：追加日志</h4><p>AOF 会把写命令记录下来，Redis 重启时可以重新执行这些命令恢复数据。</p>
+<p>优点：</p>
+<ul>
+<li>数据通常更完整</li>
+<li>更适合提高持久性</li>
+</ul>
+<p>缺点：</p>
+<ul>
+<li>文件可能更大</li>
+<li>恢复速度可能比 RDB 慢</li>
+</ul>
+<p>不过 AOF 也不是“每写一次就一定立刻刷盘”。<br> 它有不同刷盘策略，常见理解可以简化为：</p>
+<ul>
+<li>每次写都尽快刷盘：更安全，但性能压力更大</li>
+<li>每隔一段时间刷盘：性能更好，但宕机时可能丢少量最近数据</li>
+</ul>
+<p>这本质上是在做一个经典权衡：</p>
+<blockquote>
+<p>性能、数据安全、恢复速度，通常很难三者全部拉满。</p>
+</blockquote>
+<p>一个很实用的理解方式是：</p>
+<ul>
+<li><code>RDB</code> 像定时拍照片</li>
+<li><code>AOF</code> 像持续记操作日志</li>
+</ul>
+<p>生产环境里经常会根据业务要求选择：</p>
+<ul>
+<li>只做缓存：可以不持久化，或者弱持久化</li>
+<li>既要性能又要恢复能力：常见做法是结合使用</li>
+</ul>
+<h4 id="7-3-什么时候可以接受-Redis-丢数据？"><a href="#7-3-什么时候可以接受-Redis-丢数据？" class="headerlink" title="7.3 什么时候可以接受 Redis 丢数据？"></a>7.3 什么时候可以接受 Redis 丢数据？</h4><p>这个问题很现实。</p>
+<p>如果 Redis 里放的是：</p>
+<ul>
+<li>商品详情缓存</li>
+<li>首页推荐结果</li>
+<li>验证码</li>
+<li>会话状态副本</li>
+</ul>
+<p>那丢一点数据，通常并不致命，因为可以重新生成、重新加载、重新登录。</p>
+<p>但如果 Redis 里放的是：</p>
+<ul>
+<li>订单唯一状态</li>
+<li>金融余额</li>
+<li>不可重建的业务主数据</li>
+</ul>
+<p>那风险就会很高。</p>
+<p>所以“要不要强持久化”不是 Redis 自己决定的，而是由<strong>业务对数据丢失的容忍度</strong>决定的。</p>
+<h3 id="8-Redis-的高可用和扩展，怎么理解？"><a href="#8-Redis-的高可用和扩展，怎么理解？" class="headerlink" title="8. Redis 的高可用和扩展，怎么理解？"></a>8. Redis 的高可用和扩展，怎么理解？</h3><h4 id="8-1-主从复制：为了备份和读扩展"><a href="#8-1-主从复制：为了备份和读扩展" class="headerlink" title="8.1 主从复制：为了备份和读扩展"></a>8.1 主从复制：为了备份和读扩展</h4><p>主从复制的基本思路是：</p>
+<ul>
+<li>主节点负责写</li>
+<li>从节点复制主节点数据</li>
+<li>读请求可以分散到从节点</li>
+</ul>
+<p>好处：</p>
+<ul>
+<li>提高读取能力</li>
+<li>提升可用性</li>
+<li>方便做故障恢复</li>
+</ul>
+<p>但要注意：<strong>主从复制不等于绝对强一致</strong>。主节点写完后，从节点同步会有一个传播过程。</p>
+<p>这意味着一个现实问题：</p>
+<ul>
+<li>你刚把数据写到主节点</li>
+<li>立刻去从节点读</li>
+<li>有可能还读不到最新值</li>
+</ul>
+<p>这类现象通常叫做“复制延迟”带来的读不一致。<br> 所以对一致性要求高的场景，读写分离要谨慎设计。</p>
+<h4 id="8-2-哨兵：为了自动故障转移"><a href="#8-2-哨兵：为了自动故障转移" class="headerlink" title="8.2 哨兵：为了自动故障转移"></a>8.2 哨兵：为了自动故障转移</h4><p>当主节点挂掉时，哨兵机制可以帮助完成监控、告警和主从切换。</p>
+<p>可以把它理解成 Redis 高可用体系里的“值班员”。</p>
+<h4 id="8-3-集群分片：为了横向扩容"><a href="#8-3-集群分片：为了横向扩容" class="headerlink" title="8.3 集群分片：为了横向扩容"></a>8.3 集群分片：为了横向扩容</h4><p>如果单机 Redis 放不下、扛不住，就要做分片。</p>
+<p>分片的意思是：</p>
+<ul>
+<li>不是所有数据都放在一台机器上</li>
+<li>而是把不同 key 分散到不同节点</li>
+</ul>
+<p>这样带来的收益是：</p>
+<ul>
+<li>存储上限变高</li>
+<li>吞吐能力更强</li>
+<li>可以水平扩展</li>
+</ul>
+<p>代价是：</p>
+<ul>
+<li>架构更复杂</li>
+<li>运维成本更高</li>
+<li>多 key 操作会受到分片位置影响</li>
+</ul>
+<p>可以把分片想象成“把一个大仓库拆成多个库房”。<br> 好处是每个库房压力小了，总容量也大了；坏处是当你要一次处理多个库房里的东西时，协调成本就上来了。</p>
+<p>所以分片不是“越早越好”，而是通常在：</p>
+<ul>
+<li>单机内存不够</li>
+<li>单机吞吐扛不住</li>
+<li>业务规模明显继续增长</li>
+</ul>
+<p>时再考虑。</p>
+<h3 id="9-什么时候该用-Redis，什么时候不该用？"><a href="#9-什么时候该用-Redis，什么时候不该用？" class="headerlink" title="9. 什么时候该用 Redis，什么时候不该用？"></a>9. 什么时候该用 Redis，什么时候不该用？</h3><h4 id="适合用-Redis-的场景"><a href="#适合用-Redis-的场景" class="headerlink" title="适合用 Redis 的场景"></a>适合用 Redis 的场景</h4><ul>
+<li>热点数据缓存</li>
+<li>高并发计数器</li>
+<li>排行榜</li>
+<li>登录状态、验证码</li>
+<li>需要低延迟读写的数据</li>
+</ul>
+<h4 id="不适合只靠-Redis-的场景"><a href="#不适合只靠-Redis-的场景" class="headerlink" title="不适合只靠 Redis 的场景"></a>不适合只靠 Redis 的场景</h4><ul>
+<li>强事务金融账务</li>
+<li>多表复杂关联查询</li>
+<li>数据必须极高可靠且不能丢</li>
+<li>需要复杂 SQL 分析能力</li>
+</ul>
+<p>说得直接一点：</p>
+<blockquote>
+<p>Redis 不是拿来替掉 MySQL 的，而是拿来给系统提速、削峰、分担压力的。</p>
+</blockquote>
+<h3 id="10-一张图看懂-Redis-在系统里的位置"><a href="#10-一张图看懂-Redis-在系统里的位置" class="headerlink" title="10. 一张图看懂 Redis 在系统里的位置"></a>10. 一张图看懂 Redis 在系统里的位置</h3><p><img src="/my-blog/images/csdn/161743186-diagram-0.svg" srcset="/my-blog/img/loading.gif" lazyload alt="图表"></p>
+<p>再看一个“数据结构怎么选”的简单图：</p>
+<p><img src="/my-blog/images/csdn/161743186-diagram-1.svg" srcset="/my-blog/img/loading.gif" lazyload alt="图表"></p>
+<h3 id="11-面试高频问题，怎么答更稳？"><a href="#11-面试高频问题，怎么答更稳？" class="headerlink" title="11. 面试高频问题，怎么答更稳？"></a>11. 面试高频问题，怎么答更稳？</h3><p>前面的内容已经够你理解 Redis 了。<br> 如果你还要把它用于面试，那还需要再补一层：<strong>把常问问题整理成“短答案 + 背后原理”</strong>。</p>
+<p>下面这些问题，几乎是 Redis 面试里的高频区。</p>
+<h4 id="11-1-Redis-过期-key-到时间为什么没有立刻消失？"><a href="#11-1-Redis-过期-key-到时间为什么没有立刻消失？" class="headerlink" title="11.1 Redis 过期 key 到时间为什么没有立刻消失？"></a>11.1 Redis 过期 key 到时间为什么没有立刻消失？</h4><p>这是因为 Redis 的过期删除不是“时间一到，马上逐个清除”的绝对实时模型。</p>
+<p>它通常结合两种思路：</p>
+<ul>
+<li><strong>惰性删除</strong>：当你访问这个 key 时，Redis 发现它已经过期了，才把它删掉</li>
+<li><strong>定期删除</strong>：Redis 后台周期性抽样检查一批过期 key，把其中过期的删掉</li>
+</ul>
+<p>为什么不做成“时间一到立刻删”？</p>
+<p>因为如果给每个 key 都维护一个精确到时触发的删除动作，系统管理成本会很高。<br> Redis 选择的是更务实的方案：<strong>在 CPU 成本和内存回收之间做平衡</strong>。</p>
+<p>面试里可以这样答：</p>
+<blockquote>
+<p>Redis 删除过期 key 主要不是靠绝对实时触发，而是惰性删除加定期删除结合，这样能在性能和内存回收之间做折中。</p>
+</blockquote>
+<h4 id="11-2-Redis-内存满了怎么办？"><a href="#11-2-Redis-内存满了怎么办？" class="headerlink" title="11.2 Redis 内存满了怎么办？"></a>11.2 Redis 内存满了怎么办？</h4><p>这时候就会涉及<strong>内存淘汰策略</strong>。</p>
+<p>Redis 可以配置 <code>maxmemory</code>，当内存达到上限后，如果继续写入，就需要决定“淘汰谁”。</p>
+<p>常见思路有：</p>
+<ul>
+<li>不淘汰，直接报错</li>
+<li>淘汰最近最少使用的数据</li>
+<li>淘汰最近最不常用的数据</li>
+<li>只在设置了过期时间的 key 中淘汰</li>
+<li>在所有 key 中淘汰</li>
+</ul>
+<p>面试不用把所有策略名背得像口令，先记住这个核心：</p>
+<blockquote>
+<p>Redis 的淘汰策略本质是在回答一个问题：内存不够时，应该优先丢掉哪些数据。</p>
+</blockquote>
+<p>如果是缓存场景，常见选择往往是：</p>
+<ul>
+<li>优先淘汰带过期时间的 key</li>
+<li>或者按 LRU &#x2F; LFU 这类思路淘汰不重要数据</li>
+</ul>
+<h4 id="11-3-过期删除和内存淘汰有什么区别？"><a href="#11-3-过期删除和内存淘汰有什么区别？" class="headerlink" title="11.3 过期删除和内存淘汰有什么区别？"></a>11.3 过期删除和内存淘汰有什么区别？</h4><p>这是个很常见的追问。</p>
+<p>二者不是一回事：</p>
+<ul>
+<li><strong>过期删除</strong>：key 自己到了过期时间，该不该删</li>
+<li><strong>内存淘汰</strong>：Redis 内存不够了，即使有些 key 还没过期，也要挑一部分扔掉</li>
+</ul>
+<p>一个看“时间到了没”，一个看“内存够不够”。</p>
+<h4 id="11-4-Redis-如何处理缓存穿透、缓存击穿、缓存雪崩？"><a href="#11-4-Redis-如何处理缓存穿透、缓存击穿、缓存雪崩？" class="headerlink" title="11.4 Redis 如何处理缓存穿透、缓存击穿、缓存雪崩？"></a>11.4 Redis 如何处理缓存穿透、缓存击穿、缓存雪崩？</h4><p>这个问题非常高频。</p>
+<h5 id="缓存穿透-1"><a href="#缓存穿透-1" class="headerlink" title="缓存穿透"></a>缓存穿透</h5><p>访问一个根本不存在的数据，请求穿过 Redis，直接打到数据库。</p>
+<p>常见解法：</p>
+<ul>
+<li>缓存空值</li>
+<li>布隆过滤器拦截明显不存在的 key</li>
+</ul>
+<h5 id="缓存击穿-1"><a href="#缓存击穿-1" class="headerlink" title="缓存击穿"></a>缓存击穿</h5><p>某个热点 key 失效瞬间，大量请求同时打到数据库。</p>
+<p>常见解法：</p>
+<ul>
+<li>给热点 key 做互斥重建</li>
+<li>逻辑过期 + 后台刷新</li>
+<li>热点数据提前预热</li>
+</ul>
+<h5 id="缓存雪崩-1"><a href="#缓存雪崩-1" class="headerlink" title="缓存雪崩"></a>缓存雪崩</h5><p>大量 key 在同一时间集中过期，数据库压力骤增。</p>
+<p>常见解法：</p>
+<ul>
+<li>过期时间加随机值</li>
+<li>做限流、降级</li>
+<li>做多级缓存</li>
+</ul>
+<p>面试里最好不要只背定义，应该顺带讲一句它们的区别：</p>
+<blockquote>
+<p>穿透是查不存在的数据，击穿是单个热点 key 失效，雪崩是大量 key 同时失效。</p>
+</blockquote>
+<h4 id="11-5-Redis-和-MySQL-双写时，怎么保证一致性？"><a href="#11-5-Redis-和-MySQL-双写时，怎么保证一致性？" class="headerlink" title="11.5 Redis 和 MySQL 双写时，怎么保证一致性？"></a>11.5 Redis 和 MySQL 双写时，怎么保证一致性？</h4><p>这是 Redis 面试里很容易把人问住的一题。</p>
+<p>先说结论：</p>
+<blockquote>
+<p>Redis 和 MySQL 很难做到绝对实时强一致，工程上通常追求“最终一致”。</p>
+</blockquote>
+<p>常见策略是：</p>
+<ol>
+<li>先更新 MySQL</li>
+<li>再删除 Redis 缓存</li>
+</ol>
+<p>为什么不是先删缓存，再改数据库？</p>
+<p>因为那样中间有窗口期：</p>
+<ul>
+<li>删完缓存</li>
+<li>还没更新数据库</li>
+<li>新请求进来，查数据库读到旧值</li>
+<li>又把旧值写回缓存</li>
+</ul>
+<p>这就造成脏缓存回填。</p>
+<p>所以更常见的思路是“<strong>更新数据库，再删除缓存</strong>”。<br> 进一步一点，还会配合：</p>
+<ul>
+<li>延迟双删</li>
+<li>消息队列异步重试</li>
+<li>订阅 binlog 做缓存更新</li>
+</ul>
+<p>面试里如果你能把“为什么先改库再删缓存”讲明白，已经比只会背结论强很多。</p>
+<h4 id="11-6-Redis-分布式锁怎么做？有什么坑？"><a href="#11-6-Redis-分布式锁怎么做？有什么坑？" class="headerlink" title="11.6 Redis 分布式锁怎么做？有什么坑？"></a>11.6 Redis 分布式锁怎么做？有什么坑？</h4><p>最基础的写法通常是：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">SET lock:order:1001 uuid123 NX EX 10<br></code></pre></td></tr></table></figure>
+
+<p>含义是：</p>
+<ul>
+<li>key 不存在才设置成功</li>
+<li>设置过期时间，防止死锁</li>
+</ul>
+<p>但真正面试官想听的，往往是“坑”：</p>
+<ul>
+<li>锁过期了，业务还没执行完怎么办</li>
+<li>A 线程加的锁，B 线程误删怎么办</li>
+<li>主从切换时，锁可能丢失怎么办</li>
+</ul>
+<p>因此生产里常见改进思路有：</p>
+<ul>
+<li>value 存唯一标识，释放锁时先校验是不是自己加的锁</li>
+<li>通过 Lua 脚本保证“比较 value + 删除”原子执行</li>
+<li>对长任务考虑续期机制</li>
+</ul>
+<p>再往深一点，才会谈到 Redisson 和 RedLock。<br> 如果只是一般后端岗位，能把上面三点说明白已经足够。</p>
+<h4 id="11-7-Redis-单线程为什么还这么快？"><a href="#11-7-Redis-单线程为什么还这么快？" class="headerlink" title="11.7 Redis 单线程为什么还这么快？"></a>11.7 Redis 单线程为什么还这么快？</h4><p>这个问题表面在问线程，实际上在问性能来源。</p>
+<p>回答时可以抓四点：</p>
+<ul>
+<li>数据在内存里</li>
+<li>命令执行路径短</li>
+<li>避免了多线程锁竞争</li>
+<li>I&#x2F;O 多路复用支撑高并发连接</li>
+</ul>
+<p>同时补一句边界会更完整：</p>
+<blockquote>
+<p>Redis 快的核心不是“单线程”这三个字本身，而是它针对内存操作、小而快的命令和简单执行模型做了整体优化。</p>
+</blockquote>
+<h4 id="11-8-Redis-为什么不适合存特别大的-value？"><a href="#11-8-Redis-为什么不适合存特别大的-value？" class="headerlink" title="11.8 Redis 为什么不适合存特别大的 value？"></a>11.8 Redis 为什么不适合存特别大的 value？</h4><p>这对应的是面试里常说的 <code>BigKey</code> 问题。</p>
+<p>如果一个 key 对应的 value 特别大，会带来几类问题：</p>
+<ul>
+<li>网络传输慢</li>
+<li>命令阻塞时间变长</li>
+<li>删除、迁移、复制成本高</li>
+<li>容易影响其他请求延迟</li>
+</ul>
+<p>比如一个 <code>Hash</code>、<code>List</code>、<code>Set</code> 里塞了特别多成员，或者一个字符串直接存了几 MB 甚至更大，都会变成 BigKey。</p>
+<p>工程上通常会做：</p>
+<ul>
+<li>拆 key</li>
+<li>控制单 key 大小</li>
+<li>避免把超大对象整块塞进 Redis</li>
+</ul>
+<h4 id="11-9-什么是-HotKey？为什么麻烦？"><a href="#11-9-什么是-HotKey？为什么麻烦？" class="headerlink" title="11.9 什么是 HotKey？为什么麻烦？"></a>11.9 什么是 HotKey？为什么麻烦？</h4><p><code>HotKey</code> 指的是访问频率极高的 key。</p>
+<p>问题在于：</p>
+<ul>
+<li>即使 Redis 很快</li>
+<li>如果所有请求都疯狂打一个 key</li>
+<li>这个 key 所在节点仍然可能成为瓶颈</li>
+</ul>
+<p>典型场景：</p>
+<ul>
+<li>秒杀商品库存</li>
+<li>首页爆款商品详情</li>
+<li>超高热度排行榜</li>
+</ul>
+<p>常见处理思路：</p>
+<ul>
+<li>本地缓存再挡一层</li>
+<li>热点 key 拆分或分片</li>
+<li>对极热点请求做限流</li>
+</ul>
+<h4 id="11-10-ZSet-为什么适合做排行榜？"><a href="#11-10-ZSet-为什么适合做排行榜？" class="headerlink" title="11.10 ZSet 为什么适合做排行榜？"></a>11.10 ZSet 为什么适合做排行榜？</h4><p>因为 <code>ZSet</code> 兼顾了三件事：</p>
+<ul>
+<li>元素唯一</li>
+<li>可以按分数排序</li>
+<li>可以高效取 TopN、区间排名</li>
+</ul>
+<p>再往底层一点，<code>ZSet</code> 常见实现会用到<strong>跳表</strong>配合字典。<br> 你不用把底层细节背得太死，记住一句就够：</p>
+<blockquote>
+<p>ZSet 之所以适合排行榜，是因为它天然支持“去重 + 排序 + 区间查询”。</p>
+</blockquote>
+<h4 id="11-11-跳表是什么？为什么-Redis-不一定用红黑树？"><a href="#11-11-跳表是什么？为什么-Redis-不一定用红黑树？" class="headerlink" title="11.11 跳表是什么？为什么 Redis 不一定用红黑树？"></a>11.11 跳表是什么？为什么 Redis 不一定用红黑树？</h4><p>这是偏原理类的题。</p>
+<p>跳表可以理解成“给有序链表加了很多层快捷索引”，这样查找、插入、删除的效率就会提升。</p>
+<p>它的优点是：</p>
+<ul>
+<li>实现相对直观</li>
+<li>范围查找友好</li>
+<li>插入删除逻辑清晰</li>
+</ul>
+<p>所以在 Redis 这种需要有序集合、范围查询的场景里，跳表是一个很自然的选择。</p>
+<p>面试里不用展开证明复杂度，能说出“<strong>跳表适合有序范围查询，实现也比较工程友好</strong>”就够了。</p>
+<h4 id="11-12-哨兵和集群有什么区别？"><a href="#11-12-哨兵和集群有什么区别？" class="headerlink" title="11.12 哨兵和集群有什么区别？"></a>11.12 哨兵和集群有什么区别？</h4><p>这是高频概念题。</p>
+<p>二者解决的问题不一样：</p>
+<ul>
+<li><strong>哨兵（Sentinel）</strong>：核心是高可用，负责监控、告警、自动故障转移</li>
+<li><strong>集群（Cluster）</strong>：核心是分片，把数据分散到多个节点上，解决容量和吞吐扩展问题</li>
+</ul>
+<p>简单记：</p>
+<ul>
+<li>哨兵重点解决“主挂了怎么办”</li>
+<li>集群重点解决“单机放不下、扛不住怎么办”</li>
+</ul>
+<h4 id="11-13-Pipeline-是什么？适合什么场景？"><a href="#11-13-Pipeline-是什么？适合什么场景？" class="headerlink" title="11.13 Pipeline 是什么？适合什么场景？"></a>11.13 Pipeline 是什么？适合什么场景？</h4><p>如果客户端要连续发很多条命令，一条一条等响应，网络往返成本会比较高。<br> <code>Pipeline</code> 的思路是：<strong>一次发多条，批量收结果</strong>。</p>
+<p>它的核心价值是减少网络 RTT，不是把多条命令变成事务。</p>
+<p>所以要区分：</p>
+<ul>
+<li><code>Pipeline</code>：提高吞吐，减少网络往返</li>
+<li><code>Transaction</code>：控制一批命令的执行语义</li>
+</ul>
+<h4 id="11-14-布隆过滤器是干什么的？"><a href="#11-14-布隆过滤器是干什么的？" class="headerlink" title="11.14 布隆过滤器是干什么的？"></a>11.14 布隆过滤器是干什么的？</h4><p>它最常出现在“缓存穿透怎么处理”这个问题后面。</p>
+<p>布隆过滤器可以帮你快速判断：</p>
+<ul>
+<li><strong>某个元素一定不存在</strong></li>
+<li>或者<strong>某个元素可能存在</strong></li>
+</ul>
+<p>它的特点是：</p>
+<ul>
+<li>占用空间小</li>
+<li>判断速度快</li>
+<li>可能误判“存在”</li>
+<li>但不会把“存在的东西”误判成不存在</li>
+</ul>
+<p>所以它特别适合挡在 Redis 之前，先筛掉一批明显无效的查询请求。</p>
+<h4 id="11-15-一套适合面试结尾的总结模板"><a href="#11-15-一套适合面试结尾的总结模板" class="headerlink" title="11.15 一套适合面试结尾的总结模板"></a>11.15 一套适合面试结尾的总结模板</h4><p>如果面试官让你“简单总结一下 Redis”，可以按下面这个顺序说：</p>
+<ol>
+<li>Redis 是基于内存的键值型数据库，常用作缓存，也支持多种数据结构</li>
+<li>它快的核心原因是内存访问、简单命令模型、少锁竞争和高效 I&#x2F;O</li>
+<li>常见数据类型有 String、Hash、List、Set、ZSet，分别对应不同业务场景</li>
+<li>生产里最常见用途是缓存、计数器、排行榜、分布式锁、会话状态</li>
+<li>需要关注的问题包括缓存穿透&#x2F;击穿&#x2F;雪崩、持久化、主从复制、分片集群和一致性</li>
+</ol>
+<p>这样答的好处是：<strong>条理完整，能主动把面试官往你熟悉的话题上带。</strong></p>
+<h3 id="12-最后用一句人话总结-Redis"><a href="#12-最后用一句人话总结-Redis" class="headerlink" title="12. 最后用一句人话总结 Redis"></a>12. 最后用一句人话总结 Redis</h3><p>Redis 最值得记住的其实是它解决问题的方式：</p>
+<ul>
+<li>用内存换速度</li>
+<li>用简单数据结构换高性能</li>
+<li>用缓存和热点承接高并发流量</li>
+<li>用持久化、复制、集群补足可用性</li>
+</ul>
+<p>如果 MySQL 是“把账记对”，那么 Redis 更像“把访问扛住、把响应提上去”。</p>
+<p>这两者在现代后端系统里，往往不是二选一，而是一起上。</p>
+<hr>
+<p>原文：<a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/161743186">CSDN 作者 wsdjxhw</a></p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/my-blog/categories/redis/" class="category-chain-item">redis</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/my-blog/tags/redis/" class="print-no-link">#redis</a>
+      
+        <a href="/my-blog/tags/%E9%9D%A2%E8%AF%95/" class="print-no-link">#面试</a>
+      
+        <a href="/my-blog/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/" class="print-no-link">#数据库</a>
+      
+    </div>
+  
+</div>
+
+
+              
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/my-blog/posts/csdn-163913569/" title="基于QingLedger项目三级锁并发控制机制详解">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">基于QingLedger项目三级锁并发控制机制详解</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/my-blog/posts/csdn-160955704/" title="每日一题--脱离暴力枚举">
+                        <span class="hidden-mobile">每日一题--脱离暴力枚举</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+      <a href="/about/">橘子饼的小站</a> ·
+<a href="/atom.xml" type="application/atom+xml">RSS</a> ·
+<a href="https://github.com/wsdjxhw" target="_blank" rel="noopener noreferrer">GitHub</a>
+
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/my-blog/js/events.js" ></script>
+<script  src="/my-blog/js/plugins.js" ></script>
+
+
+
+
+
+  
+    <script  src="/my-blog/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/my-blog/js/local-search.js" ></script>
+
+
+
+
+  
+<script src="/my-blog/js/navbar-scroll.js"></script>
+<script src="/my-blog/js/theme-wave.js"></script>
+<script src="/my-blog/js/banner-slides.js"></script>
+<script src="/my-blog/js/banner-typewriter.js"></script>
+<script src="/my-blog/js/brand-hover-sound.js"></script>
+<script src="/my-blog/js/bilibili-embed.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/my-blog/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

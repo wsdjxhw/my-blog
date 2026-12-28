@@ -1,0 +1,1340 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/my-blog/images/brand-icon.svg">
+  <link rel="icon" href="/my-blog/images/brand-icon.svg">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#30243c">
+  <meta name="author" content="John Doe">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="Coze是由字节跳动出品,面向C端(也就是个人)的一款智能体开发平台,他的特点就是零代码或者低代码 能快速上手,插件丰富,工作流强大,免费使用(可以无限调用大模型),多渠道发布,我认为这对初学者是非常友好的,具备低门槛,高能力,广覆盖的特性 链接:https:&#x2F;&#x2F;www.coze.cn&#x2F;home  项目开发模块会显示我们已经开发的智能体 模板商店中有官方提供的免费模板,如果你意向的智能体功能与之相">
+<meta property="og:type" content="article">
+<meta property="og:title" content="快速入门Coze平台开发智能体">
+<meta property="og:url" content="https://wsdjxhw.github.io/my-blog/posts/csdn-160281178/index.html">
+<meta property="og:site_name" content="橘子饼的小站">
+<meta property="og:description" content="Coze是由字节跳动出品,面向C端(也就是个人)的一款智能体开发平台,他的特点就是零代码或者低代码 能快速上手,插件丰富,工作流强大,免费使用(可以无限调用大模型),多渠道发布,我认为这对初学者是非常友好的,具备低门槛,高能力,广覆盖的特性 链接:https:&#x2F;&#x2F;www.coze.cn&#x2F;home  项目开发模块会显示我们已经开发的智能体 模板商店中有官方提供的免费模板,如果你意向的智能体功能与之相">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wsdjxhw.github.io/my-blog/images/covers/newcomer.svg">
+<meta property="article:published_time" content="2026-04-18T07:48:22.000Z">
+<meta property="article:modified_time" content="2026-12-28T01:40:00.822Z">
+<meta property="article:author" content="John Doe">
+<meta property="article:tag" content="新人首发">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wsdjxhw.github.io/my-blog/images/covers/newcomer.svg">
+  
+  
+  
+  <title>快速入门Coze平台开发智能体 - 橘子饼的小站</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/my-blog/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/my-blog/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/my-blog/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/my-blog/css/community-nav.css">
+<link rel="stylesheet" href="/my-blog/css/custom.css">
+<link rel="stylesheet" href="/my-blog/css/theme-pink-ink.css?v=992f0067f04e">
+<link rel="stylesheet" href="/my-blog/css/bilibili-embed.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"wsdjxhw.github.io","root":"/my-blog/","version":"1.9.9","typing":{"enable":false,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#ef4878","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":false,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/my-blog/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/my-blog/js/utils.js" ></script>
+  <script  src="/my-blog/js/color-schema.js" ></script>
+  
+
+
+  
+    <script src="/my-blog/js/motion-settings.js"></script>
+    
+<link rel="stylesheet" href="/my-blog/css/motion-settings.css">
+
+  
+    
+      
+<link rel="stylesheet" href="/my-blog/css/post-reading.css">
+
+      <script defer src="/my-blog/js/post-reading.js"></script>
+    
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 42vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/my-blog/">
+      <strong>wsdjxhw</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/my-blog/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" target="_self" href="javascript:;" role="button"
+                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <i class="iconfont icon-category-fill"></i>
+                <span>文章</span>
+              </a>
+              <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/my-blog/archives/" target="_self">
+                    <i class="iconfont icon-archive-fill"></i>
+                    <span>归档</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/my-blog/tags/" target="_self">
+                    <i class="iconfont icon-tags-fill"></i>
+                    <span>标签</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/my-blog/categories/" target="_self">
+                    <i class="iconfont icon-category-fill"></i>
+                    <span>分类</span>
+                  </a>
+                
+              </div>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/my-blog/origin/" target="_self">
+                <i class="nav-community-icon nav-origin-icon"></i>
+                <span>起源之地</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/my-blog/projects/" target="_self">
+                <i class="nav-community-icon nav-projects-icon"></i>
+                <span>项目</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" target="_self" href="javascript:;" role="button"
+                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <i class="iconfont icon-love"></i>
+                <span>精神世界</span>
+              </a>
+              <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/my-blog/world/games/" target="_self">
+                    
+                    <span>游戏</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/my-blog/world/music/" target="_self">
+                    
+                    <span>音乐</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/my-blog/world/anime/" target="_self">
+                    
+                    <span>动漫</span>
+                  </a>
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/my-blog/world/books/" target="_self">
+                    
+                    <span>书架</span>
+                  </a>
+                
+              </div>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/my-blog/message/" target="_self">
+                <i class="nav-community-icon nav-message-icon"></i>
+                <span>留言板</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/my-blog/recommendations/" target="_self">
+                <i class="nav-community-icon nav-recommendations-icon"></i>
+                <span>开源项目推荐</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/my-blog/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/my-blog/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            
+            <div class="col-12 mobile-grid-group-header">
+              <i class="iconfont icon-category-fill"></i>
+              <span>文章</span>
+            </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/my-blog/archives/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-archive-fill"></i>
+                    <span>归档</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/my-blog/tags/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-tags-fill"></i>
+                    <span>标签</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/my-blog/categories/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-category-fill"></i>
+                    <span>分类</span>
+                  </div>
+                </a>
+              </div>
+            
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/my-blog/origin/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="nav-community-icon nav-origin-icon"></i>
+                  <span>起源之地</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/my-blog/projects/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="nav-community-icon nav-projects-icon"></i>
+                  <span>项目</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            
+            <div class="col-12 mobile-grid-group-header">
+              <i class="iconfont icon-love"></i>
+              <span>精神世界</span>
+            </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/my-blog/world/games/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>游戏</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/my-blog/world/music/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>音乐</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/my-blog/world/anime/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>动漫</span>
+                  </div>
+                </a>
+              </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/my-blog/world/books/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>书架</span>
+                  </div>
+                </a>
+              </div>
+            
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/my-blog/message/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="nav-community-icon nav-message-icon"></i>
+                  <span>留言板</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/my-blog/recommendations/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="nav-community-icon nav-recommendations-icon"></i>
+                  <span>开源项目推荐</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/my-blog/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner"
+     style="background: url('/my-blog/images/theme-banner.webp') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle">快速入门Coze平台开发智能体</span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-04-18 15:48" pubdate>
+          2026年4月18日 下午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          6.1k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          51 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+<div class="banner-sea" aria-hidden="true" hidden>
+  
+    <svg class="sea-wave sea-wave-far" viewBox="0 0 400 40" preserveAspectRatio="none">
+      <path d="M0 0 c20 0 30 24 50 24 s30-24 50-24 30 24 50 24 30-24 50-24 30 24 50 24 30-24 50-24 30 24 50 24 30-24 50-24 V40 H0Z"/>
+    </svg>
+  
+    <svg class="sea-wave sea-wave-middle" viewBox="0 0 400 40" preserveAspectRatio="none">
+      <path d="M0 0 c20 0 30 24 50 24 s30-24 50-24 30 24 50 24 30-24 50-24 30 24 50 24 30-24 50-24 30 24 50 24 30-24 50-24 V40 H0Z"/>
+    </svg>
+  
+    <svg class="sea-wave sea-wave-near" viewBox="0 0 400 40" preserveAspectRatio="none">
+      <path d="M0 0 c20 0 30 24 50 24 s30-24 50-24 30 24 50 24 30-24 50-24 30 24 50 24 30-24 50-24 30 24 50 24 30-24 50-24 V40 H0Z"/>
+    </svg>
+  
+  <svg class="sea-boat" viewBox="0 0 88 80" fill="none" stroke="#302039" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M42 63V6"/>
+    <path fill="#ffcb55" d="M42 6Q34 1 22 6L28 10 22 15Q33 10 42 14Z"/>
+    <path fill="#fff9eb" d="M37 18Q27 39 10 55L37 52Z"/>
+    <path fill="#ff86aa" d="M47 12Q68 27 76 55Q62 50 47 53Z"/>
+    <path fill="#ffeddf" stroke="none" d="M48.4 27Q58 30 64 35L69 43Q58 37 48.4 38Z"/>
+    <path fill="#fff4de" d="M9 59Q42 63 80 57L75 65H14Z"/>
+    <path fill="#ed527e" d="M13 64Q44 67 76 63Q70 74 61 77H27Q18 74 13 64Z"/>
+    <path d="M29 70h4m7 0h4m7 0h4" stroke="#fff4de"/>
+  </svg>
+</div>
+
+    
+  
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+<aside class="reading" aria-label="阅读进度和目录" hidden>
+  
+    <button class="reading-toggle" type="button" aria-label="文章目录" aria-controls="reading-nav" aria-expanded="false" hidden>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h8"/>
+      </svg>
+    </button>
+  
+  <div class="reading-bath" role="progressbar" aria-label="阅读进度" aria-valuenow="0">
+    <svg class="bath-tap" viewBox="0 0 96 56" fill="#bfeaf5" stroke="#332538" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <path d="M35 14h10v13H35z"/>
+      <path fill="#ff83a8" d="M36 7q4-6 9 0l9-2c8-1 9 13 0 12l-9-2q-5 5-9 0l-10 2c-8 1-8-13 0-12Z"/>
+      <path stroke="#ffe1e8" d="m27 9 5 1m18 0 4-1"/>
+      <path d="M9 24h22q9-7 18 0 11 3 8 21H39v-5q-6 1-10-3H9Z"/>
+      <path d="M11 33h19q6 5 13 1v8h13v3H39v-5q-6 1-10-3H11" fill="#79bbd3" stroke="none"/>
+      <path stroke="white" d="M16 28h15q9-7 17 0"/>
+      <rect x="5" y="18" width="9" height="26" rx="4"/>
+      <rect x="36" y="42" width="24" height="9" rx="4" fill="#e0f8ff"/>
+      <g stroke="#399ed7" stroke-width="2" fill="#d7f7ff">
+        <circle cx="71" cy="29" r="5"/><circle cx="80" cy="18" r="3"/>
+      </g>
+    </svg>
+    <div class="bath-pipe"><div class="bath-water"></div></div>
+    <svg class="bath-dog" viewBox="0 0 96 94" stroke="#332538" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#fff2d6" aria-hidden="true">
+      <ellipse cx="48" cy="88" rx="41" ry="5" stroke="none" fill="#37b2ec" opacity=".25"/>
+      <g class="bath-splash" fill="#72ddff" stroke="#168ccd" stroke-width="2">
+        <path d="M41 12Q13-22 10-9T41 12M55 12Q77-20 85-10T55 12"/>
+        <circle cx="3" cy="5" r="4"/><circle cx="94" cy="-2" r="3"/>
+        <circle cx="25" cy="-21" r="3"/><circle cx="68" cy="-22" r="4"/>
+      </g>
+      <path fill="#ffba65" d="M20 78v8q4 7 9 0l3-8m32 0 3 8q5 7 9 0v-8"/>
+      <g class="bath-pup">
+        <path fill="#d58a53" d="M28 22C17 14 6 29 8 40q2 12 18 3m42-21c11-8 22 7 20 18q-2 12-18 3"/>
+        <path d="M18 41C18 22 29 14 43 14l-2-5q7 0 11 5l5-4v5c12 2 21 13 21 26 0 16-11 20-30 20S18 57 18 41Z"/>
+        <path fill="#ffc172" stroke="none" d="M23 29q4-10 18-12 5 7-2 15-10 10-15 5-2-2-1-8"/>
+        <g class="bath-mud" fill="#805036" stroke="none">
+          <path d="M20 33Q22 17 41 15q11 3 7 9t-9 0q-5-3-7 5t-12 4M60 28q-5-6 2-10 12 5 13 19-6 4-8-5-1-5-7-4M21 43q9-2 11 4t6 3q8 2 3 8-18 0-20-15"/>
+          <circle cx="54" cy="24" r="3"/><circle cx="37" cy="29" r="2"/><circle cx="69" cy="47" r="3"/>
+          <path fill="none" stroke="#95654a" d="M11 14q-5-4 0-8m71 10q5-4 1-9"/>
+        </g>
+        <g class="bath-before" fill="#332538">
+          <circle cx="34" cy="37" r="2"/><circle cx="62" cy="37" r="2"/>
+          <path d="m29 31 5-2m33 2-5-2M44 49q4-4 8 0" fill="none"/>
+        </g>
+        <g class="bath-after">
+          <path fill="none" d="M30 37q4-7 8 0m20 0q4-7 8 0"/>
+          <path stroke="#ff96a0" stroke-width="5" d="M28 43h5m30 0h5"/>
+          <path fill="#ff83a8" d="M43 46q0 12 5 12t5-12"/>
+          <path d="M39 45q5 5 9-1 4 6 9 1"/>
+        </g>
+        <path fill="#332538" d="M45 40q3-2 6 0l-3 3Z"/>
+      </g>
+      <path fill="#71d3f9" d="M10 59h76q-2 25-22 25H32Q12 84 10 59Z"/>
+      <path stroke="#d7faff" stroke-width="4" d="M20 69q3 8 13 8h7"/>
+      <rect x="5" y="54" width="86" height="10" rx="5" fill="#d8f6ff"/>
+      <path d="M21 58q-1-9 8-9t8 9q-1 5-8 5t-8-5Zm38 0q-1-9 8-9t8 9q-1 5-8 5t-8-5Z"/>
+      <g class="bath-after">
+        <path fill="#e5faff" d="M29 19q-4-9 6-10 4-12 15-5 10-4 13 6 7 2 4 9-6 4-13 0-8 6-15 0-6 4-10 0ZM6 58q-5-8 3-11 5-8 12 0 6 1 4 8-7 9-19 3Zm63 1q-2-7 5-8 5-10 13-3 9 5 2 12-10 5-20-1Z"/>
+        <g class="bath-stars" fill="#ffdf65" stroke-width="2">
+          <path d="m15 3 3 8 7 3-7 3-3 8-3-8-7-3 7-3Zm65 0 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/>
+          <circle cx="90" cy="27" r="3" fill="#e5faff"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+  
+    <nav id="reading-nav" aria-label="文章目录" hidden>
+      <div class="reading-scroll">
+        <div class="reading-tree">
+          <svg class="reading-route" aria-hidden="true">
+            <path id="water-course"/>
+            <use href="#water-course" class="reading-flow"/>
+            <use href="#water-course" class="reading-glint"/>
+            <mask id="water-filled" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
+              <use href="#water-course" stroke="white" stroke-width="5"/>
+            </mask>
+            <use href="#water-course" class="reading-ripples" mask="url(#water-filled)"/>
+          </svg>
+          <svg class="reading-drop" viewBox="0 0 20 25" aria-hidden="true">
+            <path d="M10 1C8 8 2 10 2 16a8 8 0 0 0 16 0c0-6-6-8-8-15Z" fill="#41c7ff" stroke="#0985d3" stroke-width="1.5"/>
+            <path d="M5 18q-1-3 2-6" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M6 21q7 1 10-6-1 10-10 6" fill="#039af0"/>
+          </svg>
+          <div class="reading-head">
+            <a class="reading-name" href="#board" title="回到文章开头">快速入门Coze平台开发智能体</a>
+            <button class="reading-level" type="button" aria-label="定位当前章节" title="定位当前章节">
+              <svg viewBox="0 0 48 56" aria-hidden="true">
+                <path d="M0 5Q6-1 16 4T32 4T48 4V56H0Z"/>
+              </svg>
+              <span>0%</span>
+            </button>
+          </div>
+          <ol></ol>
+        </div>
+      </div>
+    </nav>
+  
+</aside>
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">快速入门Coze平台开发智能体</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h4 id=""><a href="#" class="headerlink" title=""></a></h4><p>Coze是由字节跳动出品,面向C端(也就是个人)的一款智能体开发平台,他的特点就是零代码或者低代码</p>
+<p>能快速上手,插件丰富,工作流强大,免费使用(可以无限调用大模型),多渠道发布,我认为这对初学者是非常友好的,具备低门槛,高能力,广覆盖的特性</p>
+<p>链接:<a target="_blank" rel="noopener" href="https://www.coze.cn/home">https://www.coze.cn/home</a></p>
+<p><img src="/my-blog/images/csdn/13e0ea6924996e919a40b3a7.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>项目开发模块会显示我们已经开发的智能体</p>
+<p>模板商店中有官方提供的免费模板,如果你意向的智能体功能与之相似,就可以直接复刻</p>
+<p>搭建步骤:</p>
+<ol>
+<li>让agent听懂人话</li>
+</ol>
+<p>重点:实现提示词工程</p>
+<ol>
+<li>让agent变得专业:</li>
+</ol>
+<p>重点:实现RAG应用</p>
+<ol>
+<li>让agent做事</li>
+</ol>
+<p>重点:实现插件制作</p>
+<ol>
+<li>让agent工作</li>
+</ol>
+<p>重点:实现工作流的编排</p>
+<ol>
+<li>让agent应用</li>
+</ol>
+<h2 id="一-让agent听懂人话—掌握提示词设计的核心技巧"><a href="#一-让agent听懂人话—掌握提示词设计的核心技巧" class="headerlink" title="一.让agent听懂人话—掌握提示词设计的核心技巧"></a><strong><strong><strong>一.让agent听懂人话—掌握提示词设计的核心技巧</strong></strong></strong></h2><h3 id="1-什么是Prompt提示词"><a href="#1-什么是Prompt提示词" class="headerlink" title="(1)什么是Prompt提示词?"></a><strong><strong><strong>(1)什么是Prompt提示词?</strong></strong></strong></h3><p>是开发者赋予agent的身份,能力和行为规范,他决定了agent的响应质量和风格</p>
+<p>提示词帮助用户控制语言模型输出,生成适合的特定需求</p>
+<p>提示词调整提供了对模型行为的直观控制,但对提示的确切措辞和设计敏感,因此需要精心定制的准则以实现期望</p>
+<p>提示词两大分类:</p>
+<p>提示词可以分为系统提示词和用户提示词,顾名思义,系统提示词一般是由开发者自己设置好的一个ai的人设,用户提示词就是用户在对话框中提出的具体指令</p>
+<p>前者是大模型的角色定位和回复逻辑,并且回持续影响整个会话</p>
+<p>后者是用户对话框输入,用于指导模型执行特殊任务</p>
+<h3 id="2-如何设计提示词"><a href="#2-如何设计提示词" class="headerlink" title="(2)如何设计提示词"></a><strong><strong><strong>(2)如何设计提示词</strong></strong></strong></h3><p>四个关键要素</p>
+<ol>
+<li>角色定位:明确agent的身份,建立专业形象</li>
+<li>技能描述:清晰的目标,让agent知道做什么</li>
+<li>输出格式:结构化回复要求,确保输出规范</li>
+<li>约束条件:限制不当行为,保证安全合规</li>
+</ol>
+<h3 id="3-Prompt在Coze中的应用"><a href="#3-Prompt在Coze中的应用" class="headerlink" title="(3)Prompt在Coze中的应用"></a><strong><strong><strong>(3)Prompt在Coze中的应用</strong></strong></strong></h3><p>Coze目前支持的提示词设计方法:直接编写,使用模板,通过ai自动生成</p>
+<p>常用方法是,自己编写提示词+AI调优</p>
+<p>案例演示:</p>
+<p><img src="/my-blog/images/csdn/bb6a413f065fa4e59f39db64.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>点击创建按钮,会弹出如上界面,我们可以为智能体取名并且写介绍,一般会创建在我们的个人工作空间,最底下的图标,我们可以自己上传,也可以让ai帮我们生成,全部确认完毕后,点击确认</p>
+<p><img src="/my-blog/images/csdn/0447251662e33cdd0a1ed1e2.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>进入该界面,我们可以点击头像旁边的编辑去编辑前面设置的信息,也可以更改智能体的模式,是单agent还是多agent</p>
+<p>最左边是我们写系统提示词的地方,中间模型选择默认的豆包1.8,最右边的就是我们测试的一个地方</p>
+<p><img src="/my-blog/images/csdn/14eaa7b3665e75b16d4bc8ff.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>我们可以发现,即使我们没有做任何配置,他也能进行一些基础的问答,他的核心就是底层的大模型</p>
+<p><img src="/my-blog/images/csdn/33b22e63632152077e77d04a.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>在进行系统提示词的设定后,智能体就会按照我们设定的人设进行回答</p>
+<p><img src="/my-blog/images/csdn/92aaa03bec4a6595be716a65.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>这个灯泡图案的按钮是提示词库,相当于给了你一个模板</p>
+<p><img src="/my-blog/images/csdn/4eff81079221b7fe442e4028.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>我们可以在其中进行一些比较规范的填写</p>
+<p>右边的提示词对比,我们可以给出两种提示词,然后进行对话,让我们自己判断哪个提示词更优</p>
+<p>最右边的这个星星就是最重要的ai优化功能,对我们原本的提示词进行优化</p>
+<p><img src="/my-blog/images/csdn/1d8525c25f6e80f1f3f40741.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>可以看到ai对我们原本的提示词进行了一个全方面的拓展和改进</p>
+<p><img src="/my-blog/images/csdn/dd53908a56f41a8e6172114d.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<h2 id="二-让agent更加专业-–掌握知识库和RAG技术"><a href="#二-让agent更加专业-–掌握知识库和RAG技术" class="headerlink" title="二.让agent更加专业 –掌握知识库和RAG技术"></a><strong><strong><strong>二.让agent更加专业 –掌握知识库和RAG技术</strong></strong></strong></h2><h3 id="1-什么是RAG"><a href="#1-什么是RAG" class="headerlink" title="(1)什么是RAG"></a><strong><strong><strong>(1)什么是RAG</strong></strong></strong></h3><p>全称:Retrieval-Augmented Generation 检索增强技术</p>
+<p>RAG是一种结合知识检索和语言生成的人工智能技术,主要用于解决大语言模型幻觉问题</p>
+<p>在没有RAG时,我们处理问题就是直接将问题丢给大模型,得到结果</p>
+<p>但是有了RAG之后,第一步是先将用户的问题和知识库进行相关性检索,检索出和问题相关的上下文</p>
+<p>随后将问题和上下文进行一个融合拼接,再得到一个结果喂给大模型,最后得到结果</p>
+<p><img src="/my-blog/images/csdn/93c012593ee1b2dcee656e0f.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<h3 id="2-如何构建RAG知识库"><a href="#2-如何构建RAG知识库" class="headerlink" title="(2)如何构建RAG知识库"></a><strong><strong><strong>(2)如何构建RAG知识库</strong></strong></strong></h3><ol>
+<li>文档准备</li>
+</ol>
+<p>支持纯文字类型,表格或者照片</p>
+<p>给定的文档建议进行一些预处理,比如清理无关内容,按照主题分类整理,文件命名规范(含关键信息)</p>
+<ol>
+<li>文档切片</li>
+</ol>
+<p>切片,是为了适应大语言模型的上下文长度限制,并提升检索的精确度和效率</p>
+<p>切分一般有三种方式</p>
+<p>按字符数切分,按符号切分,按语义切分</p>
+<p>我们一般选择按照符号和字符长度一起切分,尽量选择合适的长度,因为长度太小,会导致上下文不完整,检索不准,如果长度太长,又会导致无关信息过多,干扰判断</p>
+<ol>
+<li>文档向量化</li>
+</ol>
+<p>将切分后的文本进行向量数字化,便于计算问题和文档相似性</p>
+<p>传统的匹配关键字很容易出现找不到答案的情况,但是RAG检索不会</p>
+<p>假设你有这些文档：</p>
+<p>文档A：Java是一门面向对象的编程语言</p>
+<p>文档B：Python适合做数据分析和AI</p>
+<p>文档C：Redis是一种高性能缓存数据库</p>
+<p>你问：我想学AI，用什么语言好？</p>
+<p>传统搜索：找不到（没有文档包含AI或语言）</p>
+<p>向量搜索：</p>
+<p>你的问题向量化后，会和文档B的向量靠得很近</p>
+<p>因为AI和Python在语义空间里是关联的</p>
+<p>系统检索到文档B，然后大模型基于它回答：Python适合做AI…</p>
+<p>简单来说,他会把你的问题以及知识库中文档全部转换成一组向量,两组向量的距离越近,语义就越相近,他的实现是通过嵌入模型（Embedding Model）</p>
+<p>比如</p>
+<p>苹果 → [0.23, -0.45, 0.67, 0.12, …]（几百维的向量）</p>
+<p>香蕉 → [0.21, -0.43, 0.70, 0.08, …]（很接近）</p>
+<p>汽车 → [-0.52, 0.89, -0.12, 0.67, …]（差很远）</p>
+<p>这个嵌入模型是怎么工作的呢?</p>
+<p>他会先从海量的文本中训练,比如他读了很多篇文章,发现</p>
+<p>苹果经常和水果、好吃、甜一起出现</p>
+<p>苹果也经常和手机、乔布斯、库克一起出现</p>
+<p>模型就会学到：这些词之间有某种关联。</p>
+<p>结果：把这些关联编码成向量</p>
+<p>语义相似的词&#x2F;句子，向量就会靠近。</p>
+<p>查阅ai目前有以下这些常见的模型</p>
+<p><img src="/my-blog/images/csdn/f4bdef3ec58ffd87aa2afd7c.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>如果我们要用bge-large-zh模型</p>
+<p>在python中的代码格式简单来说是这样:</p>
+<p>from sentence_transformers import SentenceTransformer</p>
+<p>model &#x3D; SentenceTransformer(‘BAAI&#x2F;bge-large-zh’)</p>
+<p>text &#x3D; “我喜欢吃苹果”</p>
+<p>vector &#x3D; model.encode(text)</p>
+<p>print(vector)</p>
+<p>他会输出一个1024维度的向量</p>
+<p>不同的模型输出的向量维度也不同,维度越高,语义信息就越丰富,同样的计算成本也会提高</p>
+<p>那他会怎么去衡量相似度呢?</p>
+<p>最常用的就是余弦相似度:相似度 &#x3D; cos(向量A, 向量B)</p>
+<p>范围：-1 到 1</p>
+<p>1：完全相同</p>
+<p>0：不相关</p>
+<p>-1：完全相反</p>
+<p>实际用的时候，值越接近1，说明越相似。</p>
+<p>举个例子就是</p>
+<p><img src="/my-blog/images/csdn/30c2424cf817cff835690fd6.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>他的相似图大概如下:</p>
+<p><img src="/my-blog/images/csdn/980de419f8085d31f9a6517f.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>综上,我们就指导了,向量化的作用就是进行语义理解,相似度计算,以及快速检索</p>
+<h3 id="3-RAG构建实战操作"><a href="#3-RAG构建实战操作" class="headerlink" title="(3)RAG构建实战操作"></a><strong><strong><strong>(3)RAG构建实战操作</strong></strong></strong></h3><ol>
+<li>创建知识库</li>
+</ol>
+<p><img src="/my-blog/images/csdn/59490b547fae203b0a7d9519.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>有时候第四第五步是一体执行</p>
+<ol>
+<li>让智能体应用知识库</li>
+</ol>
+<p>先进入智能体,随后构建提示词,选择知识库,最后通过调试,验证结果</p>
+<p>一个智能体是可以关联多个知识库的,设置优先级可以控制检索的顺序</p>
+<h2 id="三-让agent做事—掌握Function-Calling与插件技术"><a href="#三-让agent做事—掌握Function-Calling与插件技术" class="headerlink" title="三.让agent做事—掌握Function Calling与插件技术"></a><strong><strong><strong>三.让agent做事—掌握Function Calling与插件技术</strong></strong></strong></h2><p>让大模型不再只会回答,而是可以执行任务</p>
+<h3 id="1-什么是Funcation-Calling-函数调用"><a href="#1-什么是Funcation-Calling-函数调用" class="headerlink" title="(1)什么是Funcation Calling(函数调用)"></a><strong><strong><strong>(1)什么是Funcation Calling(函数调用)</strong></strong></strong></h3><p>该功能是指在语言模型中集成外部功能或API的调用能力,这意味着模型可以在生成文本的过程中调用外部函数或服务,获取额外的数据或执行特定的任务</p>
+<p><img src="/my-blog/images/csdn/8aa620ad3361de9d5805006e.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p><img src="/my-blog/images/csdn/e489b8548e62b7e1b9d1ac54.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>这个功能解决了大模型信息实时性以及数据局限性的问题,因为大模型训练的数据集无法包含最新的信息也无法覆盖所有领域,通过这个功能,模型就可以实时获取最新数据,提供更加时效的服务并获取特定领域的详细信息</p>
+<h3 id="2-Funcation-Calling工作原理"><a href="#2-Funcation-Calling工作原理" class="headerlink" title="(2)Funcation Calling工作原理"></a><strong><strong><strong>(2)Funcation Calling工作原理</strong></strong></strong></h3><p>当没有函数调用功能的时候,我们调用大模型构建ai应用非常的简单</p>
+<p><img src="/my-blog/images/csdn/326a5ec269c15eba63531ac0.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>用户发送请求给到服务-&gt;服务将提示词给到大模型-&gt;重复执行</p>
+<p>上述图片我们可以看到,如果知识库中没有对应的信息,我们就无法得到想要的答案</p>
+<p>有了函数调用之后:</p>
+<p><img src="/my-blog/images/csdn/83c3bd96cda56a9dbb0e0873.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>发送请求给到我们的服务-&gt;我们的服务将提示词以及可用的工具给到大模型,大模型呢就会根据提示词来判断是否需要用到工具,随后发送请求给到服务,说我要调用这个工具,服务就去执行对应的函数,再将结果返回给大模型,大模型将提示词与得到的数据进行连贯的文本响应,将答案返回,这就是之前实操过的天气助手,他底层的沟通就是通过MCP协议</p>
+<p>文本连贯性响应就是让输出保持一致性和逻辑性</p>
+<p>总结就是大模型的Function call本身不会调用函数,只返回函数的参数,开发者利用模型输出的参数在后台调用函数</p>
+<h3 id="2-Coze中如何应用Funcation-Calling"><a href="#2-Coze中如何应用Funcation-Calling" class="headerlink" title="(2)Coze中如何应用Funcation Calling"></a><strong><strong><strong>(2)Coze中如何应用Funcation Calling</strong></strong></strong></h3><p>在Coze中,函数调用被包装成了插件,一个插件就是一个工具集,包含一个或者多个工具,每个工具&#x3D;一个可调用的API</p>
+<p>说到插件,我想推荐一下Claude code 的头脑风暴插件</p>
+<p>直接去到github中搜索superpower,第一个就是,里面有详细的安装教程,这个插件启动就在cc提示词直接说就行,他会通过商议以及给方案的模式不断引导对话者,我个人用下来还是不错的,在进行架构设计这样的工作很好用</p>
+<p>回到正题</p>
+<p>Coze插件生态较为完善</p>
+<p>有官方插件,第三方插件,也可自定义插件,里面有免费也有付费,我们可用自定义集成所有我们想要的API</p>
+<p><img src="/my-blog/images/csdn/f240d4461e097e39c5184230.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>我们进行一个简单的案例</p>
+<p>业务需求是AI旅行规划助手</p>
+<p><img src="/my-blog/images/csdn/9e36959e54cdf3128d7941dd.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>流程图如上</p>
+<p>随后我们创建智能体,流程不变</p>
+<p><img src="/my-blog/images/csdn/880cb10067e65d55c8ecfde0.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>可以看到,一个初始的小助手,只能依赖大模型本身来进行回答,他并没有给我们每天具体的天气</p>
+<p>接下来我们对他进行优化</p>
+<p>首先是提示词部分</p>
+<p><img src="/my-blog/images/csdn/749d7cb9b0d86639f68e21bc.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>现在,我们在系统提示词中就告诉了他要用什么工具去进行搜索,那么现在我们还没有这些插件,我们去进行添加</p>
+<p>这里不一一演示</p>
+<p>名称如下</p>
+<p>联网问答：search_url</p>
+<p>高德地图：Search_around</p>
+<p>墨迹天气：DayWeather</p>
+<p>简易计算器：calculate</p>
+<p>想要搞来玩的同学可以参考</p>
+<p>添加完毕</p>
+<p>最后对提示词做一点小改动</p>
+<p><img src="/my-blog/images/csdn/b49853e2137373f54a072b6e.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>再要调用的api位置输入一个大括号,然后会弹出现有插件,我们选择需要的就可以</p>
+<p><img src="/my-blog/images/csdn/8e806b5fd0840cd2b71e8f38.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>可以看到,通过插件以及系统提示词的完善,现在智能体已经能够输出我们想要的答案</p>
+<h3 id="3-自定义插件"><a href="#3-自定义插件" class="headerlink" title="(3)自定义插件"></a><strong><strong><strong>(3)自定义插件</strong></strong></strong></h3><p>什么时候我们要自定义插件?</p>
+<p>官方插件没有想要的功能</p>
+<p>付费插件费用太贵</p>
+<p>感觉自己做的比外面的好,总之肯定会有场景需要</p>
+<p>具体步骤:</p>
+<p>进入资源库 -&gt; 新建插件(插件命名-&gt;IDE Python插件) -&gt; 元数据操作(定义输入参数-&gt;定义输出参数) -&gt; 代码编写 -&gt;测试代码 -&gt; 发布插件</p>
+<p>实战演练:</p>
+<p>目标:开发天气查询助手</p>
+<p>具体设置如下</p>
+<p><img src="/my-blog/images/csdn/96b16cca6c02e00fe0db3573.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>确认后进入界面</p>
+<p><img src="/my-blog/images/csdn/6f4a6b5e321b4f9199861a0c.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>随后我们进行工具创建</p>
+<p><img src="/my-blog/images/csdn/04d6b5b1e2e9f98095c570a4.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>他会有几行默认的要求</p>
+<p>大概就是每个工具都需要有handler函数,要在元数据中声明函数输入和输出</p>
+<p>我们具体的实现可以用千问阿豆包这样的大模型,或者直接叫cc生成对应的功能代码</p>
+<p>需要注意的是生成代码之后,我们需要手动去添加对应的依赖包</p>
+<p><img src="/my-blog/images/csdn/c7bc81ede7c165bbf28b13e6.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>对输入和输出进行声明</p>
+<p>随后我们对功能进行测试</p>
+<p><img src="/my-blog/images/csdn/efb2482ee7acbc39e7e91cf4.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>可以看到非常完美没有问题,星期四是测试当天的日期</p>
+<p>这个源码只有北京和天津的数据,如果需要别的地区需要自主添加</p>
+<p>好的测试通过我们就发布</p>
+<p>随后再创建一个智能体来调用一下</p>
+<p><img src="/my-blog/images/csdn/c2923cbc7c019e7930dd4b56.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>首先可以看到没有插件的智能体无法查询</p>
+<p><img src="/my-blog/images/csdn/edba046fbe8915d7cbb44a11.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>安装插件之后,智能体就成功调用了并返回了结果</p>
+<p><img src="/my-blog/images/csdn/83001e6023cd33f502857047.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<h2 id="四-让agent做复杂的事情—掌握工作流的设计与编排"><a href="#四-让agent做复杂的事情—掌握工作流的设计与编排" class="headerlink" title="四.让agent做复杂的事情—掌握工作流的设计与编排"></a><strong><strong><strong>四.让agent做复杂的事情—掌握工作流的设计与编排</strong></strong></strong></h2><h3 id="1-什么是工作流"><a href="#1-什么是工作流" class="headerlink" title="(1)什么是工作流"></a><strong><strong><strong>(1)什么是工作流</strong></strong></strong></h3><p>将一个复杂的任务分解成一系列可管理的,按顺序或按条件执行的步骤,并通过图形化界面将这些步骤连接起来,有两种形式:对话流和工作流</p>
+<p>节点是工作流的核心组件,每个节点是一个具有特定功能的独立组件,负责处理数据,执行任务</p>
+<p>不同的节点有不同的功能,比如流程控制,能力调用,数据处理等等</p>
+<p>我们就是要将这些不同功能的节点连接起来,从而精确的控制数据流向和任务执行顺序.实现复杂的业务逻辑</p>
+<p>工作流常见的四种形式:</p>
+<ol>
+<li>多步骤任务</li>
+</ol>
+<p>特征：需要按顺序执行多个操作</p>
+<p>案例：生成行业分析报告</p>
+<p>步骤：搜索资料、提取信息、整理成文、格式化输出</p>
+<ol>
+<li>条件分支</li>
+</ol>
+<p>特征：根据不同情况走不同路径</p>
+<p>案例：智能客服分流</p>
+<p>步骤：判断问题类型、选择处理方式、返回结果</p>
+<ol>
+<li>批量处理</li>
+</ol>
+<p>特征：对多个对象执行相同操作</p>
+<p>案例：批量生成图片</p>
+<p>步骤：读取提示词列表、逐个生成图片、汇总输出</p>
+<ol>
+<li>数据转换</li>
+</ol>
+<p>特征：多环节的数据清洗与加工</p>
+<p>案例：表格数据分析</p>
+<p>步骤：读取数据、清洗格式、计算统计、可视化呈现</p>
+<h3 id="2-创建工作流的标准流程"><a href="#2-创建工作流的标准流程" class="headerlink" title="(2)创建工作流的标准流程"></a><strong><strong><strong>(2)创建工作流的标准流程</strong></strong></strong></h3><p>Step 1：创建工作流</p>
+<p>操作路径：资源库 → +资源 → 工作流</p>
+<p>设置内容：</p>
+<p>工作流名称（清晰明确）</p>
+<p>功能描述（帮助AI理解）</p>
+<p>Step 2：编排工作流</p>
+<p>核心操作：</p>
+<p>在可视化画布中添加节点</p>
+<p>连接节点形成数据流</p>
+<p>配置每个节点的输入输出参数</p>
+<p>设置内容：</p>
+<p>开始节点 → LLM节点 → 插件节点 → 结束节点</p>
+<p>Step 3：测试并发布</p>
+<p>测试方法：点击测试按钮 → 输入测试数据 → 检查节点状态</p>
+<p>发布流程：</p>
+<p>测试通过后点击发布</p>
+<p>发布后其他用户可以使用该工作流</p>
+<h3 id="3-电商答疑助手-对话流"><a href="#3-电商答疑助手-对话流" class="headerlink" title="(3)电商答疑助手(对话流)"></a><strong><strong><strong>(3)电商答疑助手(对话流)</strong></strong></strong></h3><p>核心功能设计:</p>
+<ol>
+<li>智能意图识别</li>
+<li>知识库智能检索:</li>
+</ol>
+<p>命中相关内容-&gt;基于内容回答</p>
+<p>未命中相关内容-&gt;基于通用知识回答</p>
+<p>工作流程:</p>
+<p><img src="/my-blog/images/csdn/98f294ec37d4f5d018a54a72.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>接下来开始进行创建,流程还是和之前一样</p>
+<p>可以看到这个智能体我们选择了对话流的模式,界面与之前有所不同</p>
+<p><img src="/my-blog/images/csdn/f1dc5e8660e6890b999f3848.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>未配置对话流他是无法工作的</p>
+<p><img src="/my-blog/images/csdn/7b0f1b005def2317fd2288d6.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>我们选择创建对话流</p>
+<p><img src="/my-blog/images/csdn/d6a96a7ce9d6450a25dcb4e3.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p><img src="/my-blog/images/csdn/33ab24fe51aff72b8f292894.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>之后我们进入这个界面,可以看到默认就有两个节点</p>
+<p>开始节点中有用户输入和对话名称,这个不是重要的,重要的是我们的意图识别,作为一个客服,用户无非就三种常见需求,打招呼,找人工,问问题</p>
+<p>他问问题时,我们才去进行RAG检索</p>
+<p>那怎么去做这个意图识别呢</p>
+<p>我们就需要去添加插件节点,其中的主要插件由我们自己定义</p>
+<p>我们将鼠标放在下方添加节点,选择插件,然后创建插件,他会进入到我们的资源库,我们创建插件的流程与之前一样</p>
+<p><img src="/my-blog/images/csdn/071f116dec598c7965a92fa0.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>注意元数据的部分要定义好</p>
+<p><img src="/my-blog/images/csdn/2a611d88e9d1445a9971aa93.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>随后将代码进行测试,其实这种意图识别我们利用大模型来做会好一些,不过这也只是为了熟悉流程,我们测试完毕之后就可以发布,对应的代码我会一并发在群里</p>
+<p><img src="/my-blog/images/csdn/fbbc7e7046b68b1a4411ba56.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>接下来将插件添加,我们在拖拉拽操作之后呢,要对意图识别节点的输入进行一个定义,选择的是开始节点的用户输入部分,同样的结束节点也需要定义,定义为识别的回复结果部分</p>
+<p><img src="/my-blog/images/csdn/90f068c0980761d2aa645bad.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>添加完毕后,我们试运行</p>
+<p><img src="/my-blog/images/csdn/9d3fb86c821e5493f48bbc52.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>可以看到,这个对话流已经建好了</p>
+<p>接下来我们进行知识库的构建,去实现RAG检索</p>
+<p>根据前面所说,我们的意图识别可能会有三种结果,所有我们要添加一个选择器节点,去分析是否需要进行RAG检索</p>
+<p><img src="/my-blog/images/csdn/b4de691506c51c0da8911bc0.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>同样的,选择器的输入也需要定义,我们是判断问题的类型,类型的名称要与插件中定义的一致</p>
+<p>接下来我们先添加一个知识库检索节点,再去创建我们对应的知识库</p>
+<p><img src="/my-blog/images/csdn/83dc237ce2f9a92bacea25ed.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>注意这里要选择的输入是原始问题</p>
+<p>接下来创建知识库</p>
+<p><img src="/my-blog/images/csdn/847af3109e9eb39e1c51903e.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>选择表格形式</p>
+<p>导入完之后,我们需要勾选一下question这个部分的内容,这个勾选是用于与用户问题检索的</p>
+<p><img src="/my-blog/images/csdn/2c0ad5653a33fe34ee77665e.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>随后下一步,等待数据处理完毕</p>
+<p><img src="/my-blog/images/csdn/3f3daea59539ef6af5f5ae28.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>这样我们就基本完成,下一步就是需要一个大模型来处理我们的信息最后输出,但是给大模型处理前呢,我们还需要进行一个判断,那就是知识库能不能检索出答案,如果可以就将问题和上下文一起给大模型</p>
+<p>如果不能,直接把问题丢给大模型,那么这里就又需要一个选择器</p>
+<p><img src="/my-blog/images/csdn/00b1dd7beb69776f0ded7651.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>随后对模型进行处理,确定输入以及系统提示词,还有用户提示词</p>
+<p>最后改变一下结束节点的输出变量</p>
+<p><img src="/my-blog/images/csdn/cc88323c155e960015b0ef77.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>把所有回答都进行设置</p>
+<p>现在,整个跨境电商助手的对话流agent已经基本完成</p>
+<p>整体预览:</p>
+<p><img src="/my-blog/images/csdn/4d128d9d98a94637851fc11b.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>效果演示:</p>
+<p><img src="/my-blog/images/csdn/fa74d8d104e41b9e73c9a8bf.png" srcset="/my-blog/img/loading.gif" lazyload></p>
+<p>最后我们发布,再添加到我们的智能体中</p>
+<p>到此,Coze平台大部分功能已经学习完毕</p>
+<p>第一次写博客,如有不足欢迎指正</p>
+<hr>
+<p>原文：<a target="_blank" rel="noopener" href="https://blog.csdn.net/wsdjxhw/article/details/160281178">CSDN 作者 wsdjxhw</a></p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/my-blog/categories/%E6%96%B0%E4%BA%BA%E9%A6%96%E5%8F%91/" class="category-chain-item">新人首发</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/my-blog/tags/%E6%96%B0%E4%BA%BA%E9%A6%96%E5%8F%91/" class="print-no-link">#新人首发</a>
+      
+    </div>
+  
+</div>
+
+
+              
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/my-blog/posts/csdn-160509856/" title="EpidemlQs学习及Coze简单复现">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">EpidemlQs学习及Coze简单复现</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+      <a href="/about/">橘子饼的小站</a> ·
+<a href="/atom.xml" type="application/atom+xml">RSS</a> ·
+<a href="https://github.com/wsdjxhw" target="_blank" rel="noopener noreferrer">GitHub</a>
+
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/my-blog/js/events.js" ></script>
+<script  src="/my-blog/js/plugins.js" ></script>
+
+
+
+
+
+  
+    <script  src="/my-blog/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/my-blog/js/local-search.js" ></script>
+
+
+
+
+  
+<script src="/my-blog/js/navbar-scroll.js"></script>
+<script src="/my-blog/js/theme-wave.js"></script>
+<script src="/my-blog/js/banner-slides.js"></script>
+<script src="/my-blog/js/banner-typewriter.js"></script>
+<script src="/my-blog/js/brand-hover-sound.js"></script>
+<script src="/my-blog/js/bilibili-embed.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/my-blog/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

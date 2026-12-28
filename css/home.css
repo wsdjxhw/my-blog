@@ -1,0 +1,430 @@
+/* 海风画册。仅首页第一页加载，背景色与横幅近浪相接。 */
+body:has(.home-digest) {
+  --board-bg-color: light-dark(#faf4e9, #241f2c);
+}
+
+main:has(.home-digest) {
+  background-image: radial-gradient(light-dark(#745d4e1c, #faeac411) .75px, transparent .9px);
+  background-size: 6px 6px;
+}
+
+.home-digest {
+  --journal: light-dark(#203c4b, #f5e9d6);
+  --copy: light-dark(#415262, #ddd4d5);
+  --paper: light-dark(#fffdf4, #332d3e);
+  --sepia: light-dark(#a44633, #ffb397);
+  --teal: light-dark(#296665, #95dace);
+  --rule: light-dark(#d9cdb4, #6c5b61);
+  --serif: Georgia, "Noto Serif SC", "Songti SC", SimSun, serif;
+  --sheet-shadow: 0 2px 2px #4728141c, 0 6px 15px #64381110;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px clamp(22px, 3vw, 38px);
+  overflow-wrap: anywhere;
+  color: var(--journal);
+}
+
+.home-digest a {
+  color: inherit;
+}
+
+.home-digest a:is(:hover, :focus-visible) {
+  color: var(--sepia);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.home-digest svg {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.home-digest .digest-symbols {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.digest-heading,
+.digest-heading h2,
+.digest-heading a,
+.digest-read,
+.digest-meta,
+.digest-now dt,
+.digest-projects a,
+.digest-note > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.digest-heading,
+.digest-heading h2 {
+  margin: 0;
+  font: 900 clamp(22px, 2.2vw, 29px)/1.4 var(--serif);
+  color: var(--journal);
+  letter-spacing: .04em;
+}
+
+.digest-heading {
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.digest-recent h2 {
+  background: linear-gradient(-2deg, transparent 4%, light-dark(#f6d28c, #87573e) 5% 22%, transparent 23%) right bottom / calc(100% - 1.8em) 100% no-repeat;
+}
+
+.digest-heading i {
+  font: normal 1.06em "Freestyle Script", "Brush Script MT", cursive;
+  letter-spacing: 0;
+  transform: rotate(-5deg);
+  color: var(--sepia);
+}
+
+div.digest-heading > a,
+.home-digest .digest-read {
+  width: fit-content;
+  font: 600 14px/1.5 "Microsoft YaHei", sans-serif;
+  color: var(--sepia);
+  letter-spacing: 0;
+}
+
+.digest-heading > a,
+.digest-world a svg:last-child,
+.digest-projects svg {
+  margin-left: auto;
+}
+
+.digest-heading h2 > svg,
+.digest-world .digest-heading svg:first-child {
+  fill: #ffcb5b;
+  stroke: var(--ink);
+}
+
+.digest-recent .journal-boat {
+  width: 1.55em;
+  height: 1.5em;
+  fill: none;
+  stroke-width: 1.4;
+}
+
+.digest-list,
+.digest-side,
+.digest-projects {
+  display: grid;
+  gap: 22px;
+}
+
+.digest-side {
+  align-content: start;
+  gap: 36px;
+}
+
+.digest-post,
+.digest-now,
+.digest-projects a,
+.digest-note > div {
+  position: relative;
+  min-width: 0;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  background: var(--paper);
+  box-shadow: var(--sheet-shadow);
+}
+
+.digest-copy {
+  padding: 10px clamp(16px, 2vw, 23px) 22px;
+}
+
+.digest-meta {
+  flex-wrap: wrap;
+  color: var(--sepia);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.digest-post:nth-child(2) .digest-meta {
+  color: var(--teal);
+}
+
+.digest-meta time {
+  font: 14px Georgia, serif;
+  letter-spacing: .06em;
+}
+
+.digest-meta a::after {
+  content: "";
+  display: inline-block;
+  width: 21px;
+  height: 1px;
+  vertical-align: middle;
+  margin-left: 10px;
+  background: currentColor;
+}
+
+.home-digest h3 {
+  margin: 8px 0;
+  color: var(--journal);
+  font: 850 clamp(18px, 1.6vw, 21px)/1.4 var(--serif);
+  text-wrap: balance;
+}
+
+.digest-post p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--copy);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.digest-post:first-child {
+  grid-column: 1 / -1;
+}
+
+.digest-post:first-child::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid color-mix(in srgb, var(--rule), transparent 20%);
+  pointer-events: none;
+}
+
+.digest-post:first-child h3 {
+  margin: 12px 0;
+  font-size: clamp(23px, 2.45vw, 32px);
+}
+
+.digest-post:first-child .digest-copy {
+  padding: 14px 21px 24px;
+}
+
+.digest-read {
+  margin-top: 18px;
+  padding-bottom: 3px;
+  border-bottom: 1.5px solid;
+}
+
+/* 海岸、列车、落日和信封邮票共用一张图。 */
+.digest-picture,
+.digest-stamp::before {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background: url("../images/cards/coast.webp") .25% .25% / 201% 201% no-repeat;
+}
+
+.digest-picture {
+  aspect-ratio: 2.15;
+  margin: 8px;
+  border-radius: 3px;
+  background-size: 201% auto;
+  background-position: .25% 11%;
+}
+
+.digest-picture::after {
+  position: absolute;
+  content: "";
+  inset: auto 0 -1px;
+  height: 15px;
+  background: var(--paper);
+  clip-path: polygon(0 63%,4% 48%,7% 61%,14% 43%,19% 57%,24% 48%,26% 61%,36% 42%,42% 45%,48% 22%,52% 36%,56% 23%,59% 45%,63% 38%,67% 52%,73% 30%,79% 41%,88% 16%,92% 30%,99% 15%,100% 25%,100% 100%,0 100%);
+}
+
+.digest-post:nth-child(2) .digest-picture { background-position: .25% 86%; }
+.digest-post:nth-child(3) .digest-picture { background-position: 99.75% 86%; }
+
+.digest-picture img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  visibility: hidden;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 7px 6px 12px;
+  background: #f4f7fc;
+}
+
+.digest-picture img.is-ready { visibility: visible; }
+.digest-picture:has(.is-ready) { background-image: none; }
+
+.home-digest .digest-seal {
+  position: absolute;
+  bottom: 18px;
+  right: 18px;
+  width: 58px;
+  height: 58px;
+  color: #fff9df;
+  filter: drop-shadow(0 1px 1px #49251a85);
+  transform: rotate(-14deg);
+  pointer-events: none;
+}
+
+.digest-picture:has(.is-ready) .digest-seal { display: none; }
+
+.digest-now {
+  border: 6px solid transparent;
+  padding: 30px clamp(15px, 2vw, 27px) 26px;
+  background: linear-gradient(var(--paper), var(--paper)) padding-box,
+    repeating-linear-gradient(-50deg, #c45646 0 13px, var(--paper) 13px 24px, #3c7487 24px 37px, var(--paper) 37px 48px) border-box;
+}
+
+.digest-now::before,
+.home-digest .photo-tape::after {
+  position: absolute;
+  content: "";
+  width: 95px;
+  height: 28px;
+  z-index: 1;
+  background-image: repeating-linear-gradient(#ffffff40 0 3px,transparent 3px 8px),
+    repeating-linear-gradient(90deg,#ffffff42 0 3px,transparent 3px 8px);
+}
+
+.digest-now::before {
+  left: calc(50% - 48px);
+  top: -18px;
+  background-color: #e6bf7eab;
+  transform: rotate(-5deg);
+}
+
+.digest-now h2 { font-size: 24px; margin-bottom: 37px; }
+.digest-now .digest-waves { width: 40px; height: 14px; color: var(--teal); }
+
+.digest-stamp {
+  width: 23%;
+  max-width: 84px;
+  height: 70px;
+  position: absolute;
+  top: 15px;
+  right: 16px;
+  transform: rotate(6deg);
+  background: #e8d9bc;
+  mask: linear-gradient(#000 0 0) center / 94% 94% no-repeat,
+    radial-gradient(3px, transparent 58%, black 68%) -3px -3px / 7px 7px;
+}
+
+.digest-stamp::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 2px solid #fff4dd;
+  background-position: 98% 4%;
+  background-size: auto 214%;
+}
+
+.digest-now .digest-seal {
+  width: 49px;
+  height: 49px;
+  top: 40px;
+  right: 19%;
+  color: var(--sepia);
+  filter: none;
+}
+
+.digest-now dl,
+.digest-now dd { margin: 0; }
+
+.digest-now dl > div {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding-block: 13px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.digest-now dt { flex: none; font-size: 14px; color: var(--teal); font-weight: 500; }
+.digest-now dd { font-size: 15px; font-weight: 600; }
+.digest-world .digest-heading a { width: 100%; }
+.digest-world .digest-heading { font-size: 25px; }
+.home-digest .game-print svg { fill: #ffb6cd; stroke: var(--rose); }
+
+.digest-works,
+.digest-note { grid-column: 1/-1; }
+
+.digest-projects a {
+  gap: 16px;
+  padding: 18px;
+}
+
+.digest-projects img {
+  width: min(26%, 72px);
+  height: auto;
+  padding-right: 10px;
+  border-right: 1px dashed var(--rule);
+}
+
+.digest-projects h3 { margin: 0 0 5px; }
+.digest-projects span { font-size: 14px; color: var(--copy); }
+.digest-projects a:hover { border-color: var(--sepia); }
+
+.digest-note > div {
+  justify-content: space-between;
+  padding: 18px 25px;
+  background: repeating-linear-gradient(transparent 0 31px, #828e9d26 31px 32px) 0 14px, var(--paper);
+}
+
+.digest-note p { margin: 0; line-height: 2; }
+.digest-note > div svg { width: min(25%, 132px); height: auto; }
+
+@media (min-width: 640px) {
+  .digest-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .digest-post:not(:first-child) h3 { min-height: 2.8em; }
+  .digest-post:first-child .digest-copy {
+    width: 51%;
+    padding: 38px 0 38px clamp(24px, 2.6vw, 34px);
+  }
+
+  .digest-post:first-child .digest-picture {
+    position: absolute;
+    inset: 0 0 0 auto;
+    margin: 0;
+    height: 100%;
+    width: 55%;
+    background-size: 201% 201%;
+    background-position: .25% .25%;
+    mask: url('../images/cards/brush.svg') left / 100% 100% no-repeat;
+  }
+
+  .digest-post:first-child .digest-picture:has(.is-ready) {
+    width: 48%;
+    mask: none;
+  }
+
+  .digest-post:first-child .digest-picture::after { display: none; }
+  .digest-post:first-child .digest-picture img { padding: 15px; }
+  .digest-post:first-child p { font-size: 15px; }
+  .digest-read { margin-top: 32px; }
+}
+
+@media (min-width: 960px) {
+  .home-digest { grid-template-columns: minmax(0, 1.96fr) minmax(295px, 1fr); }
+  .digest-projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 640px) and (max-width: 959px) {
+  .digest-side { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 639px) {
+  .home-digest { row-gap: 32px; }
+  .digest-heading { gap: 8px; }
+  .digest-list, .digest-projects { gap: 16px; }
+  div.digest-heading > a { font-size: 12px; gap: 4px; }
+  .digest-note > div { padding: 14px 18px; }
+  .digest-note > div svg { width: 20%; }
+}
+
+@media (max-width: 370px) {
+  .digest-heading i, .digest-waves { display: none; }
+  .digest-now dl > div { gap: 8px; }
+}

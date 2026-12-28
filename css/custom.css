@@ -1,0 +1,366 @@
+/* 博客自定义样式。 */
+:root {
+  --card-radius: 12px;
+}
+
+#navbar .navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+}
+
+#navbar .navbar-brand strong {
+  --brand-scale: 1.06;
+  --brand-angle: -4deg;
+  --brand-lift: -1px;
+  display: block;
+  width: 142px;
+  height: 43px;
+  background: url('../images/brand-wsdjxhw.svg') center / contain no-repeat;
+  font-size: 0;
+  transform-origin: center;
+  transition: transform 160ms ease-out;
+}
+
+@media (hover: hover) {
+  #navbar .navbar-brand:hover strong {
+    transform: translateY(var(--brand-lift)) rotate(var(--brand-angle)) scale(var(--brand-scale));
+  }
+}
+
+#navbar .navbar-brand:focus-visible strong {
+  transform: translateY(var(--brand-lift)) rotate(var(--brand-angle)) scale(var(--brand-scale));
+}
+
+@media (forced-colors: active) {
+  #navbar .navbar-brand strong {
+    width: auto;
+    height: auto;
+    background: none;
+    font-size: 1.25rem;
+  }
+}
+
+.index-card {
+  border-radius: var(--card-radius);
+}
+
+/* 内容区铺满展示图下方，正文继续使用主题的阅读宽度。 */
+body:has(main #board) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  height: auto;
+}
+
+main:has(#board) {
+  flex: 1 0 auto;
+  background-color: var(--board-bg-color);
+}
+
+main:has(#board) > .container {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+
+main #board {
+  margin-top: 0 !important;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+body:has(main #board) > footer {
+  background-color: var(--board-bg-color);
+}
+
+/* 把游戏背景放在 Fluid 的标题和遮罩下方，保留原横幅。 */
+.gallery-banner {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 24%;
+  filter: brightness(.8);
+  pointer-events: none;
+}
+
+.game-gallery {
+  --gallery-border: var(--edge, #d9d9e0);
+  --gallery-surface: var(--surface, #f9f9fb);
+  --gallery-muted: var(--sec-text-color);
+  --gallery-selected: var(--surface-soft, #e0e1e6);
+}
+
+/* Fluid 在窄屏会裁掉正文上方的图标。 */
+.page-content:has(> .game-gallery) {
+  overflow: visible;
+}
+
+.gallery-filters {
+  --icon-size: 44px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--icon-size) + 4px) 8px;
+  margin-bottom: 24px;
+}
+
+.gallery-filters button {
+  position: relative;
+  overflow: visible;
+}
+
+.gallery-filter-icon {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--icon-size);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gallery-filter-icon img {
+  display: block;
+  width: 100%;
+  height: var(--icon-size);
+  object-fit: contain;
+  transform-origin: bottom;
+  transform: translateY(100%) scale(.7);
+  opacity: 0;
+  transition: transform 200ms ease-in, opacity 150ms ease-in;
+}
+
+.gallery-filters button:hover .gallery-filter-icon img,
+.gallery-filters:not(:has(button:hover)) button:focus-visible .gallery-filter-icon img {
+  transform: none;
+  opacity: 1;
+  transition: transform 250ms var(--icon-rise, ease-out), opacity 150ms ease-out;
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  .gallery-filters {
+    --icon-rise: linear(0, .4 16%, .82 35%, 1.035 58%, 1.02 75%, 1);
+  }
+}
+
+@media (any-hover: none) {
+  .gallery-filters { row-gap: 8px; }
+  .gallery-filter-icon { display: none; }
+}
+
+.gallery-filters button,
+.gallery-controls button {
+  border: 1px solid var(--gallery-border);
+  border-radius: 20px;
+  padding: 6px 14px;
+  background: transparent;
+  color: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.gallery-filters button:hover,
+.gallery-filters button[aria-pressed='true'],
+.gallery-controls button:hover {
+  background: var(--gallery-selected);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.gallery-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--gallery-border);
+  border-radius: var(--card-radius);
+  background: var(--gallery-surface);
+}
+
+.game-gallery [hidden] {
+  display: none !important;
+}
+
+.gallery-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #18181b;
+}
+
+.gallery-media video,
+.gallery-image,
+.gallery-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-image {
+  padding: 0;
+  border: 0;
+  cursor: zoom-in;
+}
+
+.gallery-expand,
+.gallery-close {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(24, 24, 27, 0.75);
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.gallery-caption {
+  padding: 14px 16px;
+  overflow-wrap: anywhere;
+}
+
+.gallery-caption h2 {
+  margin: 0 0 6px;
+  padding: 0;
+  border: 0;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.gallery-caption p {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.gallery-caption span {
+  color: var(--gallery-muted);
+  font-size: 12px;
+}
+
+.gallery-dialog {
+  position: fixed;
+  width: min(1100px, 94vw);
+  max-width: 94vw;
+  max-height: 94vh;
+  padding: 40px 12px 12px;
+  border: 0;
+  border-radius: var(--card-radius);
+  background: #18181b;
+  color: white;
+}
+
+.gallery-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.gallery-view img,
+.gallery-view video {
+  display: block;
+  width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+}
+
+.gallery-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+@media (max-width: 900px) {
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .gallery-filters { --icon-size: 32px; }
+  .gallery-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+  :where(:root:is([data-motion='reduced'], [data-motion='off'])) *,
+  :where(:root:is([data-motion='reduced'], [data-motion='off'])) *::before,
+  :where(:root:is([data-motion='reduced'], [data-motion='off'])) *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  :where(:root:is([data-motion='reduced'], [data-motion='off'])) #navbar .navbar-brand strong {
+    --brand-scale: 1.035;
+    --brand-angle: -2deg;
+    --brand-lift: 0px;
+    transition-duration: 140ms !important;
+  }
+
+.gallery-bili {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(135deg, var(--surface-soft), var(--edge));
+  cursor: pointer;
+}
+
+.gallery-bili img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-bili__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255, 255, 255, .65);
+  border-radius: 50%;
+  background: rgba(38, 29, 48, .75);
+  color: white;
+  transform: translate(-50%, -50%);
+  transition: background-color 150ms ease;
+}
+
+.gallery-bili__play svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+.gallery-bili:hover .gallery-bili__play {
+  background: var(--rose);
+}
+
+.gallery-view .bili-embed {
+  width: min(100%, calc(78vh * 16 / 9));
+  margin: 0 auto;
+}
+
+.community-board {
+  min-height: 320px;
+}
+
+.community-board .utterances {
+  max-width: 100%;
+}
+

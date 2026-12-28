@@ -1,0 +1,347 @@
+.recommendation-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.recommendation-filters[hidden],
+.page-content .recommendation-card[hidden] {
+  display: none;
+}
+
+.recommendation-filters button {
+  padding: 5px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  background: transparent;
+  color: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.recommendation-filters button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--surface-soft);
+  color: var(--accent);
+}
+
+/* 个人项目页仅共用上面的筛选控件。 */
+body:has(.comic-catalog) {
+  --board-bg-color: light-dark(#fff6ec, #241d30);
+}
+
+main:has(.comic-catalog) {
+  --check: light-dark(#d69e9b36, #ea9ac918);
+  background-image: linear-gradient(90deg, var(--check) 1px, transparent 1px),
+    linear-gradient(var(--check) 1px, transparent 1px);
+  background-size: 25px 25px;
+}
+
+#board:has(.comic-catalog) > .container {
+  max-width: 1146px;
+}
+
+#board .col-md-10:has(> .comic-catalog) {
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+
+.page-content.comic-catalog {
+  --comic-ink: light-dark(#291938, #fff3de);
+  --paper: light-dark(#fffcf3, #31263f);
+  --print-shadow: light-dark(#291938, #110b19);
+  color: var(--comic-ink);
+  overflow: visible;
+}
+
+.comic-catalog .comic-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 21px;
+  padding: 0;
+  border: 0;
+  font: 900 clamp(23px, 3vw, 32px)/1.3 "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: .03em;
+  color: inherit;
+  transform: skewX(-7deg);
+  text-shadow: 1px 2px var(--paper), 3px 3px #ff7198;
+}
+
+.comic-title svg {
+  width: 1.1em;
+  height: 1.1em;
+  stroke: var(--ink);
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  fill: #ffdc43;
+}
+
+.comic-title::after {
+  content: "";
+  width: min(19vw, 103px);
+  height: 12px;
+  margin-left: 10px;
+  background: repeating-linear-gradient(90deg, #ef5c90 0 4px, transparent 4px 9px);
+  transform: skewX(-16deg);
+}
+
+.comic-catalog .recommendation-filters {
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.comic-catalog button {
+  padding: 6px 14px;
+  border: 2px solid var(--comic-ink);
+  font-weight: 700;
+  background: var(--paper);
+}
+
+.comic-catalog button[aria-pressed="true"],
+.comic-catalog button:hover {
+  color: var(--ink);
+  border-color: var(--comic-ink);
+  background: #ffdd48;
+  box-shadow: 2px 2px var(--print-shadow);
+}
+
+.comic-catalog button[aria-pressed="true"] {
+  transform: rotate(-4deg);
+}
+
+.recommendation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 29px 33px;
+  padding: 0 6px 7px 0;
+}
+
+.recommendation-card--violet {
+  --tint: #d3acff;
+  --screen: repeating-conic-gradient(from 10deg at 56% 56%, #af6fe8 0deg 9deg, #dcb7ff 9deg 17deg);
+  --tag: light-dark(#6d3796, var(--tint));
+  --panel: .25% .25%;
+}
+
+.recommendation-card--teal {
+  --tint: #86e7d8;
+  --screen: repeating-linear-gradient(131deg, transparent 0 23px, #aaffec 24px 25px),
+    repeating-linear-gradient(17deg, #1dbfac 0 30px, #afffe9 31px 32px);
+  --tag: light-dark(#086953, var(--tint));
+  --panel: 99.75% .25%;
+}
+
+.recommendation-card--rose {
+  --tint: #ffabbd;
+  --screen: repeating-linear-gradient(-39deg, #ff91b2 0 27px, #ff6175 28px 47px, #ffd8c2 48px 56px);
+  --tag: light-dark(#aa2050, var(--tint));
+  --panel: .25% 99.75%;
+}
+
+.recommendation-card--blue {
+  --tint: #86ceff;
+  --screen: repeating-conic-gradient(at 9% 94%, #309bfc 0deg 4deg, #72d5ff 4deg 16deg, #b0edff 16deg 18deg);
+  --tag: light-dark(#11488e, var(--tint));
+  --panel: 99.75% 99.75%;
+}
+
+.page-content .recommendation-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow: hidden;
+  padding: 22px 46% 21px 24px;
+  background: var(--paper);
+  border: 3px solid var(--comic-ink);
+  border-radius: 13px;
+  box-shadow: 5px 6px var(--print-shadow);
+  color: inherit;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.page-content .recommendation-card:is(:hover, :focus-visible) {
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 5px 8px var(--print-shadow);
+}
+
+.recommendation-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(var(--tint) 1px, transparent 1.25px) 0 0 / 5px 5px;
+  opacity: .68;
+  mask: linear-gradient(68deg, transparent 20%, #0001 38%, black 57%);
+}
+
+.recommendation-card__art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 47%;
+  background: var(--comic-ink);
+  clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.recommendation-card__art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(calc(12% + 3px) 0, 100% 0, 100% 100%, 3px 100%);
+  background: url('../images/cards/comics.webp') var(--panel) / 201% 201% no-repeat;
+}
+
+/* README 横标、截图和方形图标使用同一分镜，保留完整内容。 */
+.recommendation-card__art:has(.is-ready)::before {
+  background:
+    radial-gradient(#25153847 1px, transparent 1.5px) 0 0 / 5px 5px,
+    var(--screen);
+}
+
+.recommendation-card__art:has(.is-ready)::after {
+  content: "";
+  position: absolute;
+  inset: 5% 5% 6% 16%;
+  background: url("../images/cards/spark.svg") left top / 17% auto no-repeat,
+    url("../images/cards/spark.svg") right bottom / 12% auto no-repeat;
+}
+
+.recommendation-card__art img {
+  position: absolute;
+  visibility: hidden;
+  top: 50%;
+  left: 55%;
+  width: 77%;
+  height: auto;
+  max-height: 63%;
+  padding: 3%;
+  object-fit: contain;
+  transform: translate(-50%, -50%) rotate(-4deg);
+  border: 2px solid var(--ink);
+  border-radius: 9px;
+  background: #fffefa;
+  box-shadow: 4px 5px var(--ink);
+}
+
+.recommendation-card__art img.is-ready { visibility: visible; }
+.recommendation-card__art img.is-wide { min-height: 35%; padding: 5%; }
+
+.recommendation-card svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.recommendation-card__meta,
+.recommendation-card__tags,
+.recommendation-card__link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.recommendation-card__meta {
+  transform: rotate(-2deg);
+  letter-spacing: .08em;
+}
+
+.recommendation-card__meta span {
+  background: var(--tint);
+  color: var(--ink);
+  padding: 3px 9px;
+  border: 2px solid var(--ink);
+  border-radius: 5px;
+  box-shadow: 1px 1px var(--print-shadow);
+}
+
+.page-content .recommendation-card h2 {
+  margin: 14px 0 9px;
+  padding: 0;
+  border: 0;
+  max-width: 100%;
+  color: var(--comic-ink);
+  font: 900 clamp(25px, 2.6vw, 34px)/1.1 "Arial Black", "Noto Sans SC", sans-serif;
+  letter-spacing: -.05em;
+  transform: skew(-4deg);
+  text-shadow: 1px 2px light-dark(var(--tint), #954b75);
+}
+
+.page-content .recommendation-card p {
+  flex: 1;
+  min-height: 3.2em;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+.recommendation-card__tags {
+  margin-top: 10px;
+  flex-wrap: wrap;
+  gap: 4px 11px;
+  color: var(--tag);
+}
+
+.recommendation-card__tags span::before {
+  content: "#";
+  margin-right: 2px;
+}
+
+.recommendation-card__link {
+  margin-top: 19px;
+  padding: 6px 13px;
+  border-radius: 7px;
+  background: var(--ink);
+  box-shadow: 3px 3px var(--tint);
+  color: #fff;
+  font-size: 13px;
+}
+
+.recommendation-card__link svg {
+  width: 16px;
+  height: 16px;
+  color: var(--tint);
+  stroke-width: 2.6;
+}
+
+@media (hover: hover) {
+  :root[data-motion='normal'] .recommendation-card:hover { transform: translateY(-2px); }
+}
+
+@media (max-width: 880px) {
+  .recommendation-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .comic-catalog .recommendation-filters { gap: 8px 6px; margin-bottom: 19px; }
+  .comic-catalog button { padding: 5px 8px; font-size: 12px; }
+}
+
+@media (max-width: 540px), (min-width: 881px) and (max-width: 1040px) {
+  .page-content .recommendation-card {
+    padding: 16px 45% 16px 14px;
+    border-width: 2px;
+    box-shadow: 3px 4px var(--print-shadow);
+  }
+
+  .page-content .recommendation-card h2 { font-size: 23px; }
+  .page-content .recommendation-card p { font-size: 13px; }
+  .recommendation-card__art { width: 46%; }
+  .recommendation-card__tags { font-size: 11px; gap: 4px 8px; }
+  .recommendation-card__link { margin-top: 14px; font-size: 12px; padding: 4px 10px; }
+}
+
+:root:is([data-motion='reduced'], [data-motion='off']) :is(.recommendation-filters button, .recommendation-card) {
+  transition: none;
+}

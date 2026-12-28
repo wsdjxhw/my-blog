@@ -1,0 +1,55 @@
+.community-board {
+  min-height: 200px;
+}
+
+.community-board__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
+
+.community-board__actions a,
+.community-board__more {
+  padding: 8px 14px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--surface-soft);
+  color: var(--accent);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.community-board__list {
+  display: grid;
+  gap: 12px;
+}
+
+.community-board__entry {
+  padding: 16px 20px;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.community-board__entry header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.community-board__entry time {
+  color: var(--sec-text-color);
+  font-size: 14px;
+}
+
+.community-board__entry p {
+  margin: 8px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.community-board__more {
+  margin-top: 16px;
+}
+
