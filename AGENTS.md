@@ -1,5 +1,7 @@
 # 模块路径
 
+- 仓库介绍在 `README.md`。预览截图在 `docs/readme/`。
+
 - 站点和主题配置在 `_config.yml` 和 `_config.fluid.yml`。项目约定见 `HANDOFF.md`。
 - 横幅轮播在 `source/js/banner-slides.js`。轮播图片在 `source/images/` 和 `source/images/banner/`。
 - 横幅波浪和小船由 `scripts/banner-sea.js` 插入。图形在 `source/_partials/banner-sea.ejs`。动画在 `source/css/theme-pink-ink.css`。

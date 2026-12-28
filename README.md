@@ -1,32 +1,41 @@
-# 个人博客
+[![橘子饼的小站首页，樱花树下的小船](docs/readme/home.webp)](https://wsdjxhw.icu/)
 
-使用 Hexo 和 Fluid 生成静态网站。
+<h1 align="center">橘子饼的小站</h1>
+<p align="center">写代码，也记录喜欢的世界。</p>
+<p align="center">
+  <a href="https://wsdjxhw.icu/">访问博客</a>　
+  <a href="https://wsdjxhw.icu/archives/">文章归档</a>　
+  <a href="https://wsdjxhw.icu/world/games/">游戏影集</a>　
+  <a href="https://wsdjxhw.icu/world/music/">音乐</a>
+</p>
+
+<p align="center">
+  <a href="https://wsdjxhw.icu/world/games/"><img src="docs/readme/games.webp" width="49%" alt="游戏影集中的空洞骑士截图"></a>
+  <a href="https://wsdjxhw.icu/world/music/"><img src="docs/readme/music.webp" width="49%" alt="音乐页的歌单和黑胶唱片播放器"></a>
+</p>
 
 ## 本地使用
 
-在 PowerShell 中进入项目目录。首次运行以下命令。
+本站使用 Hexo 和 Fluid 生成静态页面。在 PowerShell 中进入项目目录，按需运行以下命令。
 
-```powershell
-./tools/setup.ps1
-```
+| 操作 | 命令 |
+| --- | --- |
+| 首次安装 | `./tools/setup.ps1` |
+| 启动预览 | `./tools/blog.ps1 dev` |
+| 生成静态文件 | `./tools/blog.ps1 build` |
+
+<details>
+<summary>安装环境和预览设置</summary>
 
 脚本优先使用可用的 Node.js 和 npm。缺少合适版本时，会从 Node.js 官网下载便携版到 `.tools/node`，并校验 SHA-256。首次安装需要联网。
-
-启动本地预览。
-
-```powershell
-./tools/blog.ps1 dev
-```
 
 预览会监听文章、样式和图片的变化，并自动刷新浏览器。修改站点或 Fluid 配置后，预览服务会自动重启。首次使用新预览方式时，请先停止旧服务。也可使用 `npm run dev` 启动预览。端口被占用时，可使用 `npm run dev -- -p 4001`。
 
 启动本地预览时会从 GitHub 的 `master` 分支读取一次 Steam 游戏摘要，最多等待 4 秒。预览会比较 `.tools/steam-preview.json` 和 `source/_data/steam.json` 的更新时间，优先显示较新的数据。断网时仍可预览，无需在本机配置 Steam 密钥。热重载不会重复请求，正式构建只使用仓库中的摘要。
 
-生成静态文件。
+</details>
 
-```powershell
-./tools/blog.ps1 build
-```
+### 部署
 
 输出目录为 `public/`。将目录内的文件上传到静态托管平台即可。上线前修改 `_config.yml` 中的 `url`。如果部署在子目录，还需设置 `root`。
 
@@ -73,6 +82,7 @@ https://www.bilibili.com/video/BV1B7411m7LV/?p=2
 ```
 
 游戏影集会同时显示图片、本地视频和 B 站视频。点击 B 站视频卡片后，弹窗才加载播放器。关闭弹窗会停止播放。统计事件的 `source` 为 `gallery`。文章中的事件使用 `article`。
+
 ## 文章中的 B 站视频嵌入
 
 在 Markdown 文章中插入标签。将 BV 号换成视频网址中的编号。
@@ -96,6 +106,7 @@ window.addEventListener('blog:video', event => {
   console.log(event.detail);
 });
 ```
+
 ## 项目路径
 
 - `source/_posts/` 存放 Markdown 文章。
