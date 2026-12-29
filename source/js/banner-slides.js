@@ -7,8 +7,10 @@
   const slides = [
     [new URL('theme-hero.webp', images).href, '38% 50%'],
     ...[
-      ['mai.jpg', '40% 32%'], ['cats-ink.jpg', '50% 50%'], ['kosaki.jpg', '51% 28%'],
-      ['lunch.jpg', '50% 6%'], ['duo.jpg', '50% 6%'], ['cats-dinner.jpg', '50% 50%']
+      ['mai.jpg', '40% 32%'], ['cats-ink.jpg', '50% 50%'], ['rooftop.webp', '73% 35%'],
+      ['kosaki.jpg', '51% 28%'], ['neon.webp', '46% 25%'], ['lunch.jpg', '50% 6%'],
+      ['meadow.webp', '74% 20%'], ['duo.jpg', '50% 6%'], ['violet.webp', '42% 18%'],
+      ['cats-dinner.jpg', '50% 50%'], ['hydrangeas.webp', '34% 23%']
     ].map(([name, position]) => [new URL('banner/' + name, images).href, position, true]),
     [new URL('theme-banner.webp', images).href, '50% 50%']
   ];

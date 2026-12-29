@@ -66,17 +66,18 @@ function createCarousel(failed = '') {
   };
 }
 
-test('八张站点图片依次播放并循环', async () => {
+test('站点图片依次播放并循环', async () => {
   const carousel = createCarousel();
   await flush();
   const seen = [carousel.image()];
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i < 13; i++) {
     await carousel.tick();
     seen.push(carousel.image());
   }
   assert.deepEqual(seen, [
-    'theme-hero.webp', 'mai.jpg', 'cats-ink.jpg', 'kosaki.jpg', 'lunch.jpg',
-    'duo.jpg', 'cats-dinner.jpg', 'theme-banner.webp', 'theme-hero.webp'
+    'theme-hero.webp', 'mai.jpg', 'cats-ink.jpg', 'rooftop.webp', 'kosaki.jpg',
+    'neon.webp', 'lunch.jpg', 'meadow.webp', 'duo.jpg', 'violet.webp',
+    'cats-dinner.jpg', 'hydrangeas.webp', 'theme-banner.webp', 'theme-hero.webp'
   ]);
 });
 

@@ -8,7 +8,8 @@ const files = [
   'index.html', 'about/index.html', 'archives/index.html',
   'origin/index.html', 'images/origin-icon.svg', 'js/origin/marked.min.js', 'js/origin/purify.min.js',
   'images/theme-hero.webp', 'images/theme-banner.webp', 'js/banner-slides.js',
-  ...['mai.jpg', 'cats-ink.jpg', 'kosaki.jpg', 'lunch.jpg', 'duo.jpg', 'cats-dinner.jpg']
+  ...['mai.jpg', 'cats-ink.jpg', 'kosaki.jpg', 'lunch.jpg', 'duo.jpg', 'cats-dinner.jpg',
+    'rooftop.webp', 'neon.webp', 'meadow.webp', 'violet.webp', 'hydrangeas.webp']
     .map(name => `images/banner/${name}`),
   'world/games/index.html', 'world/music/index.html',
   'world/anime/index.html', 'world/books/index.html',
