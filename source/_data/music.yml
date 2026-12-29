@@ -107,3 +107,15 @@
   album: 盖世英雄
   cover: /media/music/99cc4108-24ec-45e0-83ee-5df5e64af084.jpg
   audio: /media/music/42e21702-4da4-4714-97e5-1ba1bd6d6dca.mp3
+
+- title: 歌者文明1
+  artist: 堪嗨
+  playlist: test
+  cover: /media/music/97c3b883-957e-4325-9e31-133bfc83e68b.jpg
+  audio: /media/music/dddfdd37-5266-4c7e-942d-48b1bb9b677d.m4a
+
+- title: 歌者文明2
+  artist: 看海
+  playlist: library
+  cover: /media/music/5b688f89-3b98-4bf7-9064-709c5f166350.jpg
+  audio: /media/music/fd0c46c0-afac-4b81-91b5-2604a4024a7c.m4a
