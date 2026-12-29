@@ -119,3 +119,87 @@
   playlist: test
   cover: /media/music/5b688f89-3b98-4bf7-9064-709c5f166350.jpg
   audio: /media/music/fd0c46c0-afac-4b81-91b5-2604a4024a7c.m4a
+
+- title: 火至凛冬
+  artist: '1'
+  playlist: ice
+  album: 鸡蛋
+  cover: /media/music/0ab275dd-1a57-4992-a84a-3f2b6d569e0e.jpg
+  audio: /media/music/4cdb1863-6404-4cbc-b66f-901e2bb3ce55.m4a
+
+- title: 众人拉屎臭味浓
+  artist: '2'
+  playlist: ice
+  album: 鸡蛋
+  cover: /media/music/62eedc6c-aba7-40bc-af9f-b832db37016c.jpg
+  audio: /media/music/91881029-fc32-4bfd-adcb-71609689f34c.m4a
+
+- title: 冰雪之城
+  artist: '3'
+  playlist: ice
+  album: 猫咪
+  cover: /media/music/8c9e08d7-d679-487a-97c4-afd0610b5bcf.jpg
+  audio: /media/music/e79ac6c0-02fa-4380-87e5-a0410f3f3d23.m4a
+
+- title: 冰之魔法，友谊的力量！
+  artist: '4'
+  playlist: ice
+  album: 猫咪
+  cover: /media/music/88a6f10d-b155-4264-80ce-594fd9e92cba.jpg
+  audio: /media/music/708dda00-89f8-460b-9bd3-228480cdd013.m4a
+
+- title: 冰之城堡
+  artist: '5'
+  playlist: ice
+  album: 仰望
+  cover: /media/music/6487ef76-ef6f-4297-9358-869bc843413d.jpg
+  audio: /media/music/95de1b03-c460-4d2f-844c-7bb6f33c8968.m4a
+
+- title: 敲响至冬之铃
+  artist: '6'
+  playlist: ice
+  album: 仰望
+  cover: /media/music/36f648d2-8bd9-4d75-aee6-86945cf3d146.jpg
+  audio: /media/music/2c2875d3-50c3-4a71-8042-b02c2abf4b24.m4a
+
+- title: 舞动冰雪之蛙
+  artist: '7'
+  playlist: ice
+  album: 自我之象
+  cover: /media/music/efd48a70-cc3a-4aef-9621-f08bd2ff00a0.jpg
+  audio: /media/music/ade34f3c-1334-4615-8c54-0e2c3164a546.m4a
+
+- title: 江东北
+  artist: '8'
+  playlist: ice
+  album: 自我之象
+  cover: /media/music/d733f251-4baa-493a-9b51-0a870d123807.jpg
+  audio: /media/music/928f24cb-b2d4-4b37-868b-f13fc5f2729d.m4a
+
+- title: 为什么要演奏冬日影啊！
+  artist: '9'
+  playlist: ice
+  album: 仰望
+  cover: /media/music/5ec325b7-b5f3-4ad1-96a3-3c54461d1860.jpg
+  audio: /media/music/873cf0c4-f549-4328-a95c-9d8bb4569be6.m4a
+
+- title: 草原之雪
+  artist: '10'
+  playlist: ice
+  album: 自我之象
+  cover: /media/music/8a4a74f8-9127-4485-8317-53b7078c8492.jpg
+  audio: /media/music/1d9d6faf-e86b-4731-92fa-ac5bfd9a7f6d.m4a
+
+- title: 第一象限的比伯
+  artist: '11'
+  playlist: ice
+  album: 鸡蛋
+  cover: /media/music/71b7f247-849f-4a94-9446-c5c7c24be10f.jpg
+  audio: /media/music/7ca09505-0adb-4d1c-9b8d-2ab6f659e8ba.mp3
+
+- title: 金色的雪
+  artist: '12'
+  playlist: ice
+  album: 猫咪
+  cover: /media/music/047f5532-ff08-40f0-946a-4a3cc1bcc160.jpg
+  audio: /media/music/4f4a3fc1-7aa6-4114-9b2e-6c7914206e3f.mp3
