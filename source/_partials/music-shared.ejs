@@ -1,0 +1,45 @@
+<% if (page.path === 'index.html' || page.path === 'world/music/index.html') {
+  const home = page.path === 'index.html'
+  const tracks = (site.data.music || []).map(t => ({
+    title: t.title, playlist: t.playlist || 'test', cover: url_for(t.cover || '/media/music/catalog.svg'),
+    audio: t.audio ? url_for(t.audio) : ''
+  }))
+  const catalog = { tracks, playlists: site.data['music-playlists'] || [] }
+%>
+  <link rel="stylesheet" href="<%= url_for('/css/music-dock.css') %>">
+  <script id="music-catalog" type="application/json"><%- JSON.stringify(catalog).replace(/</g, '\\u003c') %></script>
+  <script defer src="<%= url_for('/js/music-player.js') %>"></script>
+  <script defer src="<%= url_for('/js/music-navigation.js') %>"></script>
+  <aside class="music-dock" aria-label="迷你播放器" hidden>
+    <a href="<%= url_for('/world/music/') %>" aria-label="打开音乐页">
+      <img alt="" width="44" height="44" data-no-lazyload>
+      <span aria-live="polite"><strong></strong><small></small></span>
+    </a>
+    <button type="button" aria-label="上一首"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2v14H5zm14 0L8 12l11 7z"/></svg></button>
+    <button type="button" class="dock-play" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button>
+    <button type="button" aria-label="下一首"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5h2v14h-2zM5 5l11 7-11 7z"/></svg></button>
+  </aside>
+  <% if (home) { %>
+    <audio class="home-audio" preload="none"></audio>
+    <link rel="stylesheet" href="<%= url_for('/css/music-home.css') %>">
+    <script defer src="<%= url_for('/js/music-home.js') %>"></script>
+    <aside class="music-settings" aria-label="音乐设置" hidden>
+      <button type="button" class="motion-settings-toggle" aria-label="音乐设置" aria-expanded="false" aria-controls="music-modes">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="18" cy="15.5" rx="3" ry="2.5"/></svg>
+        <svg class="mode-mark" viewBox="0 0 24 24" aria-hidden="true"><path/></svg>
+      </button>
+      <div id="music-modes" role="group" aria-label="歌单和播放模式" hidden>
+        <div class="music-wheel" role="listbox" aria-label="选择歌单" tabindex="0">
+          <% catalog.playlists.forEach((list, i) => {
+            const empty = !tracks.some(t => t.playlist === list.id && t.audio)
+          %>
+            <div role="option" id="music-choice-<%= i %>" data-playlist="<%= list.id %>"
+              aria-disabled="<%= empty %>" title="<%= list.title %>"><%= list.title %><%= empty ? '（空）' : '' %></div>
+          <% }) %>
+        </div>
+        <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18m-3-3 3 3-3 3M3 18h18m-3-3 3 3-3 3"/></svg>顺序播放</button>
+        <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6c9 0 9 12 18 12m-3-3 3 3-3 3M3 18q4 0 7-4m4-5q3-3 7-3m-3-3 3 3-3 3"/></svg>随机播放</button>
+      </div>
+    </aside>
+  <% } %>
+<% } %>

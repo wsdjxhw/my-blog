@@ -2,7 +2,7 @@
 
 ## 全站动效
 
-- 首页右下角的齿轮提供正常、减弱和关闭三档。默认正常。选择保存在 `localStorage`，同站标签页会同步。
+- 首页齿轮提供正常、减弱和关闭三档。默认正常。选择保存在 `localStorage`，同站标签页会同步。宽屏齿轮在右下角。宽度小于 1320 像素时，齿轮移到横幅左侧。音乐按钮跟随齿轮，始终在它上方。
 - 站内档位独立于系统动效设置。正常档播放完整动效。减弱档降低位移或速度。关闭档停止装饰动画。
 - 关闭档停止横幅自动换图。横幅按钮可手动切换下一张。阅读进度和音乐播放功能仍可使用。
 - `scripts/motion-settings.js` 注入设置。`source/js/motion-settings.js` 在页面内容绘制前恢复档位。其他脚本读取 `window.blogMotion`，并监听 `blog:motion-change`。
@@ -35,11 +35,14 @@
 - 图片来源有《京剧猫》的[海报](https://www.themoviedb.org/tv/89104/images/posters?language=zh-CN)和[插画](https://i2.hdslb.com/bfs/archive/7fcda8cd802acb624ac67e6fcfa19579fda7c315.jpg)、《恋人不行》的[海报](https://www.watanare-anime.com/news/post-21)和[第一集剧照](https://www.watanare-anime.com/story/post-1)，以及[辉夜大小姐想让我告白](https://bangumi.tv/subject/248175)、[喜欢本大爷的竟然只有你一个？](https://gnn.gamer.com.tw/detail.php?sn=187012)和[纳米神兵](https://baike.so.com/gallery/list?eid=7471545&ghid=first&pic_idx=1&sid=24850281)的海报。
 - 书架的 `jianghu.webp` 是 imagegen 生成的双联画，`panel` 选 `left` 或 `right`。新增书目可直接使用独立的 2:3 竖版底图，省略 `panel`，右上角给书名留白。
 - 《哑舍》的底图为 `source/images/books/yashe.svg`，使用铜镜图案。动漫新增海报来自各条目的 Bangumi 作品页。发布前确认海报使用许可。
-- 音乐页使用 `scripts/music.js` 中的 `music` 布局。歌单在 `source/_data/music-playlists.yml`。歌曲在 `source/_data/music.yml`。用 `playlist` 填歌单 ID，省略时归入测试歌单。按文件顺序播放。
+- 音乐页使用 `scripts/music.js` 中的 `music` 布局。歌单在 `source/_data/music-playlists.yml`。歌曲在 `source/_data/music.yml`。用 `playlist` 填歌单 ID，省略时归入测试歌单。默认按文件顺序播放。
+- 首页漂流瓶只在当前歌单抽一首，不改变播放模式。齿轮上方的音乐按钮可选歌单和播放模式。歌单和模式保存在 `localStorage`。随机播放每轮不重复。切换歌单会清空播放历史。
+- 首页歌单滚轮读取 `music-playlists.yml`，跳过没有音频的歌单。滚轮停稳后才切换。正在播放时按当前模式接着播，暂停时保持暂停。音乐页切换歌单仍会暂停。水流和漩涡用画布绘制菜单，改滚轮时同步检查 `music-home.js` 的 `texture`。
+- 漂流瓶与前浪共用 `--cycle` 和 `--sail-angle`。顺序和随机菜单分别用水流和漩涡收起。减弱时轻微下移或旋转，关闭时立即收起。只在选择时创建画布。检查正常档时也要测试系统开启“减少动态效果”的情况。
 - 每首填写 `title` 和 `artist`。可选填 `cover`、`audio`、`album` 和 `genre`。没有音频的曲目只显示信息。没有封面时使用曲库默认图。添加音频前确认使用许可。
 - 曲库使用 `playlist: library`。寒冰之声使用 `playlist: ice`。歌单为空时保留入口。
 - 导入 `.aac` 前先检查文件头。如果是 M4A 容器，复制时用 `.m4a` 后缀，无需转码。裸 AAC 不能直接改后缀。
-- 首次播放后，`source/js/music-navigation.js` 保留原播放器。站内链接用同源 iframe 显示目标页，外层维护地址和历史记录。左下角可暂停，点封面回音乐页。刷新或离开站点会结束播放。部署时需允许同源页面嵌入。
+- 首页和音乐页共用 `source/js/music-player.js`。首页点击漂流瓶后才加载音频。首次播放后，`source/js/music-navigation.js` 用同源 iframe 显示站内页面。内页复用外层的 `window.blogMusic`，不要新开音频。左下角可切歌或暂停，点封面或歌名回音乐页。刷新或离开站点会结束播放。部署时需允许同源页面嵌入。构建后运行 `node --test tools/test-music-player.cjs` 检查播放规则。
 - 音频和方形封面放在 `source/media/music/`。本机预览通过 `scripts/dev-fresh-assets.js` 处理这个目录的分段请求。Hexo 默认动态路由会使拖动进度条后跳回开头。上线后也要检查音频的 Range 请求能否返回 206。
 - 唱片旋转表示正在播放。正常模式每圈 5 秒，减弱时每圈 10 秒。关闭时唱片静止。暂停时保留角度。检查各档位的实际转角。
 - 游戏影集按 `source/media/games/游戏名/` 下的 `images/` 和 `videos/` 自动分组。可用 `covers/` 存视频封面，用 `thumbs/` 存图片缩略图。标题和文案放在 `source/_data/game-gallery.yml`。渲染脚本为 `scripts/game-gallery.js`，交互脚本为 `source/js/game-gallery.js`。
@@ -52,7 +55,7 @@
 - 字标悬停会放大和倾斜。站内动效设为减弱时，字标使用较小幅度的过渡。
 - 字标右上角的黄色竖线使用 `source/images/brand-spark.svg`。悬停样式在 `source/css/theme-pink-ink.css`。
 - 导航字标和阅读完成共用 `source/audio/brand-hover.wav`。首页横幅中央的字标保持静音。导航字标在电脑上悬停播放，在手机上点击播放。手机点击后稍等再跳转，避免页面卸载打断铃声。`source/js/brand-hover-sound.js` 监听 `blog:reading-complete` 事件播放一次。
-- 全站粉色墨线主题放在 `source/css/theme-pink-ink.css`。主题颜色和横幅配置在 `_config.fluid.yml`。首页和普通内页共用 `source/js/banner-slides.js`。每 8 秒换图。同一标签页用 `sessionStorage` 保留进度和暂停状态。减少动态效果时直接换图。
+- 全站粉色墨线主题放在 `source/css/theme-pink-ink.css`。主题颜色和横幅配置在 `_config.fluid.yml`。首页和普通内页共用 `source/js/banner-slides.js`。每次加载打乱顺序，每 8 秒换图。`localStorage` 记录上一张图，再次进入时避开它。`sessionStorage` 保留当前标签页的暂停状态。减少动态效果时直接换图。
 - 默认首图为 `source/images/theme-hero.webp` 和 `source/images/theme-banner.webp`。两张图来自みんちりえ的[樱花街道](https://min-chi.material.jp/fm/bg_c/street_in_spring/)和[黄昏天台](https://min-chi.material.jp/fm/bg_c/school_rooftop/)。不要单独作为素材分发。游戏页保留 `theme-banner.svg`。游戏影集的邮票仍用 `theme-hero.svg`。
 - 首页和普通内页共用 13 张轮播图。11 张动漫图放在 `source/images/banner/`。本机预览和正式构建读取相同资源。顺序和取景位置在 `source/js/banner-slides.js`。缺图时自动跳过。增减图片时同步更新 `tools/test-banner-slides.cjs` 和 `tools/verify.mjs`。
 - 4K 横图使用 3840×2160 的 WebP。来源为 Wallhaven 的 [rooftop](https://wallhaven.cc/w/gwve7e)、[neon](https://wallhaven.cc/w/ogw8p7)、[meadow](https://wallhaven.cc/w/8gpwmy)、[violet](https://wallhaven.cc/w/7jmvm9) 和 [hydrangeas](https://wallhaven.cc/w/1qwjg1)。公开发布前需确认画师授权。

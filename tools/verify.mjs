@@ -131,6 +131,7 @@ if (!recommendations.includes('recommendation-card__tags') || !recommendations.i
 execFileSync(process.execPath, ['--test', 'tools/test-game-bilibili.cjs'], { stdio: 'inherit' });
 execFileSync(process.execPath, ['--test', 'tools/test-banner-slides.cjs'], { stdio: 'inherit' });
 execFileSync(process.execPath, ['--test', 'tools/test-motion-settings.cjs'], { stdio: 'inherit' });
+execFileSync(process.execPath, ['--test', 'tools/test-music-player.cjs'], { stdio: 'inherit' });
 execFileSync(process.execPath, ['--test', 'tools/test-origin.cjs'], { stdio: 'inherit' });
 execFileSync(process.execPath, ['--test', 'tools/test-home-images.cjs', 'tools/test-recommendation-images.mjs'], { stdio: 'inherit' });
 console.log('Static output checks passed.');

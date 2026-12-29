@@ -1,5 +1,9 @@
 'use strict';
 
+hexo.extend.filter.register('theme_inject', injects => {
+  injects.header.file('music-shared', 'source/_partials/music-shared.ejs');
+});
+
 hexo.theme.setView('music.ejs', `
 <%
   page.subtitle = page.title
@@ -13,7 +17,6 @@ hexo.theme.setView('music.ejs', `
 <% if (first) { %>
 <link rel="stylesheet" href="<%= url_for('/css/music.css') %>">
 <script defer src="<%= url_for('/js/music.js') %>"></script>
-<script defer src="<%= url_for('/js/music-navigation.js') %>"></script>
 <article class="music" aria-label="音乐播放器">
   <section class="music-list" aria-label="歌单">
     <h2>
@@ -70,15 +73,11 @@ hexo.theme.setView('music.ejs', `
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5h2v14h-2zM5 5l11 7-11 7z"/></svg>
       </button>
     </div>
-    <audio preload="metadata" src="<%= url_for(first.audio) %>"></audio>
+    <audio preload="metadata"></audio>
     <a class="music-external" hidden target="_blank" rel="noopener noreferrer">在 Apple Music 收听</a>
     <div class="music-error" role="status"></div>
   </section>
 </article>
-<aside class="music-dock" aria-label="音乐" hidden>
-  <a href="<%= url_for('/world/music/') %>" aria-label="返回音乐页"><img alt="" width="36" height="36"></a>
-  <button type="button" aria-label="暂停"></button>
-</aside>
 <% } else { %>
   <p>暂无音乐记录。</p>
 <% } %>
