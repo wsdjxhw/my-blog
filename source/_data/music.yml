@@ -1,3 +1,4 @@
+
 - id: dusk
   title: 落日放送
   artist: Sound
@@ -85,3 +86,24 @@
   album: 十二新作
   cover: /media/music/hongchenkezhan.jpg
   audio: /media/music/hongchenkezhan.mp3
+
+- title: 大城小爱
+  artist: 王力宏
+  playlist: library
+  album: 盖世英雄
+  cover: /media/music/3cf37355-fe02-48a7-99e4-5ec90702afdf.jpg
+  audio: /media/music/e0891fd7-e97e-4dc7-a7bc-42b6dc926825.mp3
+
+- title: 三国恋
+  artist: Tank吕建忠
+  playlist: library
+  album: Fighting！生存之道
+  cover: /media/music/a7d11c8d-5b3a-4bca-b784-b9ff2f0451be.jpg
+  audio: /media/music/a95a1a62-2b45-4055-a7c0-b6493a78d757.mp3
+
+- title: 花田错
+  artist: 王力宏
+  playlist: library
+  album: 盖世英雄
+  cover: /media/music/99cc4108-24ec-45e0-83ee-5df5e64af084.jpg
+  audio: /media/music/42e21702-4da4-4714-97e5-1ba1bd6d6dca.mp3
