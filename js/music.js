@@ -2,8 +2,13 @@
   const root = document.querySelector('.music');
   if (!root) return;
   const find = selector => root.querySelector(selector);
-  const audio = find('audio');
+  const music = window.blogMusic;
+  if (!music) return;
+  const { audio } = music;
   const tracks = [...root.querySelectorAll('.music-track')];
+  const playlists = [...root.querySelectorAll('.music-playlists button')];
+  const player = find('.music-player');
+  const empty = find('.music-empty');
   const sleeve = find('.music-sleeve');
   const record = find('.music-record');
   const play = find('.music-play');
@@ -11,7 +16,7 @@
   const elapsed = find('.music-elapsed');
   const duration = find('.music-duration');
   const error = find('.music-error');
-  let index = 0;
+  const external = find('.music-external');
 
   function time(seconds) {
     return Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
@@ -41,60 +46,55 @@
     record.setAttribute('aria-label', action + '唱片');
   }
 
-  function failed() {
-    syncPlayback();
-    error.textContent = '无法播放这首歌，请重试或切换歌曲。';
-  }
-
-  function start() {
-    error.textContent = '';
-    if (audio.error) audio.load();
-    audio.play().catch(reason => {
-      // 快速切歌或暂停会中断上一次 play()。
-      if (reason.name !== 'AbortError') failed();
-    });
-  }
-
-  function toggle() {
-    if (audio.paused || audio.error) start();
-    else audio.pause();
-  }
-
-  function select(next) {
-    tracks[index].setAttribute('aria-current', 'false');
-    index = (next + tracks.length) % tracks.length;
-    const track = tracks[index];
-    track.setAttribute('aria-current', 'true');
-    const { artist, album, audio: src } = track.dataset;
-    find('.music-info strong').textContent = track.querySelector('strong').textContent;
+  function syncTrack() {
+    const track = tracks[music.index];
+    for (const button of playlists) {
+      button.setAttribute('aria-pressed', String(button.dataset.playlist === music.playlist.id));
+    }
+    for (const item of tracks) {
+      item.hidden = item.dataset.playlist !== music.playlist.id;
+      item.setAttribute('aria-current', String(item === track));
+    }
+    empty.hidden = !!track;
+    player.hidden = !track;
+    if (!track) return;
+    const { artist, album, link, audio: src } = track.dataset;
+    external.hidden = !link;
+    if (link) external.href = link;
+    else external.removeAttribute('href');
+    find('.music-info strong').textContent = music.current.title;
     find('.music-info span').textContent = artist + (album ? '《' + album + '》' : '');
     const cover = track.querySelector('img').src;
-    sleeve.querySelector('img').src = cover;
-    record.querySelector('img').src = cover;
-    audio.src = src;
+    for (const image of [sleeve.querySelector('img'), record.querySelector('img')]) {
+      if (image.src !== cover) image.src = cover;
+    }
+    error.textContent = music.error || (src || link ? '' : '尚未配置音频。');
+    play.disabled = record.disabled = !src;
+    syncPlayback();
     setDuration();
-    start();
   }
 
-  tracks.forEach((track, i) => {
-    track.addEventListener('click', () => i === index ? toggle() : select(i));
+  playlists.forEach(button => {
+    button.addEventListener('click', () => music.choosePlaylist(button.dataset.playlist));
   });
-  play.addEventListener('click', toggle);
-  record.addEventListener('click', toggle);
-  find('.music-prev').addEventListener('click', () => select(index - 1));
-  find('.music-next').addEventListener('click', () => select(index + 1));
-  audio.addEventListener('ended', () => select(index + 1));
-  audio.addEventListener('play', syncPlayback);
-  audio.addEventListener('pause', syncPlayback);
-  audio.addEventListener('error', failed);
-  audio.addEventListener('durationchange', setDuration);
-  audio.addEventListener('timeupdate', progress);
+  tracks.forEach((track, i) => track.addEventListener('click', () => music.chooseTrack(i)));
+  play.addEventListener('click', music.toggle);
+  record.addEventListener('click', music.toggle);
+  find('.music-prev').addEventListener('click', () => music.step(-1));
+  find('.music-next').addEventListener('click', () => music.step(1));
+  const controller = new AbortController();
+  const { signal } = controller;
+  music.events.addEventListener('change', syncTrack, { signal });
+  audio.addEventListener('durationchange', setDuration, { signal });
+  audio.addEventListener('timeupdate', progress, { signal });
+  window.addEventListener('pagehide', event => {
+    if (!event.persisted) controller.abort();
+  });
   seek.addEventListener('input', () => {
     audio.currentTime = Number(seek.value);
     progress();
   });
-  setDuration();
-  if (audio.error) failed();
+  syncTrack();
 
   function reveal(open) {
     sleeve.setAttribute('aria-expanded', String(open));

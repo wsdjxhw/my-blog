@@ -7,14 +7,22 @@
   const slides = [
     [new URL('theme-hero.webp', images).href, '38% 50%'],
     ...[
-      ['mai.jpg', '40% 32%'], ['cats-ink.jpg', '50% 50%'], ['kosaki.jpg', '51% 28%'],
-      ['lunch.jpg', '50% 6%'], ['duo.jpg', '50% 6%'], ['cats-dinner.jpg', '50% 50%']
+      ['mai.jpg', '40% 32%'], ['cats-ink.jpg', '50% 50%'], ['rooftop.webp', '73% 35%'],
+      ['kosaki.jpg', '51% 28%'], ['neon.webp', '46% 25%'], ['lunch.jpg', '50% 6%'],
+      ['meadow.webp', '74% 20%'], ['duo.jpg', '50% 6%'], ['violet.webp', '42% 18%'],
+      ['cats-dinner.jpg', '50% 50%'], ['hydrangeas.webp', '34% 23%']
     ].map(([name, position]) => [new URL('banner/' + name, images).href, position, true]),
     [new URL('theme-banner.webp', images).href, '50% 50%']
   ];
 
   const interval = 8000;
   const key = 'blog:banner:v3:' + slides.length;
+  const lastKey = 'blog:banner:last';
+  // 每次加载打乱一次，左右滑动仍能回到刚才那张。
+  for (let i = slides.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [slides[i], slides[j]] = [slides[j], slides[i]];
+  }
   let index, remaining, paused;
   let visible = false, loading = false;
   let timer, deadline, current;
@@ -72,6 +80,7 @@
       else banner.prepend(frame);
       current = frame;
       index = candidate;
+      try { localStorage.setItem(lastKey, src); } catch {}
       banner.classList.toggle('has-portrait', portrait);
       if (previous && !restoring && !window.blogMotion.reduced && frame.animate) {
         frame.animate([{ opacity: 0 }, { opacity: 1 }], {
@@ -89,12 +98,11 @@
   function restore() {
     let saved;
     try { saved = JSON.parse(sessionStorage.getItem(key)); } catch {}
-    index = slides.findIndex(([src]) => src === saved?.src);
-    if (index < 0) {
-      const initial = banner.style.backgroundImage.includes('theme-hero.webp') ? 'theme-hero.webp' : 'theme-banner.webp';
-      index = slides.findIndex(([src]) => src.endsWith(initial));
-    }
-    remaining = saved?.remaining > 0 ? Math.min(saved.remaining, interval) : interval;
+    let last = saved?.src;
+    try { last = localStorage.getItem(lastKey) || last; } catch {}
+    index = current ? (index + 1) % slides.length : 0;
+    if (slides[index][0] === last) index = (index + 1) % slides.length;
+    remaining = interval;
     paused = !!saved?.paused;
     show(index, true);
     schedule();
@@ -134,11 +142,11 @@
   window.addEventListener('pagehide', () => {
     stop();
     try {
-      sessionStorage.setItem(key, JSON.stringify({ src: slides[index][0], remaining, paused }));
+      sessionStorage.setItem(key, JSON.stringify({ src: slides[index][0], paused }));
     } catch {}
   });
   window.addEventListener('pageshow', event => {
-    if (event.persisted) schedule();
+    if (event.persisted) restore();
   });
   restore();
 })();

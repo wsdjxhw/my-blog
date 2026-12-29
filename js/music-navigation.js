@@ -1,18 +1,20 @@
 // 只有开始听歌后才接管站内跳转。保留原来的 audio，让每个内容页独立运行 Fluid。
 (() => {
-  const audio = document.querySelector('.music audio');
-  if (!audio || window !== window.top) return;
+  const music = window.blogMusic;
+  if (!music || window !== window.top) return;
+  const { audio } = music;
   const siteRoot = new URL('../', document.currentScript.src).pathname;
-  const musicTitle = document.title;
-  const musicPath = location.pathname.replace(/index\.html$/, '');
+  const initialTitle = document.title;
+  const initialPath = location.pathname.replace(/index\.html$/, '');
   const dock = document.querySelector('.music-dock');
-  const cover = dock.querySelector('img');
-  const button = dock.querySelector('button');
-  const play = document.querySelector('.music-play');
+  const link = dock.querySelector('a');
+  const musicPath = link.pathname;
+  const cover = link.querySelector('img');
+  const [prev, button, next] = dock.querySelectorAll('button');
   let frame;
-  let musicScroll = 0;
+  let initialScroll = 0;
 
-  // 读文章时切换主题，悬浮控件和原来的音乐页也要同步。
+  // 读文章时切换主题，悬浮控件和外层页面也要同步。
   function syncTheme() {
     const scheme = frame?.contentDocument?.documentElement.dataset.userColorScheme;
     if (!scheme || scheme === document.documentElement.dataset.userColorScheme) return;
@@ -26,11 +28,14 @@
   const themeObserver = new MutationObserver(syncTheme);
 
   function syncDock() {
-    const track = document.querySelector('.music-track[aria-current="true"]');
-    const title = track.querySelector('strong').textContent;
-    cover.src = track.querySelector('img').src;
-    dock.querySelector('a').title = title;
-    button.setAttribute('aria-label', (audio.paused ? '播放' : '暂停') + title);
+    const track = music.current;
+    dock.hidden = location.pathname.replace(/index\.html$/, '') === musicPath || !track?.audio;
+    if (dock.hidden) return;
+    if (cover.getAttribute('src') !== track.cover) cover.src = track.cover;
+    link.title = track.title;
+    link.querySelector('strong').textContent = track.title;
+    link.querySelector('small').textContent = music.error ? '播放失败' : music.playlist.title;
+    button.setAttribute('aria-label', audio.paused ? '播放' : '暂停');
     button.classList.toggle('is-playing', !audio.paused);
   }
 
@@ -41,13 +46,13 @@
       frame.remove();
       frame = null;
     } else {
-      musicScroll = window.scrollY;
+      initialScroll = window.scrollY;
     }
-    if (url.pathname.replace(/index\.html$/, '') === musicPath) {
-      dock.hidden = true;
-      document.title = musicTitle;
-      window.scrollTo({ top: musicScroll, behavior: 'instant' });
-      play.focus({ preventScroll: true });
+    syncDock();
+    if (url.pathname.replace(/index\.html$/, '') === initialPath) {
+      document.title = initialTitle;
+      window.scrollTo({ top: initialScroll, behavior: 'instant' });
+      (document.querySelector('.music-play') || button).focus({ preventScroll: true });
       return;
     }
 
@@ -63,17 +68,16 @@
       if (!doc) return;
       syncTheme();
       themeObserver.observe(doc.documentElement, { attributes: true, attributeFilter: ['data-user-color-scheme'] });
-      document.title = doc.title || musicTitle;
+      document.title = doc.title || initialTitle;
       page.title = document.title;
       doc.addEventListener('click', navigate, true);
-      if (history.state?.musicScroll != null) {
-        page.contentWindow.scrollTo({ top: history.state.musicScroll, behavior: 'instant' });
+      if (history.state?.initialScroll != null) {
+        page.contentWindow.scrollTo({ top: history.state.initialScroll, behavior: 'instant' });
       }
       page.contentWindow.focus();
     });
     page.src = url.href;
     document.body.append(page);
-    dock.hidden = false;
   }
 
   function navigate(event) {
@@ -94,19 +98,28 @@
     }
 
     event.preventDefault();
-    if (frame) history.replaceState({ musicScroll: frame.contentDocument?.defaultView.scrollY }, '');
+    if (frame) history.replaceState({ initialScroll: frame.contentDocument?.defaultView.scrollY }, '');
     else document.querySelector('#modalSearch.show .close')?.click();
     history.pushState({}, '', url);
     showPage();
   }
 
-  audio.addEventListener('play', () => {
+  function activate() {
     document.body.append(dock);
-    button.append(play.querySelector('svg').cloneNode(true));
-    button.addEventListener('click', () => play.click());
+    prev.addEventListener('click', () => music.step(-1));
+    next.addEventListener('click', () => music.step(1));
+    button.addEventListener('click', music.toggle);
     syncDock();
-    for (const event of ['play', 'pause', 'error']) audio.addEventListener(event, syncDock);
+    music.events.addEventListener('change', syncDock);
     document.addEventListener('click', navigate, true);
     window.addEventListener('popstate', showPage);
-  }, { once: true });
+  }
+  audio.addEventListener('play', activate, { once: true });
+  // 首次加载失败也要能在首页重试。
+  audio.addEventListener('error', () => {
+    if (dock.parentNode !== document.body && music.current?.audio) {
+      audio.removeEventListener('play', activate);
+      activate();
+    }
+  });
 })();

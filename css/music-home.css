@@ -1,0 +1,204 @@
+/* 与前浪共用周期和相位。给瓶子留出右侧的水面。 */
+body:has(.home-digest) .banner-sea:has(.music-bottle:not([hidden])) {
+  --center: .3;
+  --range: .19;
+}
+.music-bottle {
+  --size: clamp(56px, 6vw, 80px);
+  --travel: calc(.55 + .055 * sin(var(--sail-angle) + 1rad));
+  --phase: calc(4 * var(--sail-angle) + var(--travel) * var(--wave-count) * 1turn);
+  position: absolute;
+  left: 18%;
+  bottom: calc(var(--wave-height) - var(--size) * .19);
+  width: var(--size);
+  margin-left: calc(var(--size) * -.5);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+  transform-origin: center 80%;
+  translate: calc(var(--travel) * 100cqw) calc((1 - cos(var(--phase))) * .3 * var(--wave-height));
+  rotate: calc(var(--sway) * sin(var(--phase)));
+  animation: sea-sail calc(4 * var(--cycle)) linear infinite;
+}
+@media (max-width: 540px) {
+  body:has(.home-digest) .banner-sea:has(.music-bottle:not([hidden])) {
+    --center: .36;
+    --range: .12;
+  }
+  .music-bottle { --travel: calc(.51 + .032 * sin(var(--sail-angle) + 1rad)); }
+}
+.music-bottle .glass {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  transform-origin: 50% 77%;
+  filter: drop-shadow(0 1px 2px #58335233);
+  transition: transform 160ms ease-out;
+}
+.music-bottle:focus-visible { outline: 3px solid var(--accent); }
+.music-bottle .spark {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: bottle-shine 2.6s ease-in-out infinite;
+}
+.music-bottle .spark + .spark { animation-delay: -1.4s; }
+@keyframes bottle-shine { 50% { transform: scale(.56); opacity: .6; } }
+@media (hover: hover) {
+  :root[data-motion='normal'] .music-bottle:hover .glass { transform: translateY(-4px) rotate(5deg); }
+}
+:root[data-motion='reduced'] .music-bottle {
+  animation-duration: calc(4 * var(--cycle)) !important;
+  animation-iteration-count: infinite !important;
+}
+:root:not([data-motion='normal']) .music-bottle .spark { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion]) .music-bottle .spark { animation: none; }
+  :root:not([data-motion]) .music-bottle { animation: none; rotate: none; }
+}
+.bottle-note {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1020;
+  color: var(--accent);
+  font-size: 20px;
+  font-weight: 800;
+  -webkit-text-stroke: 3px var(--surface);
+  paint-order: stroke;
+}
+.bottle-status:not(:empty) {
+  position: absolute;
+  bottom: var(--wave-height);
+  right: 28%;
+  z-index: 2;
+  padding: 6px 10px;
+  background: var(--surface);
+  color: var(--post-heading-color);
+  border-radius: 10px;
+  font-size: 14px;
+}
+.music-settings {
+  position: fixed;
+  z-index: 1030;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: calc(max(20px, env(safe-area-inset-bottom)) + 54px);
+  color: var(--post-heading-color);
+  font: 500 14px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+.music-settings .motion-settings-toggle .mode-mark {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  bottom: 4px;
+  right: 3px;
+  stroke-width: 2.75;
+  border-radius: 50%;
+  background: var(--surface);
+}
+.music-settings [aria-expanded='true'] { background: var(--surface-soft); border-color: var(--accent); }
+#music-modes {
+  position: absolute;
+  bottom: -33px;
+  right: 56px;
+  width: 160px;
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  box-shadow: 2px 3px 0 var(--card-shadow);
+}
+.music-wheel {
+  position: relative;
+  height: 108px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  border-radius: 10px;
+  user-select: none;
+  touch-action: none;
+  overscroll-behavior: contain;
+  cursor: grab;
+}
+.music-wheel:active { cursor: grabbing; }
+.music-wheel:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.music-wheel::before {
+  content: '';
+  position: absolute;
+  inset: 36px 0;
+  border-radius: 10px;
+  background: var(--surface-soft);
+}
+.music-wheel [role='option'] {
+  position: absolute;
+  top: 36px;
+  width: 100%;
+  height: 36px;
+  line-height: 36px;
+  padding: 0 6px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--sec-text-color);
+  backface-visibility: hidden;
+}
+.music-wheel [aria-selected='true'] { color: var(--accent); font-weight: 700; }
+.music-wheel [aria-disabled='true'] { cursor: default; }
+.music-wheel + button { position: relative; }
+.music-wheel + button::before {
+  content: '';
+  position: absolute;
+  inset: -5px 10px auto;
+  height: 1px;
+  background: var(--edge);
+}
+#music-modes button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  transition: background-color 150ms;
+}
+#music-modes svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+}
+#music-modes button[aria-pressed='true'], #music-modes button:hover { background: var(--surface-soft); }
+#music-modes button[aria-pressed='true'] { color: var(--accent); font-weight: 700; }
+#music-modes button[aria-pressed='true']::after { content: '✓'; margin-left: auto; }
+.music-effect { position: fixed; pointer-events: none; z-index: 1031; }
+.motion-settings .motion-settings-panel { bottom: calc(100% + 64px); }
+/* 与主题的窄屏齿轮一起移动到横幅左侧。 */
+@media (max-width: 1319px) {
+  body:has(.home-digest) .music-settings {
+    position: absolute;
+    bottom: calc(var(--wave-height) * 1.5 + 52px);
+    left: clamp(12px, 2vw, 32px);
+    right: auto;
+  }
+  .music-settings .motion-settings-toggle .mode-mark {
+    background: #513e55;
+    bottom: 0;
+    right: 0;
+  }
+  #music-modes { left: 48px; right: auto; bottom: -12px; }
+  .motion-settings .motion-settings-panel { bottom: calc(100% + 56px); }
+  body:has(.motion-settings) #scroll-top-button {
+    right: max(20px, env(safe-area-inset-right)) !important;
+  }
+}
