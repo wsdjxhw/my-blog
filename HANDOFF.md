@@ -4,7 +4,7 @@
 
 - 首页齿轮提供正常、减弱和关闭三档。默认正常。选择保存在 `localStorage`，同站标签页会同步。宽屏齿轮在右下角。宽度小于 1320 像素时，齿轮移到横幅左侧。音乐按钮跟随齿轮，始终在它上方。
 - 站内档位独立于系统动效设置。正常档播放完整动效。减弱档降低位移或速度。关闭档停止装饰动画。
-- 首页横幅从左到右是上一张、播放或暂停、下一张。关闭动效时停止自动换图，首页只显示左右按钮，内页保留下一张按钮。阅读进度和音乐播放功能仍可使用。
+- 首页横幅始终显示上一张、播放或暂停、下一张。关闭动效时默认停止自动换图。点击中间按钮可单独播放轮播，不影响其他动效。内页保留下一张按钮。
 - `scripts/motion-settings.js` 注入设置。`source/js/motion-settings.js` 在页面内容绘制前恢复档位。其他脚本读取 `window.blogMotion`，并监听 `blog:motion-change`。
 - CSS 使用根元素的 `data-motion`。新增循环动画时检查减弱档的时长和关闭档的静止状态。运行 `node --test tools/test-motion-settings.cjs` 检查设置逻辑。
 
@@ -70,7 +70,7 @@
 - 横幅标题由 `source/js/banner-typewriter.js` 循环输入和删除。光标样式在主题 CSS 中。Fluid 自带打字效果保持关闭，避免重复运行。
 - Fluid 内容区铺满展示图下方。正文仍使用主题的阅读宽度。相关样式在 `source/css/custom.css` 的内容区规则中。
 - 波浪和小船通过 Fluid 的 `header` 插入，独立于轮播和游戏换图。前浪每个 `--cycle` 移动一个波长。小船每四个周期往返一次。`--phase` 根据船的位置和波浪进度计算起伏。修改浪形或航线后，检查船底是否贴合水面，掉头时船身是否可见。
-- 手机出现三行黑浪和整屏小船时，检查页面是否用了旧版主题样式。`scripts/banner-sea.js` 在渲染后给 `theme-pink-ink.css` 加内容版本号。保留模板上的 `hidden`。样式未加载时，装饰不占空间。
+- 手机出现三行黑浪和整屏小船，或轮播按钮消失时，检查脚本和样式缓存。`scripts/banner-sea.js` 在渲染后给 `theme-pink-ink.css` 和 `banner-slides.js` 加内容版本号。保留波浪模板上的 `hidden`。样式未加载时，装饰不占空间。
 - 文章放在 `source/_posts/`。
 - 归档页不分页。文章按日期倒序排列。分页配置在 `_config.yml` 的 `archive_generator` 下。
 - 「文章 → 分类」首页由 `scripts/learning-map.js` 和 `source/_partials/learning-map.ejs` 生成技能树，样式在 `source/css/learning-map.css`。下方保留 Fluid 的分类列表，各分类地址不变。

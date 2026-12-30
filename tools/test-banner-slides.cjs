@@ -131,15 +131,22 @@ test('首页左右按钮可循环切图，暂停时手动换图不会恢复播�
   assert.equal(carousel.timers.size, 0);
 });
 
-test('关闭动效时首页保留左右按钮，内页保留原按钮', async () => {
+test('关闭动效时首页仍可独立播放和暂停，内页保留原按钮', async () => {
   const home = createCarousel('', undefined, undefined, true, true);
   const inner = createCarousel('', undefined, undefined, false, true);
   await flush();
-  assert.equal(home.buttons[1].hidden, true);
+  assert.ok(!home.buttons[1].hidden);
   assert.equal(inner.buttons.length, 1);
-  assert.equal(inner.buttons[0].hidden, false);
+  assert.ok(!inner.buttons[0].hidden);
+  assert.equal(home.timers.size, 0);
+  home.buttons[1].events.click();
+  assert.equal(home.timers.size, 1);
+  await home.tick();
+  assert.equal(home.image(), 'mai.jpg');
+  home.buttons[1].events.click();
+  assert.equal(home.timers.size, 0);
   home.buttons[2].events.click();
   await flush();
-  assert.equal(home.image(), 'mai.jpg');
+  assert.equal(home.image(), 'cats-ink.jpg');
   assert.equal(home.timers.size, 0);
 });

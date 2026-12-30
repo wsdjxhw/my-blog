@@ -49,8 +49,10 @@ if (!categories.includes('class="learning-map"') || !categories.includes('/css/l
   throw new Error('分类页缺少学习地图、原分类列表，或地图和归档的文章链接不一致。');
 }
 const themeVersion = hash('sha256', readFileSync('public/css/theme-pink-ink.css')).slice(0, 12);
+const slidesVersion = hash('sha256', readFileSync('public/js/banner-slides.js', 'utf8').replace(/\r\n/g, '\n')).slice(0, 12);
 for (const html of [home, about]) {
   if (!html.includes(`/css/theme-pink-ink.css?v=${themeVersion}"`) ||
+      !html.includes(`/js/banner-slides.js?v=${slidesVersion}"`) ||
       !/<div class="banner-sea"[^>]*\shidden\b/.test(html)) {
     throw new Error('横幅样式版本不匹配，或缺少样式加载前的隐藏保护。');
   }

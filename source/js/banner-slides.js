@@ -32,6 +32,7 @@
   let visible = false, loading = false;
   let timer, deadline, current;
   const home = !!document.querySelector('.home-digest');
+  let playWhileOff = false;
   const controls = document.createElement('div');
   controls.className = 'banner-controls';
   const toggle = document.createElement('button');
@@ -68,11 +69,12 @@
 
   function schedule() {
     stop();
-    toggle.hidden = home && window.blogMotion.off;
-    toggle.setAttribute('aria-label', window.blogMotion.off ? '下一张封面' : paused ? '播放封面轮播' : '暂停封面轮播');
-    toggle.classList.toggle('is-paused', paused && !window.blogMotion.off);
-    toggle.classList.toggle('is-next', window.blogMotion.off);
-    if (window.blogMotion.off || paused || document.hidden || !visible || loading) return;
+    const nextOnly = !home && window.blogMotion.off;
+    const stopped = isStopped();
+    toggle.setAttribute('aria-label', nextOnly ? '下一张封面' : stopped ? '播放封面轮播' : '暂停封面轮播');
+    toggle.classList.toggle('is-paused', stopped && !nextOnly);
+    toggle.classList.toggle('is-next', nextOnly);
+    if (stopped || document.hidden || !visible || loading) return;
     deadline = performance.now() + remaining;
     timer = setTimeout(() => {
       timer = null;
@@ -94,7 +96,7 @@
       image.style.setProperty('--slide-position', position);
       image.src = src;
       try { await image.decode(); } catch { continue; }
-      if (!restoring && ((!manual && paused) || document.hidden || !visible)) break;
+      if (!restoring && ((!manual && isStopped()) || document.hidden || !visible)) break;
       if (candidate === index && current) break;
       let frame = image;
       if (portrait) {
@@ -137,12 +139,14 @@
     schedule();
   }
 
+  function isStopped() {
+    return window.blogMotion.off ? !playWhileOff : paused;
+  }
+
   toggle.addEventListener('click', () => {
-    if (window.blogMotion.off) {
-      step(1);
-      return;
-    }
-    paused = !paused;
+    if (window.blogMotion.off && !home) return step(1);
+    if (window.blogMotion.off) playWhileOff = !playWhileOff;
+    else paused = !paused;
     schedule();
   });
   let touch;
@@ -160,7 +164,10 @@
     if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
     step(dx < 0 ? 1 : -1);
   }, { passive: true });
-  document.addEventListener('blog:motion-change', schedule);
+  document.addEventListener('blog:motion-change', () => {
+    playWhileOff = false;
+    schedule();
+  });
   document.addEventListener('visibilitychange', schedule);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
