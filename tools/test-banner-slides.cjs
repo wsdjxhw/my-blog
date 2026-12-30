@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const script = readFileSync('source/js/banner-slides.js', 'utf8');
 const flush = () => new Promise(resolve => setImmediate(resolve));
 
-function createCarousel(failed = '', storage = new Map(), random = () => 0.999) {
+function createCarousel(failed = '', storage = new Map(), random = () => 0.999, home = true, off = false) {
   class Element {
     constructor() {
       this.children = [];
@@ -29,7 +29,7 @@ function createCarousel(failed = '', storage = new Map(), random = () => 0.999) 
   const banner = new Element();
   const document = {
     currentScript: { src: 'https://example.test/js/banner-slides.js' },
-    querySelector: selector => selector === '.game-gallery' ? null : banner,
+    querySelector: selector => selector === '.game-gallery' || (selector === '.home-digest' && !home) ? null : banner,
     createElement: () => new Element(),
     addEventListener() {},
     hidden: false
@@ -43,7 +43,7 @@ function createCarousel(failed = '', storage = new Map(), random = () => 0.999) 
     document, URL, Image: Element, matchMedia: () => ({ matches: true }),
     performance: { now: () => 0 },
     sessionStorage: { getItem: () => null, setItem() {} },
-    window: { blogMotion: { reduced: true, off: false }, addEventListener(name, fn) { events[name] = fn; } },
+    window: { blogMotion: { reduced: true, off }, addEventListener(name, fn) { events[name] = fn; } },
     IntersectionObserver: class { constructor(fn) { this.fn = fn; } observe() { this.fn([{ isIntersecting: true }]); } },
     setTimeout: fn => { timers.set(++id, fn); return id; },
     clearTimeout: timer => timers.delete(timer)
@@ -51,6 +51,7 @@ function createCarousel(failed = '', storage = new Map(), random = () => 0.999) 
   vm.runInNewContext(script, context);
   return {
     banner, timers, events,
+    buttons: banner.children.find(child => child.className === 'banner-controls').children,
     image: () => {
       const slide = banner.children.find(child => child.className?.includes('banner-slide'));
       return (slide?.children[0] || slide)?.src?.split('/').at(-1);
@@ -73,7 +74,7 @@ test('随机轮播一轮不重复，播完回到首图', async () => {
   const carousel = createCarousel('', new Map(), () => 0);
   await flush();
   const seen = [carousel.image()];
-  for (let i = 0; i < 13; i++) {
+  for (let i = 0; i < 24; i++) {
     await carousel.tick();
     seen.push(carousel.image());
   }
@@ -82,7 +83,9 @@ test('随机轮播一轮不重复，播完回到首图', async () => {
   assert.deepEqual(seen.sort(), [
     'theme-hero.webp', 'mai.jpg', 'cats-ink.jpg', 'rooftop.webp', 'kosaki.jpg',
     'neon.webp', 'lunch.jpg', 'meadow.webp', 'duo.jpg', 'violet.webp',
-    'cats-dinner.jpg', 'hydrangeas.webp', 'theme-banner.webp'
+    'cats-dinner.jpg', 'hydrangeas.webp', 'sakura.webp', 'seagulls.webp', 'rain.webp',
+    'lantern.webp', 'peninsula.webp', 'frost.webp', 'idv-fireworks.webp', 'naruto-beasts.webp',
+    'naruto-itachi.webp', 'endfield-squad.webp', 'endfield-grass.webp', 'theme-banner.webp'
   ].sort());
 });
 
@@ -103,11 +106,40 @@ test('即使随机顺序相同，再次进入和浏览器返回也避开上一�
 test('暂停后仍可滑动，缺图时继续轮播', async () => {
   const carousel = createCarousel('mai.jpg');
   await flush();
-  carousel.banner.children.find(child => child.className === 'banner-toggle').events.click();
+  carousel.buttons[1].events.click();
   assert.equal(carousel.timers.size, 0);
   await carousel.swipe(200, 100);
   assert.equal(carousel.image(), 'cats-ink.jpg');
   await carousel.swipe(100, 200);
   assert.equal(carousel.image(), 'theme-hero.webp');
   assert.equal(carousel.timers.size, 0);
+});
+
+test('首页左右按钮可循环切图，暂停时手动换图不会恢复播放', async () => {
+  const carousel = createCarousel();
+  await flush();
+  const [prev, toggle, next] = carousel.buttons;
+  assert.deepEqual(carousel.buttons.map(b => b.className), ['banner-prev', 'banner-toggle', 'banner-next']);
+  prev.events.click();
+  await flush();
+  assert.equal(carousel.image(), 'theme-banner.webp');
+  assert.equal(carousel.timers.size, 1);
+  toggle.events.click();
+  next.events.click();
+  await flush();
+  assert.equal(carousel.image(), 'theme-hero.webp');
+  assert.equal(carousel.timers.size, 0);
+});
+
+test('关闭动效时首页保留左右按钮，内页保留原按钮', async () => {
+  const home = createCarousel('', undefined, undefined, true, true);
+  const inner = createCarousel('', undefined, undefined, false, true);
+  await flush();
+  assert.equal(home.buttons[1].hidden, true);
+  assert.equal(inner.buttons.length, 1);
+  assert.equal(inner.buttons[0].hidden, false);
+  home.buttons[2].events.click();
+  await flush();
+  assert.equal(home.image(), 'mai.jpg');
+  assert.equal(home.timers.size, 0);
 });

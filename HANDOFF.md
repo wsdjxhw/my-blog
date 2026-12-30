@@ -4,7 +4,7 @@
 
 - 首页齿轮提供正常、减弱和关闭三档。默认正常。选择保存在 `localStorage`，同站标签页会同步。宽屏齿轮在右下角。宽度小于 1320 像素时，齿轮移到横幅左侧。音乐按钮跟随齿轮，始终在它上方。
 - 站内档位独立于系统动效设置。正常档播放完整动效。减弱档降低位移或速度。关闭档停止装饰动画。
-- 关闭档停止横幅自动换图。横幅按钮可手动切换下一张。阅读进度和音乐播放功能仍可使用。
+- 首页横幅从左到右是上一张、播放或暂停、下一张。关闭动效时停止自动换图，首页只显示左右按钮，内页保留下一张按钮。阅读进度和音乐播放功能仍可使用。
 - `scripts/motion-settings.js` 注入设置。`source/js/motion-settings.js` 在页面内容绘制前恢复档位。其他脚本读取 `window.blogMotion`，并监听 `blog:motion-change`。
 - CSS 使用根元素的 `data-motion`。新增循环动画时检查减弱档的时长和关闭档的静止状态。运行 `node --test tools/test-motion-settings.cjs` 检查设置逻辑。
 
@@ -57,7 +57,9 @@
 - 导航字标和阅读完成共用 `source/audio/brand-hover.wav`。首页横幅中央的字标保持静音。导航字标在电脑上悬停播放，在手机上点击播放。手机点击后稍等再跳转，避免页面卸载打断铃声。`source/js/brand-hover-sound.js` 监听 `blog:reading-complete` 事件播放一次。
 - 全站粉色墨线主题放在 `source/css/theme-pink-ink.css`。主题颜色和横幅配置在 `_config.fluid.yml`。首页和普通内页共用 `source/js/banner-slides.js`。每次加载打乱顺序，每 8 秒换图。`localStorage` 记录上一张图，再次进入时避开它。`sessionStorage` 保留当前标签页的暂停状态。减少动态效果时直接换图。
 - 默认首图为 `source/images/theme-hero.webp` 和 `source/images/theme-banner.webp`。两张图来自みんちりえ的[樱花街道](https://min-chi.material.jp/fm/bg_c/street_in_spring/)和[黄昏天台](https://min-chi.material.jp/fm/bg_c/school_rooftop/)。不要单独作为素材分发。游戏页保留 `theme-banner.svg`。游戏影集的邮票仍用 `theme-hero.svg`。
-- 首页和普通内页共用 13 张轮播图。11 张动漫图放在 `source/images/banner/`。本机预览和正式构建读取相同资源。顺序和取景位置在 `source/js/banner-slides.js`。缺图时自动跳过。增减图片时同步更新 `tools/test-banner-slides.cjs` 和 `tools/verify.mjs`。
+- 首页和普通内页共用 24 张轮播图。22 张动漫和游戏插画放在 `source/images/banner/`。本机预览和正式构建读取相同资源。图片列表和取景位置在 `source/js/banner-slides.js`。缺图时自动跳过。增减图片时同步更新 `tools/test-banner-slides.cjs` 和 `tools/verify.mjs`。
+- 《第五人格》使用 [烟花祭](https://wall.alphacoders.com/big.php?i=1400193)。《火影忍者》使用 [人柱力与尾兽](https://wallhaven.cc/w/gpjo87) 和 [宇智波鼬](https://wallhaven.cc/w/l8z682)。《明日方舟：终末地》使用 [小队](https://wallhaven.cc/w/dp1v6g) 和 [草地](https://wallhaven.cc/w/rq6e7j)。
+- 樱花、海边和冬日插画来自 Wallhaven 的 [sakura](https://wallhaven.cc/w/6kyjq7)、[seagulls](https://wallhaven.cc/w/jekke5)、[rain](https://wallhaven.cc/w/mdyqpm)、[lantern](https://wallhaven.cc/w/ogjg3l)、[peninsula](https://wallhaven.cc/w/vqevd8) 和 [frost](https://wallhaven.cc/w/x68kg3)。
 - 4K 横图使用 3840×2160 的 WebP。来源为 Wallhaven 的 [rooftop](https://wallhaven.cc/w/gwve7e)、[neon](https://wallhaven.cc/w/ogw8p7)、[meadow](https://wallhaven.cc/w/8gpwmy)、[violet](https://wallhaven.cc/w/7jmvm9) 和 [hydrangeas](https://wallhaven.cc/w/1qwjg1)。公开发布前需确认画师授权。
 - 手机端完整显示动漫图。背景用同图模糊填充。左右滑动横幅可切图。竖向滑动仍可滚动页面。
 - 京剧猫图 `cats-ink.jpg` 使用[墨紫插画](https://i2.hdslb.com/bfs/archive/485b47639801bfeb96a61fef04b29e0848be4810.jpg)，尺寸为 1728×1080。`cats-dinner.jpg` 使用[白糖插画](https://i0.hdslb.com/bfs/archive/34ab25d377026c2617594207df00d07ca5c3579e.jpg)，尺寸为 1920×1082。文件名沿用旧配置。发布前确认各图片的使用许可。

@@ -436,10 +436,17 @@ body:has(.about-avatar) .banner-sea {
   }
 }
 
-.banner-toggle {
+.banner-controls {
   position: absolute;
+  z-index: 2;
   right: clamp(12px, 2vw, 32px);
   bottom: calc(var(--wave-height) * 1.5 + 6px);
+  display: flex;
+  gap: 8px;
+}
+
+.banner-controls button:not([hidden]) {
+  position: relative;
   display: grid;
   place-items: center;
   width: 36px;
@@ -449,11 +456,26 @@ body:has(.about-avatar) .banner-sea {
   border-radius: 50%;
   color: white;
   background: #261d3099;
+  cursor: pointer;
   transition: background-color 150ms ease;
 }
 
-.banner-toggle:is(:hover, :focus-visible) {
+.banner-controls button:is(:hover, :focus-visible) {
   background: #261d30db;
+}
+
+.banner-prev::before,
+.banner-next::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid;
+  border-right: 2px solid;
+  transform: translateX(-2px) rotate(45deg);
+}
+
+.banner-prev::before {
+  transform: translateX(2px) rotate(-135deg);
 }
 
 .banner-toggle::before {

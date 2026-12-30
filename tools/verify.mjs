@@ -9,7 +9,9 @@ const files = [
   'origin/index.html', 'images/origin-icon.svg', 'js/origin/marked.min.js', 'js/origin/purify.min.js',
   'images/theme-hero.webp', 'images/theme-banner.webp', 'js/banner-slides.js',
   ...['mai.jpg', 'cats-ink.jpg', 'kosaki.jpg', 'lunch.jpg', 'duo.jpg', 'cats-dinner.jpg',
-    'rooftop.webp', 'neon.webp', 'meadow.webp', 'violet.webp', 'hydrangeas.webp']
+    'rooftop.webp', 'neon.webp', 'meadow.webp', 'violet.webp', 'hydrangeas.webp',
+    'sakura.webp', 'seagulls.webp', 'rain.webp', 'lantern.webp', 'peninsula.webp', 'frost.webp',
+    'idv-fireworks.webp', 'naruto-beasts.webp', 'naruto-itachi.webp', 'endfield-squad.webp', 'endfield-grass.webp']
     .map(name => `images/banner/${name}`),
   'world/games/index.html', 'world/music/index.html',
   'world/anime/index.html', 'world/books/index.html',

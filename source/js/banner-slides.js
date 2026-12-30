@@ -10,7 +10,12 @@
       ['mai.jpg', '40% 32%'], ['cats-ink.jpg', '50% 50%'], ['rooftop.webp', '73% 35%'],
       ['kosaki.jpg', '51% 28%'], ['neon.webp', '46% 25%'], ['lunch.jpg', '50% 6%'],
       ['meadow.webp', '74% 20%'], ['duo.jpg', '50% 6%'], ['violet.webp', '42% 18%'],
-      ['cats-dinner.jpg', '50% 50%'], ['hydrangeas.webp', '34% 23%']
+      ['cats-dinner.jpg', '50% 50%'], ['hydrangeas.webp', '34% 23%'],
+      ['sakura.webp', '65% 26%'], ['seagulls.webp', '50% 8%'], ['rain.webp', '20% 25%'],
+      ['lantern.webp', '55% 30%'], ['peninsula.webp', '84% 55%'], ['frost.webp', '70% 16%'],
+      ['idv-fireworks.webp', '43% 23%'], ['naruto-beasts.webp', '70% 18%'],
+      ['naruto-itachi.webp', '42% 42%'], ['endfield-squad.webp', '62% 28%'],
+      ['endfield-grass.webp', '60% 35%']
     ].map(([name, position]) => [new URL('banner/' + name, images).href, position, true]),
     [new URL('theme-banner.webp', images).href, '50% 50%']
   ];
@@ -26,10 +31,33 @@
   let index, remaining, paused;
   let visible = false, loading = false;
   let timer, deadline, current;
+  const home = !!document.querySelector('.home-digest');
+  const controls = document.createElement('div');
+  controls.className = 'banner-controls';
   const toggle = document.createElement('button');
   toggle.type = 'button';
   toggle.className = 'banner-toggle';
-  banner.append(toggle);
+  if (home) addArrow(-1, '上一张封面');
+  controls.append(toggle);
+  if (home) addArrow(1, '下一张封面');
+  banner.append(controls);
+
+  function addArrow(direction, label) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = direction < 0 ? 'banner-prev' : 'banner-next';
+    button.setAttribute('aria-label', label);
+    button.title = label;
+    button.addEventListener('click', () => step(direction));
+    controls.append(button);
+  }
+
+  function step(direction) {
+    if (loading) return;
+    stop();
+    remaining = interval;
+    show((index + direction + slides.length) % slides.length, false, true, direction);
+  }
 
   function stop() {
     if (!timer) return;
@@ -40,6 +68,7 @@
 
   function schedule() {
     stop();
+    toggle.hidden = home && window.blogMotion.off;
     toggle.setAttribute('aria-label', window.blogMotion.off ? '下一张封面' : paused ? '播放封面轮播' : '暂停封面轮播');
     toggle.classList.toggle('is-paused', paused && !window.blogMotion.off);
     toggle.classList.toggle('is-next', window.blogMotion.off);
@@ -110,7 +139,7 @@
 
   toggle.addEventListener('click', () => {
     if (window.blogMotion.off) {
-      if (!loading) show((index + 1) % slides.length, false, true);
+      step(1);
       return;
     }
     paused = !paused;
@@ -119,7 +148,7 @@
   let touch;
   banner.addEventListener('touchstart', event => {
     touch = null;
-    if (event.touches.length !== 1 || toggle.contains(event.target)) return;
+    if (event.touches.length !== 1 || controls.contains(event.target)) return;
     touch = [event.touches[0].clientX, event.touches[0].clientY];
   }, { passive: true });
   banner.addEventListener('touchcancel', () => { touch = null; }, { passive: true });
@@ -128,10 +157,8 @@
     const dx = event.changedTouches[0].clientX - touch[0];
     const dy = event.changedTouches[0].clientY - touch[1];
     touch = null;
-    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.5 || loading) return;
-    stop();
-    remaining = interval;
-    show((index + (dx < 0 ? 1 : slides.length - 1)) % slides.length, false, true, dx < 0 ? 1 : -1);
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    step(dx < 0 ? 1 : -1);
   }, { passive: true });
   document.addEventListener('blog:motion-change', schedule);
   document.addEventListener('visibilitychange', schedule);
