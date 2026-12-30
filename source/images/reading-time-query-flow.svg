@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 486" width="520" height="486">
+  <rect width="520" height="486" rx="16" fill="#fff9ef"/>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path fill="#40597a" d="M0 0L6 3L0 6Z"/></marker>
+  </defs>
+  <g stroke="#40597a" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M155 58V98"/><path d="M155 164V216"/><path d="M155 282V334"/><path d="M155 390V430"/>
+    <path d="M292 131H354"/><path d="M292 249H354"/><path d="M292 362H428V279"/>
+  </g>
+  <g fill="#eaf1fb" stroke="#40597a" stroke-width="1.6">
+    <rect x="42" y="16" width="226" height="42" rx="21"/>
+    <path d="M18 131L38 98H272L292 131L272 164H38Z"/>
+    <path d="M18 249L38 216H272L292 249L272 282H38Z"/>
+    <path d="M18 362L38 334H272L292 362L272 390H38Z"/>
+    <g fill="#dcf5ee" stroke="#13746a">
+      <rect x="354" y="97" width="148" height="68" rx="12"/>
+      <rect x="354" y="219" width="148" height="60" rx="12"/>
+    </g>
+    <rect x="75" y="430" width="160" height="42" rx="12" fill="#fee2e2" stroke="#dc2626"/>
+  </g>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="19" fill="#163555" text-anchor="middle">
+    <text x="155" y="44">读取有效阅读记录</text>
+    <text x="155" y="126">拿到了完整的</text><text x="155" y="151">挑战统计结果吗？</text>
+    <text x="155" y="244">新规则已开启，且</text><text x="155" y="269">适用于当前读者吗？</text>
+    <text x="155" y="369">读者加入了读书小组吗？</text>
+    <text x="428" y="126">返回总时长</text><text x="428" y="151">和挑战进度</text>
+    <text x="428" y="256">只返回总时长</text>
+    <text x="155" y="458" fill="#931f25">抛出异常</text>
+    <text x="321" y="122">是</text><text x="175" y="197">否</text>
+    <text x="321" y="240">否</text><text x="175" y="315">是</text>
+    <text x="321" y="353">否</text><text x="175" y="417">是</text>
+  </g>
+</svg>
