@@ -3,11 +3,12 @@
   "avatar": "https://avatars.steamstatic.com/e1dde7fe207a397634580d4755f7890ccf24ddd7_full.jpg",
   "level": 21,
   "gameCount": 123,
-  "minutes": 209127,
-  "fortnight": 85,
+  "minutes": 209128,
+  "fortnight": 60,
   "recent": [
-    582010,
-    431960
+    431960,
+    2868840,
+    582010
   ],
   "top": [
     1180320,
@@ -18,20 +19,26 @@
   ],
   "games": [
     {
+      "appid": 431960,
+      "name": "Wallpaper Engine",
+      "minutes": 31659,
+      "fortnight": 1,
+      "unlocked": 17,
+      "total": 17
+    },
+    {
+      "appid": 2868840,
+      "name": "Slay the Spire 2",
+      "minutes": 682,
+      "fortnight": 1
+    },
+    {
       "appid": 582010,
       "name": "Monster Hunter: World",
       "minutes": 19104,
       "fortnight": 58,
       "unlocked": 92,
       "total": 100
-    },
-    {
-      "appid": 431960,
-      "name": "Wallpaper Engine",
-      "minutes": 31658,
-      "fortnight": 27,
-      "unlocked": 17,
-      "total": 17
     },
     {
       "appid": 1180320,
@@ -66,5 +73,5 @@
       "total": 164
     }
   ],
-  "updatedAt": "2026-12-26T14:19:20.635Z"
+  "updatedAt": "2027-01-01T02:51:47.264Z"
 }
